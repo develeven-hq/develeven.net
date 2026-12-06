@@ -7,7 +7,7 @@ import ServiceCapabilities, {
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
 import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
-import CTABanner from "@/components/sections/home/CTABanner";
+import ContactSection from "@/components/sections/ContactSection";
 import {
   CustomSoftwareIcon,
   InspectIcon,
@@ -168,11 +168,10 @@ export default function CustomSoftwarePage() {
         id="faq"
         heading="Common questions about custom software"
         faqs={softwareFaqs}
-        inquiryTitle="Have a complex workflow to solve?"
         buttonText="Discuss your project"
         buttonHref="/#contact"
       />
-      <CTABanner
+      <ContactSection
         headline={
           <>
             Complex workflow?
@@ -180,8 +179,6 @@ export default function CustomSoftwarePage() {
             Let’s build the solution.
           </>
         }
-        buttonText="Let’s talk"
-        ctaHref="/#contact"
       />
     </div>
   );

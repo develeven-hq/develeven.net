@@ -1,15 +1,17 @@
 import React from "react";
-import { ArrowUpRight } from "./Icons";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 
 interface ArrowIconProps {
   color?: "dark" | "light" | "dim";
   size?: "md" | "lg";
+  direction?: "right" | "up-right";
   className?: string;
 }
 
 export default function ArrowIcon({
   color = "light",
   size = "md",
+  direction = "right",
   className = "",
 }: ArrowIconProps) {
   const strokeColor =
@@ -21,11 +23,21 @@ export default function ArrowIcon({
 
   const dimension = size === "lg" ? 22 : 18;
 
+  if (direction === "up-right") {
+    return (
+      <ArrowUpRight
+        size={dimension}
+        color={strokeColor}
+        className={`transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none ${className}`}
+      />
+    );
+  }
+
   return (
-    <ArrowUpRight
+    <ArrowRight
       size={dimension}
       color={strokeColor}
-      className={`transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${className}`}
+      className={`transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none ${className}`}
     />
   );
 }

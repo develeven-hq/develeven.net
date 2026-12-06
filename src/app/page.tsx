@@ -7,7 +7,7 @@ import ApproachSection from "@/components/sections/home/ApproachSection";
 import ProcessSection from "@/components/sections/home/ProcessSection";
 import StudioSection from "@/components/sections/home/StudioSection";
 import FAQSection from "@/components/sections/home/FAQSection";
-import CTABanner from "@/components/sections/home/CTABanner";
+import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
   title: "DevEleven - Independent Engineering Studio",
@@ -24,8 +24,8 @@ export default function HomePage() {
       <ApproachSection />
       <ProcessSection />
       <StudioSection />
-      <FAQSection />
-      <CTABanner
+      <FAQSection bgVariant="band" />
+      <ContactSection
         headline={
           <>
             Big idea?
@@ -33,7 +33,6 @@ export default function HomePage() {
             Let’s make it real.
           </>
         }
-        buttonText="Let’s talk"
       />
     </div>
   );

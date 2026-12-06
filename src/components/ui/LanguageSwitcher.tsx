@@ -119,7 +119,7 @@ export default function LanguageSwitcher({
         <div
           role="menu"
           aria-orientation="vertical"
-          className={`absolute right-0 ${menuPosition} w-40 py-1.5 bg-dv-card rounded-lg shadow-2xl z-50 flex flex-col overflow-hidden`}
+          className={`absolute right-0 ${menuPosition} w-40 py-1.5 bg-dv-band-card rounded-xl shadow-lg z-50 flex flex-col overflow-hidden`}
         >
           {LANGUAGES.map((lang) => {
             const isSelected = selectedLang === lang.label;
@@ -129,10 +129,10 @@ export default function LanguageSwitcher({
                 type="button"
                 role="menuitem"
                 onClick={() => selectLanguage(lang.label)}
-                className={`px-3.5 py-2 text-xs sm:text-sm text-left font-sans transition-colors duration-200 cursor-pointer flex items-center justify-between hover:bg-dv-accent-subtle ${
+                className={`px-3.5 py-2 text-xs sm:text-sm text-left font-sans transition-colors duration-200 cursor-pointer flex items-center justify-between ${
                   isSelected
-                    ? "text-dv-accent bg-dv-surface font-medium"
-                    : "hover:text-dv-accent hover:bg-dv-accent-subtle"
+                    ? "bg-dv-card text-dv-accent font-medium"
+                    : "text-dv-lead hover:bg-dv-card hover:text-dv-text"
                 }`}
               >
                 <span>{lang.label}</span>

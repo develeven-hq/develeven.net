@@ -12,7 +12,7 @@ This file serves as the persistent source of truth for all AI agents working on 
   - Use unitless, proportional line-heights (`leading-[0.98]`, `leading-[1.08]`, `leading-tight`, `leading-relaxed`).
   - Standard Tailwind modular type scale (`text-xs` up to `text-8xl`), strictly eliminating arbitrary pixel font classes (`text-[...px]`).
   - Strong visual hierarchy through deliberate weight separation (Headings in `font-bold`, interactive in `font-semibold`, metadata in `font-medium`, reading copy in `font-normal`).
-  - High accessible contrast on the single light ground (`#ffffff`): `zinc-950` primary text, `zinc-600` muted text, `zinc-700` leads.
+  - High accessible contrast on the warm paper ground (`#f7f5f0`): `#1b1a17` warm ink primary text, `#6b665c` muted text, `#4a463e` leads.
 
 ---
 
@@ -20,7 +20,7 @@ This file serves as the persistent source of truth for all AI agents working on 
 
 ### Font Configuration
 - **Universal Typeface**: **Mona Sans** (`next/font/local` via `src/app/fonts/MonaSans-Variable.woff2`).
-- **No Monospace**: Avoid monospace fonts (`IBM_Plex_Mono`, `font-mono`) across the entire website. All labels, tags, code snippets, numbers, and badges must use `font-sans` (Mona Sans).
+- **No Monospace (including monospaced figures)**: Avoid monospace fonts (`IBM_Plex_Mono`, `font-mono`) across the entire website. All labels, tags, code snippets, numbers, prices and badges must use `font-sans` (Mona Sans) with its default proportional figures. Never apply `tabular-nums`, `font-variant-numeric: tabular-nums` or `font-feature-settings: "tnum"`, because they make prices and stats look monospaced.
 - **No Arbitrary Sizes**: Never use arbitrary pixel classes (e.g., `text-[26px]`, `text-[11px]`). Use only standard Tailwind sizing classes.
 - **Minimum Font Size Limit**: No text may ever be smaller than `text-xs` (12px / 0.75rem).
 - **No All-Caps (Avoid Whole Uppercase)**: Never style whole phrases, section labels, deliverables, or badges in shouting all-caps (e.g., do NOT use `01 / WHAT WE BUILD` or `PROJECT BRIEF + ROADMAP`). Use clean sentence or title case (e.g., `01 / What we build`, `Marketing sites / E-commerce`, `Built with intent`). Standard industry acronyms are permitted (`SaaS`, `API`, `CMS`, `SEO`, `USD`, `MVP`, `FAQ`, `DevOps`).
@@ -55,7 +55,8 @@ This file serves as the persistent source of truth for all AI agents working on 
 - **Media card** (Services AI card): full-bleed image with a gradient scrim and grain, a small light label (`text-dv-inverse-muted`) and a statement (`text-dv-bg`) at the bottom, plus one contained product window above the copy laid out with `justify-end`; the window sits inside the card padding and is never oversized, offset or clipped.
 - **Photo card** (Studio workspace card): the image alone. No scrim, no overlay text, no padding. It exists to show real photography, so the alt text carries the meaning and the asset must be large enough to render sharp at 2x. Add a scrim or caption only if the card is given text again.
 - **Project card** (Work): standard two-column vertical card grid (`grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 items-stretch`). Vertical anatomy: `relative w-full aspect-16/10 bg-dv-surface overflow-hidden` image on top with subtle hover scale, and a padded content column below (`p-6 sm:p-7 lg:p-8 flex flex-col justify-between gap-6`). Content: `text-xl sm:text-2xl font-medium` project name, one-line `text-dv-lead` subtitle, full `text-dv-muted` description, and one primary `Button` ("View project"). Keep the copy off the screenshot; overlay text does not survive light UI imagery.
-- **Named card** (Pricing tiers): `text-xl sm:text-2xl font-medium` title, with the price and plan data below it.
+- **Named card** (Pricing tiers): `text-xl sm:text-2xl font-medium` title with an optional tonal inline badge pill (`bg-dv-featured-surface text-dv-featured-text`, never a corner tab), followed by a 2-line aligned description (`md:min-h-12`), an optically separated currency symbol + bold amount (without repeating `"one-time"` per card), a delivery timeline, a full-width secondary-inset CTA (`bg-dv-surface` hovering to `bg-dv-surface-hover`, or `bg-dv-featured-text text-dv-featured-bg` hovering to `bg-dv-featured-btn-hover` on the featured card), a 1px divider, and the feature checklist.
+- **Segmented control** (Currency switcher): `bg-dv-control` pill track (`role="radiogroup"`) with a sliding `bg-dv-btn-primary-bg` thumb (`text-dv-btn-primary-text` active label), `role="radio"` buttons with roving `tabIndex` and arrow-key support, no border, and no icons.
 - **Process timeline** (Process): a single left rail with numbered 32px nodes and a 2px spine. Each stage is one full-width row: the stage title on the left with the deliverable chip right-aligned on the same baseline, and the description below capped at `max-w-2xl`. Rows carry `py-6 lg:py-8` and the spine segments bridge into the next node. No alternating columns, no cards, no step icons, no arrows. The section stays white-and-black: near-black titles, `text-dv-lead` descriptions, inverted `bg-dv-text` / `text-dv-bg` deliverable chips, and no mid-gray filled pills.
 
 ---
@@ -74,7 +75,7 @@ Every section must follow this two-tier container structure:
 </section>
 ```
 
-- **No Hard Caps on Outer Containers**: Never apply `max-w-[...]` to the outer `<section>` or background wrapper. The ground (`#ffffff`) and any full-bleed media must extend edge-to-edge without cutoff on ultrawide monitors.
+- **No Hard Caps on Outer Containers**: Never apply `max-w-[...]` to the outer `<section>` or background wrapper. The ground (`#f7f5f0`) and any full-bleed media must extend edge-to-edge without cutoff on ultrawide monitors.
 - **No Top/Bottom Section Borders**: Sections must never use `border-t`, `border-b`, `border-y`, or outline rules. Separate adjacent sections through whitespace alone; never alternate section backgrounds. Borders remain allowed for internal dividers inside cards, lists, and content blocks, and for the fixed header and footer chrome.
 - **Inner Content Container**: Use standard Tailwind `max-w-8xl` (1440px / 90rem, configured via `--container-8xl: 90rem` in `@theme`), providing the ideal modern desktop middleground between 1280px and 1536px, centered with `mx-auto` and `px-6 sm:px-8 lg:px-16`.
 - **Fluid & Responsive Layouts**: Use fluid grids (`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3/4`) and flex layouts. Never use hardcoded pixel widths (`w-[760px]`, `w-[380px]`) that break mobile viewports or create horizontal scrollbars.
@@ -112,31 +113,32 @@ Every section must follow this two-tier container structure:
 ## 5. Color, Surface & Interaction Standards
 
 ### One ground, one contrast ladder
-DevEleven ships a single light theme and **one ground**. Every page and every section uses `bg-dv-bg` (`#ffffff`); sections never alternate backgrounds and never use full-bleed tinted bands. Depth is expressed only through a four-step neutral ladder, and the interface always moves **darker** as elements nest:
+DevEleven ships a single warm light theme (**Warm Paper + Midnight Indigo**). Every page and most sections use `bg-dv-bg` (`#f7f5f0`), with at most one tinted band section (`bg-dv-band`) per page. Depth is expressed through a warm neutral ladder, moving **darker** as elements nest:
 
 | Step | Role | Token | Value | Applied to |
 | :--- | :--- | :--- | :--- | :--- |
-| **Ground** | Page + every section | `--color-dv-bg` | `#ffffff` | `<body>` and all `<section>` backgrounds |
-| **Card** | All content cards | `--color-dv-card` | `zinc-100` | Services, Work, Approach, Studio, Engagement, FAQ, Pricing cards |
-| **Control** | Neutral pills sitting on the ground: secondary buttons, language trigger, nav toggle | `--color-dv-control` | `#ececf0` | Interactive controls outside cards |
-| **Control hover** | Hover / pressed state of a control | `--color-dv-control-hover` | `#e1e1e6` | Control hover states |
-| **Inset** | Chips inside a card: icon tiles, accordion toggles, inner rows, tags | `--color-dv-surface` | `zinc-200` | Chips, toggles and inner surfaces inside cards |
-| **Inset hover** | Hover / pressed state of an inset | `--color-dv-surface-hover` | `zinc-300` | Interactive inset states |
+| **Ground** | Page + standard sections | `--color-dv-bg` | `#f7f5f0` | `<body>` and standard `<section>` backgrounds |
+| **Card** | All standard content cards | `--color-dv-card` | `#efebe3` | Services, Work, Approach, Studio, Process, Pricing cards |
+| **Control** | Neutral pills sitting on the ground: secondary buttons, language trigger, nav toggle | `--color-dv-control` | `#ebe7df` | Interactive controls outside cards |
+| **Control hover** | Hover / pressed state of a control | `--color-dv-control-hover` | `#dfd9cd` | Control hover states |
+| **Inset** | Chips & secondary CTAs inside a card: icon tiles, accordion toggles, inner rows, tags | `--color-dv-surface` | `#e1dbd0` | Chips, toggles, CTAs and inner surfaces inside cards |
+| **Inset hover** | Hover / pressed state of an inset | `--color-dv-surface-hover` | `#d3cbbd` | Interactive inset states |
+| **Band / Raised card** | Single tinted FAQ band + raised cards on the band | `--color-dv-band` / `--color-dv-band-card` | `#ece6db` / `#fbfaf7` | FAQ band sections and floating menus |
 
-Internal dividers use `--color-dv-border` (`zinc-200`); strong dividers use `--color-dv-surface-border` (`zinc-300`).
+Internal dividers use `--color-dv-border` (`#e2ddd2`); strong dividers and process connectors use `--color-dv-surface-border` (`#d3cbbd`).
 
-The two midpoints exist because Tailwind's zinc scale has a large jump at 100/200 and 200/300: `zinc-100` disappears on white and `zinc-200` reads heavy, so `Control` and the input border are set between the steps. Controls only ever sit on the ground; if one is placed inside a card it must move to the inset step or it disappears into the card.
+Controls only ever sit on the ground; if a clickable action sits inside a neutral card, it moves to the inset step (`bg-dv-surface` hovering to `bg-dv-surface-hover`) so nesting always moves darker.
 
 ### Hard rules
-- **Never white on white.** Nothing inside a card may use `bg-white` or `bg-dv-bg`; that is what the inset step exists for.
+- **Never white on white.** Nothing inside a standard card may use `bg-white`, `bg-dv-bg`, or a fill lighter than the card; use `--dv-surface` for all insets and secondary card CTAs.
 - **One direction only.** Nesting moves darker: ground → card → inset → inset hover. Hover states never move lighter and never use opacity (`hover:bg-dv-card/80` is forbidden).
 - **Only interactive elements hover.** Static cards and content blocks have no hover background.
 - **State changes animate.** Every interactive state change uses `transition-colors duration-200`. Never leave a hover, focus or pressed state instantaneous, and never use a duration other than 200ms for colour transitions.
-- **Inputs are the only bordered elements.** A text field carries one subtle 1px border (`border border-dv-input-border`, `#dcdce1`) plus the control fill (`bg-dv-control`, `#ececf0`) so it reads as a field rather than an empty gap; on focus it lifts to `bg-dv-bg` and the border darkens to `border-dv-text`. Nothing else may use a full border: no buttons, pills, chips, cards, popovers or images. Header and footer chrome plus internal dividers stay on `border-t` / `border-b` as before.
+- **Inputs are the only bordered elements.** A text field carries one subtle 1px border (`border border-dv-input-border`, `#d6d0c4`) plus the control fill (`bg-dv-control`, `#ebe7df`) so it reads as a field rather than an empty gap; on focus it lifts to `bg-dv-bg` and the border darkens to `border-dv-text`. Nothing else may use a full border: no buttons, pills, chips, cards, popovers or images. Header and footer chrome plus internal dividers stay on `border-t` / `border-b` as before.
 - **No card borders, outlines, or shadows.** Cards are defined by the single contrast step between ground and card. Shadows are reserved for floating overlays (dropdowns, tooltips).
-- **No section bands.** Sections are separated by whitespace (`py-20 lg:py-24`), never by alternating backgrounds.
-- **One inverted moment per page.** The closing CTA panel is the only large dark surface. Build it with `bg-dv-text text-dv-bg` and light buttons (`bg-dv-bg text-dv-text hover:bg-dv-surface`); never use `bg-black` or add a second dark surface.
-- **The accent is not a surface.** `dv-accent` is reserved for the brand mark and stays unused on sections, cards, and icons.
+- **At most one tinted band per page.** Sections are separated by whitespace (`py-20 lg:py-24`), with at most one `bg-dv-band` (`#ece6db`) section per page (used on FAQ sections with raised `bg-dv-band-card` `#fbfaf7` cards and `bg-dv-card` insets — the only place cards are lighter than their section).
+- **One inverted moment per page.** The closing CTA panel is the only large dark surface. Build it with `bg-dv-cta-bg text-dv-cta-text` (`#1b2a5c` midnight indigo with `#fbfaf7` warm ivory text) and light buttons (`bg-dv-cta-btn-bg text-dv-cta-btn-text hover:bg-dv-cta-btn-hover`); never use `bg-black` or add a second dark surface.
+- **The accent and midnight indigo system.** `dv-accent` (`#23377a`) stays reserved for the brand mark and small accents, while the featured pricing tier and AI media scrim use the deep midnight indigo featured-surface palette (`--dv-featured-bg: #1b2a5c`, `--dv-featured-surface: #253775`, `--dv-featured-text`, `--dv-featured-ink`, `--dv-featured-line`). Never put the accent on sections or other cards.
 - **Product windows obey the ladder.** The simulated product window in the Services media card is a real element, not a picture: `bg-dv-bg` window, `bg-dv-surface` insets, no borders, no shadow, and never sized past its card. There are no illustrated-UI exemptions. Any mock that needs its own chrome is out of spec.
 
 ### Rhythm from structure, not color
@@ -147,19 +149,22 @@ Do not add a background band to fix a flat page. Create rhythm with composition 
 
 ### Design Tokens
 Defined in `src/app/globals.css`. Token names are semantic, never color-based (`accent`, not `lime`); changing a hue happens only in `globals.css`, never in components:
-- **Ground**: `--color-dv-bg: #ffffff` (`bg-dv-bg`)
-- **Card**: `--color-dv-card: var(--color-zinc-100)` (`bg-dv-card`)
-- **Control**: `--color-dv-control: #ececf0` (`bg-dv-control`), hover `--color-dv-control-hover: #e1e1e6` (`hover:bg-dv-control-hover`)
-- **Inset**: `--color-dv-surface: var(--color-zinc-200)` (`bg-dv-surface`)
-- **Inset Hover**: `--color-dv-surface-hover: var(--color-zinc-300)` (`hover:bg-dv-surface-hover`)
-- **Input Border**: `--color-dv-input-border: #dcdce1` (`border-dv-input-border`); the only border allowed outside chrome and dividers
-- **Dividers**: `--color-dv-border: var(--color-zinc-200)`; strong: `--color-dv-surface-border: var(--color-zinc-300)`
-- **Primary Text**: `--color-dv-text: var(--color-zinc-950)` (`text-dv-text`)
-- **Muted Text**: `--color-dv-muted: var(--color-zinc-600)` (`text-dv-muted`)
-- **Lead Text**: `--color-dv-lead: var(--color-zinc-700)` (`text-dv-lead`)
-- **Brand Accent (reserved)**: `--color-dv-accent: var(--color-blue-600)`, hover `blue-700`
-- **Primary Buttons**: `--dv-btn-primary-bg` (`zinc-950`), text `#ffffff`, hover `zinc-800` (`bg-dv-btn-primary-bg`, `text-dv-btn-primary-text`, `hover:bg-dv-btn-primary-hover`)
+- **Ground**: `--color-dv-bg: #f7f5f0` (`bg-dv-bg`)
+- **Card**: `--color-dv-card: #efebe3` (`bg-dv-card`)
+- **Control**: `--color-dv-control: #ebe7df` (`bg-dv-control`), hover `--color-dv-control-hover: #dfd9cd` (`hover:bg-dv-control-hover`)
+- **Inset**: `--color-dv-surface: #e1dbd0` (`bg-dv-surface`)
+- **Inset Hover**: `--color-dv-surface-hover: #d3cbbd` (`hover:bg-dv-surface-hover`)
+- **Input Border**: `--color-dv-input-border: #d6d0c4` (`border-dv-input-border`); the only border allowed outside chrome and dividers
+- **Dividers**: `--color-dv-border: #e2ddd2`; strong: `--color-dv-surface-border: #d3cbbd`
+- **Primary Text**: `--color-dv-text: #1b1a17` (`text-dv-text`)
+- **Muted Text**: `--color-dv-muted: #6b665c` (`text-dv-muted`)
+- **Lead Text**: `--color-dv-lead: #4a463e` (`text-dv-lead`)
+- **Tinted Band & Raised Cards**: `--color-dv-band: #ece6db` (`bg-dv-band`), `--color-dv-band-card: #fbfaf7` (`bg-dv-band-card`)
+- **Featured Surface**: `--color-dv-featured-bg: #1b2a5c`, surface `#253775`, text `#fbfaf7`, ink `#b9c6eb`, line `#33478a`, CTA hover `#e7ecfa`
+- **Brand Accent**: `--color-dv-accent: #23377a` (`bg-dv-accent` / `text-dv-accent`), hover `--color-dv-accent-hover: #1b2a5c`, subtle `--color-dv-accent-subtle: #e6eaf4`, ink `--color-dv-accent-ink: #b9c6eb`, line `--color-dv-accent-line: #33478a`
+- **Primary Buttons**: `--dv-btn-primary-bg: #1b2a5c`, text `#fbfaf7`, hover `#142047` (`bg-dv-btn-primary-bg`, `text-dv-btn-primary-text`, `hover:bg-dv-btn-primary-hover`)
 - **Secondary Buttons**: solid control fill, borderless: `bg-dv-control hover:bg-dv-control-hover text-dv-text`. Inputs are the only bordered control.
+- **Closing CTA Banner**: `--color-dv-cta-bg: #1b2a5c`, text `#fbfaf7`, button `#fbfaf7` / `#1b2a5c`, hover `#e7ecfa`
 
 ### Corner Radius Standards
 - **Buttons & Interactive CTAs**: Use `rounded-full` (pill style). All clickable buttons, action triggers, and primary/secondary CTA links across the site use `rounded-full`. Hero buttons have thick vertical padding with snug horizontal padding (`py-3.5 sm:py-4 px-6 sm:px-7 gap-2.5 sm:gap-3`), while navbar buttons use compact pill padding (`h-10 px-4.5` on desktop).
@@ -176,7 +181,7 @@ Defined in `src/app/globals.css`. Token names are semantic, never color-based (`
   - Automatically hides when scrolling down past 80px (`-translate-y-full`).
   - Smoothly reveals when scrolling back up anywhere on the page using accumulated delta or when at the top of the page (`translate-y-0`).
   - Remains visible whenever the mobile menu drawer is open.
-  - Backdrop blur: `bg-dv-bg/40 backdrop-blur-md` (borderless frosted glass).
+  - Backdrop blur: `bg-dv-bg/90 backdrop-blur-md` (borderless frosted glass).
 - **Mobile Menu Drawer**:
   - Full-featured mobile drawer on `<lg` screens (`fixed inset-x-0 top-20 bottom-0`).
   - Backdrop blur: `bg-dv-bg/98 backdrop-blur-md border-t border-dv-border`.
@@ -217,4 +222,5 @@ Always verify these commands before concluding any task:
 6. Test HTTP 200 on all routes: `curl -I http://localhost:3000/` and `curl -I http://localhost:3000/pricing`.
 7. `grep -rn "hover:bg-dv-card/\|bg-dv-surface/" src/` - must return 0 results (no opacity-based surface hovers).
 8. `grep -rn "border border-" src/components/` - must return only the newsletter input (inputs are the only bordered elements).
+9. `grep -rn "tabular-nums\|tnum" src/` - must return 0 results (no monospaced figures).
 

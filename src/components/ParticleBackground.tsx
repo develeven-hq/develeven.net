@@ -14,11 +14,11 @@ export const PARTICLE_CONFIG = {
   colorMode: "gradient" as "gradient" | "single",
 
   // Single color (used when colorMode is "single")
-  singleColor: "#388BFD",
+  singleColor: "#23377a",
 
   // Gradient colors (used when colorMode is "gradient")
-  gradientStart: "#FF3366", // Color at start of angle (Top-Right default: vibrant red)
-  gradientEnd: "#388BFD",   // Color at end of angle (Bottom-Left default: electric blue)
+  gradientStart: "#5b70b8", // Color at start of angle (Top-Right: luminous slate-indigo)
+  gradientEnd: "#1b2a5c",   // Color at end of angle (Bottom-Left: deep midnight indigo)
 
   // Gradient angle in degrees (0° to 360°):
   //   45°  = Top-Right to Bottom-Left (current default)

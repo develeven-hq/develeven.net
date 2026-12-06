@@ -14,7 +14,7 @@ import {
   GameDevIcon,
   MaintenanceIcon,
   TerminalIcon,
-  ArrowUpRight,
+  ArrowRight,
 } from "@/components/ui/Icons";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
@@ -249,7 +249,7 @@ export default function Navbar() {
         onMouseEnter={handleNavMouseEnter}
         onMouseLeave={handleNavMouseLeave}
         className={`w-full fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-          isServicesOpen ? "bg-dv-bg" : "bg-dv-bg/60 backdrop-blur-3xl"
+          isServicesOpen ? "bg-dv-bg" : "bg-dv-bg/90 backdrop-blur-md"
         } ${
           isVisible || isMobileMenuOpen || isServicesOpen ? "translate-y-0" : "-translate-y-full"
         }`}
@@ -392,7 +392,7 @@ export default function Navbar() {
                   setIsServicesOpen(false);
                   handleNavClick(e, "/#services", "services");
                 }}
-                className="px-4.5 py-2 rounded-full bg-dv-surface hover:bg-dv-control-hover text-dv-text text-sm font-medium font-sans transition-colors duration-200 cursor-pointer inline-flex items-center gap-1.5"
+                className="px-4.5 py-2 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-text text-sm font-medium font-sans transition-colors duration-200 cursor-pointer inline-flex items-center gap-1.5"
               >
                 <span>See overview</span>
               </Link>
@@ -417,12 +417,12 @@ export default function Navbar() {
                         setIsServicesOpen(false);
                         handleNavClick(e, service.href, service.targetId);
                       }}
-                      className="flex items-center gap-3.5 px-3 py-1 rounded-lg text-dv-text hover:bg-dv-accent-subtle hover:text-dv-accent font-sans text-lg font-normal transition-colors duration-200 group cursor-pointer"
+                      className="flex items-center gap-3.5 px-3 py-1.5 rounded-lg text-dv-lead hover:bg-dv-card hover:text-dv-text font-sans text-lg font-normal transition-colors duration-200 group cursor-pointer"
                     >
-                      <div className="text-dv-text group-hover:text-dv-accent transition-colors duration-200 shrink-0">
+                      <div className="text-dv-muted group-hover:text-dv-text transition-colors duration-200 shrink-0">
                         <IconComponent size={20} />
                       </div>
-                      <span className="text-dv-text group-hover:text-dv-accent transition-colors duration-200">
+                      <span className="text-dv-lead group-hover:text-dv-text transition-colors duration-200">
                         {service.title}
                       </span>
                     </Link>
@@ -436,7 +436,7 @@ export default function Navbar() {
 
       {/* Backdrop blur overlay: covers the viewport below the header and blurs everything behind */}
       <div
-        className={`hidden lg:block fixed inset-0 top-18 z-40 bg-zinc-950/20 backdrop-blur-md transition-all duration-300 ease-in-out ${
+        className={`hidden lg:block fixed inset-0 top-18 z-40 bg-dv-text/20 backdrop-blur-md transition-all duration-300 ease-in-out ${
           isServicesOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -457,7 +457,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             if (link.label === "Services") {
               return (
-                <div key={link.label} className="w-full flex flex-col border-b border-dv-border/60 pb-1 mb-1">
+                <div key={link.label} className="w-full flex flex-col border-b border-dv-border pb-1 mb-1">
                   <button
                     type="button"
                     onClick={() => setIsMobileServicesOpen((prev) => !prev)}
@@ -485,12 +485,12 @@ export default function Navbar() {
                               setIsMobileMenuOpen(false);
                               handleNavClick(e, service.href, service.targetId);
                             }}
-                            className="py-2 px-2.5 rounded-lg text-sm font-medium font-sans text-dv-text hover:bg-dv-accent-subtle hover:text-dv-accent transition-colors duration-200 flex items-center gap-2.5 group cursor-pointer"
+                            className="py-2 px-2.5 rounded-lg text-sm font-medium font-sans text-dv-text hover:bg-dv-card transition-colors duration-200 flex items-center gap-2.5 group cursor-pointer"
                           >
-                            <div className="size-7 rounded-md bg-dv-surface flex items-center justify-center text-dv-text group-hover:text-dv-accent shrink-0 transition-colors duration-200">
+                            <div className="size-7 rounded-md bg-dv-surface flex items-center justify-center text-dv-text shrink-0">
                               <IconComponent size={14} />
                             </div>
-                            <span className="group-hover:text-dv-accent transition-colors duration-200">{service.title}</span>
+                            <span>{service.title}</span>
                           </Link>
                         );
                       })}
@@ -503,7 +503,7 @@ export default function Navbar() {
                         className="py-2 text-xs font-medium font-sans text-dv-text hover:underline inline-flex items-center gap-1 pt-1"
                       >
                         <span>See overview</span>
-                        <ArrowUpRight size={13} />
+                        <ArrowRight size={13} />
                       </Link>
                     </div>
                   )}

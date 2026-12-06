@@ -1,25 +1,221 @@
 import React from "react";
 import Image from "next/image";
-import { InspectIcon, ResilienceIcon, FoundationIcon } from "@/components/ui/Icons";
+
+function InspectDiagram() {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+      className="size-44 sm:size-48 text-dv-text"
+    >
+      {/* Drafting construction axes */}
+      <g
+        stroke="var(--color-dv-muted)"
+        strokeWidth="1"
+        strokeDasharray="2 3.5"
+      >
+        <line x1="87" y1="22" x2="87" y2="174" />
+        <line x1="22" y1="98" x2="166" y2="98" />
+      </g>
+
+      {/* Code & test review sheet */}
+      <g stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round">
+        <rect
+          x="36"
+          y="34"
+          width="102"
+          height="128"
+          rx="6"
+          fill="var(--color-dv-card)"
+        />
+        <line x1="36" y1="50" x2="138" y2="50" />
+        <circle cx="46" cy="42" r="1.5" />
+        <circle cx="53" cy="42" r="1.5" />
+        <line x1="48" y1="64" x2="88" y2="64" strokeLinecap="round" />
+        <line x1="56" y1="76" x2="114" y2="76" strokeLinecap="round" />
+        <line x1="56" y1="88" x2="98" y2="88" strokeLinecap="round" />
+        <line x1="48" y1="100" x2="94" y2="100" strokeLinecap="round" />
+        <line x1="56" y1="112" x2="96" y2="112" strokeLinecap="round" />
+
+        {/* Verified test check rows */}
+        <path
+          d="M48 130 L51 133 L57 127"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <line x1="64" y1="130" x2="94" y2="130" strokeLinecap="round" />
+        <path
+          d="M48 144 L51 147 L57 141"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <line x1="64" y1="144" x2="96" y2="144" strokeLinecap="round" />
+      </g>
+
+      {/* Inspection magnifying loupe */}
+      <g stroke="currentColor" strokeWidth="1.15">
+        <line
+          x1="152"
+          y1="138"
+          x2="170"
+          y2="156"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <circle
+          cx="132"
+          cy="118"
+          r="28"
+          fill="var(--color-dv-card)"
+        />
+        <circle
+          cx="132"
+          cy="118"
+          r="20"
+          stroke="var(--color-dv-muted)"
+          strokeWidth="1"
+          strokeDasharray="2 3.5"
+        />
+        <path
+          d="M122 118 L129 125 L143 111"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  );
+}
+
+function ResilienceDiagram() {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+      className="size-44 sm:size-48 text-dv-text"
+    >
+      {/* Outer protective halo and symmetry axes */}
+      <g
+        stroke="var(--color-dv-muted)"
+        strokeWidth="1"
+        strokeDasharray="2 3.5"
+      >
+        <circle cx="100" cy="100" r="72" />
+        <line x1="100" y1="18" x2="100" y2="182" />
+        <line x1="22" y1="100" x2="178" y2="100" />
+      </g>
+
+      {/* Double-walled architectural shield */}
+      <g stroke="currentColor" strokeWidth="1.15" strokeLinejoin="round">
+        <path
+          d="M100 34 L152 54 V98 C152 134 128 156 100 168 C72 156 48 134 48 98 V54 L100 34 Z"
+          fill="var(--color-dv-card)"
+        />
+        <path
+          d="M100 46 L141 62 V98 C141 127 122 146 100 156 C78 146 59 127 59 98 V62 L100 46 Z"
+          stroke="var(--color-dv-muted)"
+          strokeWidth="1"
+          strokeDasharray="2 3.5"
+        />
+        <path
+          d="M84 100 L95 111 L118 88"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Vertical anchor nodes */}
+      <g fill="currentColor">
+        <circle cx="100" cy="34" r="2" />
+        <circle cx="100" cy="168" r="2" />
+      </g>
+    </svg>
+  );
+}
+
+function FoundationDiagram() {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+      className="size-44 sm:size-48 text-dv-text"
+    >
+      {/* Dotted milestone grid & forward continuation */}
+      <g
+        stroke="var(--color-dv-muted)"
+        strokeWidth="1"
+        strokeDasharray="2 3.5"
+      >
+        <line x1="24" y1="62" x2="176" y2="62" />
+        <line x1="24" y1="100" x2="176" y2="100" />
+        <line x1="24" y1="138" x2="176" y2="138" />
+        <line x1="36" y1="36" x2="36" y2="164" />
+        <line x1="100" y1="36" x2="100" y2="164" />
+        <line x1="138" y1="36" x2="138" y2="164" />
+      </g>
+
+      {/* Mainline trunk, merge branch & forward chapter branch */}
+      <g
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <line x1="26" y1="100" x2="174" y2="100" />
+        <path d="M167 94 L174 100 L167 106" />
+        <path d="M62 100 C72 100 72 62 84 62 H116 C128 62 128 100 138 100" />
+        <path d="M62 100 C72 100 72 138 84 138 H144" />
+      </g>
+
+      {/* Dotted continuation beyond next chapter */}
+      <line
+        x1="144"
+        y1="138"
+        x2="172"
+        y2="138"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeDasharray="2 3.5"
+        strokeLinecap="round"
+      />
+
+      {/* Milestone nodes */}
+      <g stroke="currentColor" strokeWidth="1.15" fill="var(--color-dv-card)">
+        <circle cx="36" cy="100" r="5" />
+        <circle cx="62" cy="100" r="4.5" />
+        <circle cx="100" cy="62" r="4.5" />
+        <circle cx="100" cy="100" r="4.5" />
+        <circle cx="100" cy="138" r="4.5" />
+        <circle cx="138" cy="100" r="6" />
+        <circle cx="144" cy="138" r="4.5" />
+      </g>
+
+      <circle cx="36" cy="100" r="2" fill="currentColor" />
+      <circle cx="138" cy="100" r="2.5" fill="currentColor" />
+    </svg>
+  );
+}
 
 const PRINCIPLES = [
   {
     title: "Quality you can inspect",
     description:
       "Readable code, meaningful tests, and thoughtful reviews. No black boxes. No shortcuts you inherit later.",
-    icon: <InspectIcon size={24} />,
+    diagram: <InspectDiagram />,
   },
   {
     title: "Resilience by design",
     description:
       "Security, accessibility, and performance considered from day one - not added at the finish line.",
-    icon: <ResilienceIcon size={24} />,
+    diagram: <ResilienceDiagram />,
   },
   {
     title: "Built for the next chapter",
     description:
       "Practical architecture, clear documentation, and a codebase your team can confidently take forward.",
-    icon: <FoundationIcon size={24} />,
+    diagram: <FoundationDiagram />,
   },
 ];
 
@@ -43,24 +239,24 @@ export default function ApproachSection() {
 
         {/* Two Rows Layout */}
         <div className="w-full flex flex-col gap-4">
-          {/* Row 1: Three Principles Cards */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Row 1: Three Principles Cards with Wireframe Diagrams */}
+          <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {PRINCIPLES.map((p) => (
               <article
                 key={p.title}
-                className="w-full min-h-64 sm:min-h-72 p-6 sm:p-7 lg:p-8 bg-dv-card rounded-2xl flex flex-col justify-between"
+                className="w-full min-h-96 sm:min-h-104 lg:min-h-112 p-6 sm:p-7 lg:p-8 bg-dv-card rounded-2xl flex flex-col justify-between gap-6"
               >
-                {/* Top: Icon Box */}
-                <div className="size-10 flex items-center justify-center text-dv-text bg-dv-surface rounded-lg">
-                  {p.icon}
+                {/* Top: Geometric Wireframe Illustration */}
+                <div className="w-full flex-1 flex items-center justify-center py-6 sm:py-8">
+                  {p.diagram}
                 </div>
 
-                {/* Bottom: Label & Description */}
+                {/* Bottom: Title & Description */}
                 <div className="flex flex-col gap-2.5">
-                  <h3 className="text-dv-muted text-base font-normal font-sans tracking-normal">
+                  <h3 className="text-dv-text text-lg sm:text-xl font-medium font-sans tracking-tight leading-snug">
                     {p.title}
                   </h3>
-                  <p className="text-dv-text text-base sm:text-lg font-normal sm:font-normal font-sans leading-snug tracking-normal">
+                  <p className="text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed">
                     {p.description}
                   </p>
                 </div>

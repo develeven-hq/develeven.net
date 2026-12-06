@@ -7,7 +7,7 @@ import ServiceCapabilities, {
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
 import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
-import CTABanner from "@/components/sections/home/CTABanner";
+import ContactSection from "@/components/sections/ContactSection";
 import {
   MaintenanceIcon,
   InspectIcon,
@@ -168,11 +168,10 @@ export default function WebsiteMaintenancePage() {
         id="faq"
         heading="Common questions about website maintenance"
         faqs={maintenanceFaqs}
-        inquiryTitle="Need reliable support for your site?"
         buttonText="Discuss maintenance"
         buttonHref="/#contact"
       />
-      <CTABanner
+      <ContactSection
         headline={
           <>
             Keep your site fast,
@@ -180,8 +179,6 @@ export default function WebsiteMaintenancePage() {
             secure, and up to date.
           </>
         }
-        buttonText="Let’s talk"
-        ctaHref="/#contact"
       />
     </div>
   );

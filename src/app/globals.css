@@ -9,35 +9,50 @@
   color-scheme: light;
 
   /*
-   * DevEleven Contrast Ladder
-   * One ground, one card color. Every step up the interface moves exactly
-   * one step darker. Never place white on white, never move lighter on hover.
+   * DevEleven Contrast Ladder - Warm Paper & Midnight Indigo
+   * One warm paper ground, warm stone cards, deep midnight indigo signature.
    */
-  --dv-bg: #ffffff;                       /* ground: page + every section */
-  --dv-card: var(--color-gray-100);       /* cards                       */
-  --dv-surface: var(--color-gray-200);    /* insets inside cards         */
-  --dv-surface-hover: var(--color-gray-300); /* inset hover / pressed    */
-  /* Midpoints: the gray scale jumps 100 -> 200 (and 200 -> 300), so neither
-     step is usable on white. gray-100 is invisible, gray-200 reads heavy. */
-  --dv-control: #ececf0;                  /* neutral pills on the ground */
-  --dv-control-hover: #e1e1e6;
-  --dv-input-border: #dcdce1;             /* the only permitted border */
-  --dv-border: var(--color-gray-200);     /* internal dividers           */
-  --dv-surface-border: var(--color-gray-300); /* strong dividers         */
+  --dv-bg: #f7f5f0;                       /* warm paper ground: page + sections */
+  --dv-card: #efebe3;                     /* warm stone cards */
+  --dv-surface: #e1dbd0;                  /* insets & secondary CTAs inside cards */
+  --dv-surface-hover: #d3cbbd;            /* inset hover / pressed */
+  --dv-control: #ebe7df;                  /* neutral pills on the ground */
+  --dv-control-hover: #dfd9cd;
+  --dv-input-border: #d6d0c4;             /* the only permitted border */
+  --dv-border: #e2ddd2;                   /* internal dividers */
+  --dv-surface-border: #d3cbbd;           /* strong dividers & connectors */
 
-  --dv-text: var(--color-gray-950);
-  --dv-muted: var(--color-gray-600);
-  --dv-lead: var(--color-gray-700);
-  --dv-inverse-muted: var(--color-gray-300); /* label text over imagery */
+  --dv-text: #1b1a17;                     /* warm ink */
+  --dv-muted: #6b665c;
+  --dv-lead: #4a463e;
+  --dv-inverse-muted: #b9c6eb;            /* muted label text over dark indigo media */
 
-  --dv-accent: var(--color-blue-600);
-  --dv-accent-hover: var(--color-blue-700);
-  --dv-accent-subtle: #eff2f7;
+  --dv-accent: #23377a;                   /* Prussian indigo brand mark */
+  --dv-accent-hover: #1b2a5c;
+  --dv-accent-subtle: #e6eaf4;
+  --dv-accent-ink: #b9c6eb;
+  --dv-accent-line: #33478a;
 
-  /* Primary Button: dark surface with light text */
-  --dv-btn-primary-bg: var(--color-gray-950);
-  --dv-btn-primary-hover: var(--color-gray-800);
-  --dv-btn-primary-text: #ffffff;
+  --dv-band: #ece6db;                     /* single tinted section band per page */
+  --dv-band-card: #fbfaf7;                /* raised cards on a band & floating menus */
+
+  --dv-featured-bg: #1b2a5c;              /* deep midnight indigo featured surface */
+  --dv-featured-surface: #253775;         /* icon chip & tonal badge on featured surface */
+  --dv-featured-text: #fbfaf7;            /* primary text & CTA fill on featured surface */
+  --dv-featured-ink: #b9c6eb;             /* muted text on featured surface */
+  --dv-featured-line: #33478a;            /* divider on featured surface */
+  --dv-featured-btn-hover: #e7ecfa;       /* CTA hover on featured surface */
+
+  --dv-cta-bg: #1b2a5c;                   /* closing CTA banner */
+  --dv-cta-text: #fbfaf7;
+  --dv-cta-btn-bg: #fbfaf7;
+  --dv-cta-btn-text: #1b2a5c;
+  --dv-cta-btn-hover: #e7ecfa;
+
+  /* Primary Button: midnight indigo surface with warm ivory text */
+  --dv-btn-primary-bg: #1b2a5c;
+  --dv-btn-primary-hover: #142047;
+  --dv-btn-primary-text: #fbfaf7;
 }
 
 @theme {
@@ -63,6 +78,24 @@
   --color-dv-accent: var(--dv-accent);
   --color-dv-accent-hover: var(--dv-accent-hover);
   --color-dv-accent-subtle: var(--dv-accent-subtle);
+  --color-dv-accent-ink: var(--dv-accent-ink);
+  --color-dv-accent-line: var(--dv-accent-line);
+
+  --color-dv-band: var(--dv-band);
+  --color-dv-band-card: var(--dv-band-card);
+
+  --color-dv-featured-bg: var(--dv-featured-bg);
+  --color-dv-featured-surface: var(--dv-featured-surface);
+  --color-dv-featured-text: var(--dv-featured-text);
+  --color-dv-featured-ink: var(--dv-featured-ink);
+  --color-dv-featured-line: var(--dv-featured-line);
+  --color-dv-featured-btn-hover: var(--dv-featured-btn-hover);
+
+  --color-dv-cta-bg: var(--dv-cta-bg);
+  --color-dv-cta-text: var(--dv-cta-text);
+  --color-dv-cta-btn-bg: var(--dv-cta-btn-bg);
+  --color-dv-cta-btn-text: var(--dv-cta-btn-text);
+  --color-dv-cta-btn-hover: var(--dv-cta-btn-hover);
 
   --color-dv-btn-primary-bg: var(--dv-btn-primary-bg);
   --color-dv-btn-primary-hover: var(--dv-btn-primary-hover);
@@ -108,4 +141,77 @@ body {
 
 .dv-animate-fade-up {
   animation: dv-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------------------------------------------------------------------------
+   FAQ accordion smooth reveal (cross-browser grid-row + opacity transition)
+--------------------------------------------------------------------------- */
+.dv-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms ease-out, opacity 300ms ease-out;
+}
+
+.dv-faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.dv-faq-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.dv-faq-icon {
+  transition: transform 300ms ease-out;
+  transform: rotate(0deg);
+}
+
+.dv-faq-icon[data-open="true"] {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-faq-panel,
+  .dv-faq-icon {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Editorial project card - single stretched link with card-level focus ring
+--------------------------------------------------------------------------- */
+.dv-project-card:has(a.dv-card-link) {
+  position: relative;
+}
+
+.dv-project-card a.dv-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.dv-project-card:has(a.dv-card-link:focus-visible) {
+  outline: 2px solid var(--color-dv-text);
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+.dv-project-media {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dv-project-card:hover .dv-project-media {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-project-media {
+    transition: none;
+  }
+
+  .dv-project-card:hover .dv-project-media {
+    transform: none;
+  }
 }

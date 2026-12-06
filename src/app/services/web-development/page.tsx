@@ -7,7 +7,7 @@ import ServiceCapabilities, {
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
 import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
-import CTABanner from "@/components/sections/home/CTABanner";
+import ContactSection from "@/components/sections/ContactSection";
 import {
   WebDevIcon,
   InspectIcon,
@@ -169,11 +169,10 @@ export default function WebDevelopmentPage() {
         id="faq"
         heading="Common questions about our web development"
         faqs={webFaqs}
-        inquiryTitle="Have a specific project in mind?"
         buttonText="Discuss your project"
         buttonHref="/#contact"
       />
-      <CTABanner
+      <ContactSection
         headline={
           <>
             Big ambition?
@@ -181,8 +180,6 @@ export default function WebDevelopmentPage() {
             Let’s build your website.
           </>
         }
-        buttonText="Let’s talk"
-        ctaHref="/#contact"
       />
     </div>
   );
