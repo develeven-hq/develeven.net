@@ -127,7 +127,7 @@ export default function PricingCard({
 
       {/* Features Checklist */}
       <div className="w-full flex flex-col items-start gap-3">
-        <span className={`text-sm lg:text-base font-medium font-sans ${primaryTextClass}`}>
+        <span className={`text-sm font-medium font-sans ${primaryTextClass}`}>
           {featuresLabel}
         </span>
         <div className="w-full flex flex-col items-start gap-2.5">
