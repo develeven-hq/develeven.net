@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Button from "@/components/ui/Button";
 import { BrandLogo } from "@/components/ui/Icons";
@@ -10,10 +10,20 @@ const ParticleBackground = dynamic(
   { ssr: false }
 );
 
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export default function HeroSection() {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+
   return (
     <section className="relative w-full bg-dv-bg overflow-hidden min-h-[80vh] flex items-center justify-center">
-      <ParticleBackground />
+      {isClient && <ParticleBackground />}
       <div className="relative z-10 w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-28 sm:py-32 lg:py-36 flex flex-col items-center justify-center text-center gap-10 lg:gap-12">
         {/* Eyebrow */}
         <div

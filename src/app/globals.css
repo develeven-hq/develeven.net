@@ -215,3 +215,64 @@ body {
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Navbar anchored popover, mobile drawer, and accordion reveal
+--------------------------------------------------------------------------- */
+.dv-nav-popover {
+  transform-origin: top left;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 180ms ease-out;
+}
+
+.dv-nav-popover[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dv-nav-drawer {
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease-out, transform 220ms ease-out, visibility 220ms ease-out;
+}
+
+.dv-nav-drawer[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dv-nav-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  clip-path: inset(-4px);
+  transition: grid-template-rows 240ms ease-out, opacity 240ms ease-out;
+}
+
+.dv-nav-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.dv-nav-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-nav-popover,
+  .dv-nav-drawer,
+  .dv-nav-accordion {
+    transition: none;
+    transform: none;
+  }
+}

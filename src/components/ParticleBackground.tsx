@@ -1,8 +1,28 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+
+function seededUnit(seed: number): number {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function subscribeResize(onStoreChange: () => void) {
+  window.addEventListener("resize", onStoreChange);
+  return () => window.removeEventListener("resize", onStoreChange);
+}
+
+function getResponsiveCount(): number {
+  return window.innerWidth < 768
+    ? PARTICLE_CONFIG.particleCountMobile
+    : PARTICLE_CONFIG.particleCountDesktop;
+}
+
+function getServerCount(): number {
+  return PARTICLE_CONFIG.particleCountDesktop;
+}
 
 // ===========================================================================
 // PARTICLE APPEARANCE CONFIGURATION
@@ -432,9 +452,9 @@ function ParticlesScene({
       pos[i * 3 + 1] = yf;
       pos[i * 3 + 2] = isBack ? -zf : zf;
 
-      seeds[i * 3 + 0] = Math.random();
-      seeds[i * 3 + 1] = Math.random();
-      seeds[i * 3 + 2] = Math.random();
+      seeds[i * 3 + 0] = seededUnit(i * 3 + 1);
+      seeds[i * 3 + 1] = seededUnit(i * 3 + 2);
+      seeds[i * 3 + 2] = seededUnit(i * 3 + 3);
     }
 
     // Initial synchronous sample (may be pre-font-load, updated below)
@@ -602,31 +622,12 @@ export default function ParticleBackground({
   const resolvedCountProp = count ?? particleCount;
 
   // Responsive particle count - uses PARTICLE_CONFIG defaults or user override
-  const [resolvedCount, setResolvedCount] = useState<number>(() => {
-    if (resolvedCountProp !== undefined) return resolvedCountProp;
-    if (typeof window !== "undefined") {
-      return window.innerWidth < 768
-        ? PARTICLE_CONFIG.particleCountMobile
-        : PARTICLE_CONFIG.particleCountDesktop;
-    }
-    return PARTICLE_CONFIG.particleCountDesktop;
-  });
-
-  useEffect(() => {
-    if (resolvedCountProp !== undefined) {
-      setResolvedCount(resolvedCountProp);
-      return;
-    }
-    const onResize = () =>
-      setResolvedCount(
-        window.innerWidth < 768
-          ? PARTICLE_CONFIG.particleCountMobile
-          : PARTICLE_CONFIG.particleCountDesktop
-      );
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [resolvedCountProp]);
+  const responsiveCount = useSyncExternalStore(
+    subscribeResize,
+    getResponsiveCount,
+    getServerCount
+  );
+  const resolvedCount = resolvedCountProp ?? responsiveCount;
 
   // Attach pointer events to the PARENT of the wrapper div (the hero section),
   // not to the pointer-events-none canvas overlay.
