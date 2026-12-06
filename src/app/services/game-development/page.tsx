@@ -7,7 +7,7 @@ import ServiceCapabilities, {
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
 import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
-import CTABanner from "@/components/sections/home/CTABanner";
+import ContactSection from "@/components/sections/ContactSection";
 import {
   GameDevIcon,
   InspectIcon,
@@ -168,11 +168,10 @@ export default function GameDevelopmentPage() {
         id="faq"
         heading="Common questions about game development"
         faqs={gameFaqs}
-        inquiryTitle="Got a game concept in mind?"
         buttonText="Discuss your game"
         buttonHref="/#contact"
       />
-      <CTABanner
+      <ContactSection
         headline={
           <>
             Got a game in mind?
@@ -180,8 +179,6 @@ export default function GameDevelopmentPage() {
             Let’s make it playable.
           </>
         }
-        buttonText="Let’s talk"
-        ctaHref="/#contact"
       />
     </div>
   );

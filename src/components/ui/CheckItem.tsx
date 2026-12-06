@@ -1,15 +1,26 @@
 import React from "react";
 import { CheckIcon } from "./Icons";
 
-export default function CheckItem({ children }: { children: React.ReactNode }) {
+export default function CheckItem({
+  children,
+  tone = "default",
+}: {
+  children: React.ReactNode;
+  tone?: "default" | "inverse";
+}) {
+  const textColorClass =
+    tone === "inverse" ? "text-dv-featured-text" : "text-dv-text";
+  const iconColorClass =
+    tone === "inverse" ? "text-dv-featured-ink" : "text-dv-muted";
+
   return (
     <div className="w-full flex items-start gap-2.5">
-      <div className="py-1.5 flex items-center justify-center shrink-0">
-        <div className="flex items-center justify-center shrink-0 text-dv-text">
-          <CheckIcon size={16} />
-        </div>
+      <div className={`mt-0.5 flex items-center justify-center shrink-0 ${iconColorClass}`}>
+        <CheckIcon size={15} />
       </div>
-      <span className="flex-1 text-dv-text text-sm lg:text-base font-normal font-sans leading-6 tracking-normal wrap-break-word">
+      <span
+        className={`flex-1 ${textColorClass} text-sm font-normal font-sans leading-snug tracking-normal wrap-break-word`}
+      >
         {children}
       </span>
     </div>

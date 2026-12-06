@@ -11,7 +11,7 @@ interface ButtonProps {
   onClick?: () => void;
   href?: string;
   fullWidth?: boolean;
-  arrowDirection?: "up-right" | "down";
+  arrowDirection?: "right" | "up-right" | "down";
 }
 
 export default function Button({
@@ -21,11 +21,11 @@ export default function Button({
   onClick,
   href,
   fullWidth = false,
-  arrowDirection = "up-right",
+  arrowDirection = "right",
 }: ButtonProps) {
   const variantStyles = {
     primary:
-      "bg-dv-btn-primary-bg text-dv-btn-primary-text hover:bg-dv-btn-primary-hover transition-all duration-200 group",
+      "bg-dv-btn-primary-bg text-dv-btn-primary-text hover:bg-dv-btn-primary-hover transition-colors duration-200 group",
     secondary:
       "bg-dv-control hover:bg-dv-control-hover text-dv-text transition-colors duration-200 group",
     "secondary-inset":
@@ -55,7 +55,10 @@ export default function Button({
           className="transition-transform duration-200 group-hover:translate-y-0.5"
         />
       ) : (
-        <ArrowIcon color={arrowColor} />
+        <ArrowIcon
+          color={arrowColor}
+          direction={arrowDirection === "up-right" ? "up-right" : "right"}
+        />
       )}
     </>
   );

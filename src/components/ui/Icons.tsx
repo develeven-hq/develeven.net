@@ -1,6 +1,7 @@
 import React from "react";
 import {
   ArrowUpRight as LucideArrowUpRight,
+  ArrowRight as LucideArrowRight,
   ArrowDown as LucideArrowDown,
   Check as LucideCheck,
   Info as LucideInfo,
@@ -31,6 +32,9 @@ import {
   Loader,
   SlidersHorizontal,
   DollarSign as LucideDollarSign,
+  Mail,
+  MapPin,
+  Copy,
 } from "lucide-react";
 
 interface IconProps {
@@ -40,7 +44,7 @@ interface IconProps {
   strokeWidth?: number;
 }
 
-/** Arrow Up-Right (↗) for buttons, links, and clickables */
+/** Arrow Up-Right (↗) for external links and actions */
 export function ArrowUpRight({
   className = "",
   size = 18,
@@ -52,6 +56,25 @@ export function ArrowUpRight({
       size={size}
       color={color}
       strokeWidth={strokeWidth}
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    />
+  );
+}
+
+/** Arrow Right (→) for internal navigation and forward actions */
+export function ArrowRight({
+  className = "",
+  size = 18,
+  color = "currentColor",
+  strokeWidth = 1.5,
+}: IconProps) {
+  return (
+    <LucideArrowRight
+      size={size}
+      color={color}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
       className={`shrink-0 ${className}`}
     />
   );
@@ -813,6 +836,80 @@ export function SpinnerIcon({
       strokeWidth={strokeWidth}
       className={`shrink-0 ${className}`}
     />
+  );
+}
+
+/** Mail icon for email contact rows */
+export function MailIcon({
+  className = "",
+  size = 20,
+  color = "currentColor",
+  strokeWidth = 1.5,
+}: IconProps) {
+  return (
+    <Mail
+      size={size}
+      color={color}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    />
+  );
+}
+
+/** Map pin icon for studio location */
+export function MapPinIcon({
+  className = "",
+  size = 20,
+  color = "currentColor",
+  strokeWidth = 1.5,
+}: IconProps) {
+  return (
+    <MapPin
+      size={size}
+      color={color}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    />
+  );
+}
+
+/** Copy icon for copy-to-clipboard actions */
+export function CopyIcon({
+  className = "",
+  size = 16,
+  color = "currentColor",
+  strokeWidth = 1.5,
+}: IconProps) {
+  return (
+    <Copy
+      size={size}
+      color={color}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    />
+  );
+}
+
+/** WhatsApp brand icon */
+export function WhatsAppIcon({
+  className = "",
+  size = 18,
+}: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      className={`shrink-0 ${className}`}
+      aria-hidden="true"
+    >
+      <path d="M12.031 2C6.506 2 2.01 6.495 2.008 12.02c0 1.766.462 3.49 1.339 5.008L2 22l5.098-1.336a9.97 9.97 0 0 0 4.929 1.304h.004c5.524 0 10.02-4.496 10.022-10.021A9.96 9.96 0 0 0 19.124 4.93 9.958 9.958 0 0 0 12.031 2Zm5.847 14.17c-.248.698-1.44 1.333-1.995 1.416-.515.077-1.167.11-1.883-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.953-4.316-5.103-4.515-.149-.199-1.217-1.621-1.217-3.092 0-1.471.77-2.194 1.044-2.493.274-.299.597-.374.796-.374.199 0 .398.002.572.01.184.009.43-.07.673.514.248.598.846 2.069.92 2.219.075.15.125.324.025.523-.1.2-.15.324-.299.498-.149.174-.314.389-.448.523-.149.149-.304.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.484.299.149.473.124.647-.075.174-.199.746-.872.946-1.171.199-.299.398-.249.672-.149.274.1 1.742.822 2.041.971.299.15.498.224.572.349.075.125.075.722-.173 1.42Z" />
+    </svg>
   );
 }
 

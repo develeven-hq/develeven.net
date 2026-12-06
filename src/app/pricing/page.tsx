@@ -4,7 +4,7 @@ import PricingHero from "@/components/sections/pricing/PricingHero";
 import WebsitePricing from "@/components/sections/pricing/WebsitePricing";
 // import PricingProcess from "@/components/sections/pricing/PricingProcess";
 import PricingFAQ from "@/components/sections/pricing/PricingFAQ";
-import CTABanner from "@/components/sections/home/CTABanner";
+import ContactSection from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -19,7 +19,7 @@ export default function PricingPage() {
       <WebsitePricing />
       {/* <PricingProcess /> */}
       <PricingFAQ />
-      <CTABanner
+      <ContactSection
         headline={
           <>
             Big ambition?
@@ -27,7 +27,6 @@ export default function PricingPage() {
             Let’s define the build.
           </>
         }
-        buttonText="Let’s talk"
       />
     </div>
   );

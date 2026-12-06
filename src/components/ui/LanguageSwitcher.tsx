@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { GlobeIcon, ChevronDownIcon, CheckIcon } from "@/components/ui/Icons";
 
 export const LANGUAGES = [
@@ -10,6 +10,34 @@ export const LANGUAGES = [
   { code: "ur", label: "اردو" },
   { code: "ja", label: "日本語" },
 ];
+
+const LANG_STORAGE_KEY = "develeven_lang";
+const LANG_CHANGE_EVENT = "develeven_lang_change";
+
+function subscribeLanguage(onStoreChange: () => void) {
+  window.addEventListener(LANG_CHANGE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    window.removeEventListener(LANG_CHANGE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+  };
+}
+
+function getLanguageSnapshot(): string {
+  try {
+    const stored = localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored && LANGUAGES.some((l) => l.label === stored)) {
+      return stored;
+    }
+  } catch {
+    // Ignore in restricted environments
+  }
+  return "English";
+}
+
+function getServerLanguageSnapshot(): string {
+  return "English";
+}
 
 interface LanguageSwitcherProps {
   className?: string;
@@ -22,38 +50,23 @@ export default function LanguageSwitcher({
   direction = "down",
   showLabelOnMobile = false,
 }: LanguageSwitcherProps) {
-  const [selectedLang, setSelectedLang] = useState("English");
+  const selectedLang = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot
+  );
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Read from localStorage if set
-    try {
-      const stored = localStorage.getItem("develeven_lang");
-      if (stored && LANGUAGES.some((l) => l.label === stored)) {
-        setSelectedLang(stored);
-      }
-    } catch {
-      // Ignore in restricted environments
-    }
-
-    const handleLangSync = (e: Event) => {
-      const customEvent = e as CustomEvent<string>;
-      if (customEvent.detail) {
-        setSelectedLang(customEvent.detail);
-      }
-    };
-
-    window.addEventListener("develeven_lang_change", handleLangSync);
-    return () => window.removeEventListener("develeven_lang_change", handleLangSync);
-  }, []);
 
   // Close when clicking outside or pressing Escape
   useEffect(() => {
     if (!isOpen) return;
 
     const handlePointerDown = (e: MouseEvent | TouchEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -76,29 +89,26 @@ export default function LanguageSwitcher({
   }, [isOpen]);
 
   const selectLanguage = (langLabel: string) => {
-    setSelectedLang(langLabel);
     setIsOpen(false);
     try {
-      localStorage.setItem("develeven_lang", langLabel);
+      localStorage.setItem(LANG_STORAGE_KEY, langLabel);
     } catch {
       // Ignore
     }
     window.dispatchEvent(
-      new CustomEvent("develeven_lang_change", { detail: langLabel })
+      new CustomEvent(LANG_CHANGE_EVENT, { detail: langLabel })
     );
   };
 
   const menuPosition =
-    direction === "up"
-      ? "bottom-full mb-2"
-      : "top-full mt-2";
+    direction === "up" ? "bottom-full mb-2" : "top-full mt-2";
 
   return (
     <div ref={containerRef} className="relative inline-block text-left shrink-0">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`h-10 px-3 sm:px-3.5 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-text flex items-center gap-2 text-xs sm:text-sm font-medium font-sans transition-colors duration-200 cursor-pointer shrink-0 ${className}`}
+        className={`h-10 px-3 sm:px-3.5 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-text flex items-center gap-2 text-xs sm:text-sm font-medium font-sans transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${className}`}
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-label={`${selectedLang} - Select language`}
@@ -119,7 +129,7 @@ export default function LanguageSwitcher({
         <div
           role="menu"
           aria-orientation="vertical"
-          className={`absolute right-0 ${menuPosition} w-40 py-1.5 bg-dv-card rounded-lg shadow-2xl z-50 flex flex-col overflow-hidden`}
+          className={`absolute right-0 ${menuPosition} w-40 py-1.5 bg-dv-band-card rounded-xl shadow-lg z-50 flex flex-col overflow-hidden`}
         >
           {LANGUAGES.map((lang) => {
             const isSelected = selectedLang === lang.label;
@@ -129,10 +139,10 @@ export default function LanguageSwitcher({
                 type="button"
                 role="menuitem"
                 onClick={() => selectLanguage(lang.label)}
-                className={`px-3.5 py-2 text-xs sm:text-sm text-left font-sans transition-colors duration-200 cursor-pointer flex items-center justify-between hover:bg-dv-accent-subtle ${
+                className={`px-3.5 py-2 text-xs sm:text-sm text-left font-sans transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-dv-text ${
                   isSelected
-                    ? "text-dv-accent bg-dv-surface font-medium"
-                    : "hover:text-dv-accent hover:bg-dv-accent-subtle"
+                    ? "bg-dv-card text-dv-accent font-medium"
+                    : "text-dv-lead hover:bg-dv-card hover:text-dv-text"
                 }`}
               >
                 <span>{lang.label}</span>

@@ -13,8 +13,7 @@ import {
   CustomSoftwareIcon,
   GameDevIcon,
   MaintenanceIcon,
-  TerminalIcon,
-  ArrowUpRight,
+  ArrowRight,
 } from "@/components/ui/Icons";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
@@ -65,11 +64,49 @@ const servicesList: ServiceDropdownItem[] = [
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
+  const [servicesOpenPath, setServicesOpenPath] = useState<string | null>(null);
+  const [mobileServicesOpenPath, setMobileServicesOpenPath] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
+
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const servicesWrapperRef = useRef<HTMLDivElement>(null);
+  const servicesTriggerRef = useRef<HTMLButtonElement>(null);
+  const hoverPreviewRef = useRef(false);
+
+  const isMobileMenuOpen = mobileMenuPath === pathname;
+  const isServicesOpen = servicesOpenPath === pathname;
+  const isMobileServicesOpen = mobileServicesOpenPath === pathname;
+  const isServicesActive = pathname.startsWith("/services/");
+
+  const setIsMobileMenuOpen = (
+    next: boolean | ((prev: boolean) => boolean)
+  ) => {
+    setMobileMenuPath((prevPath) => {
+      const prev = prevPath === pathname;
+      const open = typeof next === "function" ? next(prev) : next;
+      return open ? pathname : null;
+    });
+  };
+
+  const setIsServicesOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    setServicesOpenPath((prevPath) => {
+      const prev = prevPath === pathname;
+      const open = typeof next === "function" ? next(prev) : next;
+      return open ? pathname : null;
+    });
+  };
+
+  const setIsMobileServicesOpen = (
+    next: boolean | ((prev: boolean) => boolean)
+  ) => {
+    setMobileServicesOpenPath((prevPath) => {
+      const prev = prevPath === pathname;
+      const open = typeof next === "function" ? next(prev) : next;
+      return open ? pathname : null;
+    });
+  };
 
   const clearCloseTimeout = () => {
     if (timeoutRef.current) {
@@ -78,25 +115,44 @@ export default function Navbar() {
     }
   };
 
-  const handleServicesTriggerMouseEnter = () => {
-    clearCloseTimeout();
-    setIsServicesOpen(true);
+  const handleServicesPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover)").matches &&
+      e.pointerType !== "touch"
+    ) {
+      clearCloseTimeout();
+      if (!isServicesOpen) {
+        hoverPreviewRef.current = true;
+        setIsServicesOpen(true);
+      }
+    }
   };
 
-  const handleNavMouseEnter = () => {
-    clearCloseTimeout();
-  };
-
-  const handleNavMouseLeave = () => {
+  const handleServicesPointerLeave = () => {
     clearCloseTimeout();
     timeoutRef.current = setTimeout(() => {
+      hoverPreviewRef.current = false;
       setIsServicesOpen(false);
-    }, 180);
+    }, 160);
   };
 
-  const handleOtherNavLinkMouseEnter = () => {
+  const handleServicesTriggerClick = () => {
     clearCloseTimeout();
-    setIsServicesOpen(false);
+    if (isServicesOpen && hoverPreviewRef.current) {
+      hoverPreviewRef.current = false;
+      return;
+    }
+    hoverPreviewRef.current = false;
+    setIsServicesOpen((prev) => !prev);
+  };
+
+  const handleServicesBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    const related = e.relatedTarget as Node | null;
+    if (related && servicesWrapperRef.current && !servicesWrapperRef.current.contains(related)) {
+      hoverPreviewRef.current = false;
+      setIsServicesOpen(false);
+    }
   };
 
   const handleNavClick = (
@@ -104,6 +160,7 @@ export default function Navbar() {
     href: string,
     targetId?: string
   ) => {
+    hoverPreviewRef.current = false;
     setIsMobileMenuOpen(false);
     setIsServicesOpen(false);
 
@@ -137,90 +194,123 @@ export default function Navbar() {
     if (targetId) {
       const element = document.getElementById(targetId);
       if (element) {
-        // Target element exists on current page: smooth scroll inside the page
         e.preventDefault();
         element.scrollIntoView({ behavior: "smooth" });
         window.history.pushState(null, "", href);
       } else {
-        // Target element is on a different route: navigate to the target anchor
         e.preventDefault();
         router.push(href);
       }
     }
   };
 
-  // Show navbar when scrolling back up; hide when scrolling down
+  // Show navbar when scrolling back up; hide when scrolling down; track scroll state for hairline
   useEffect(() => {
     let lastScrollY = window.scrollY;
     let accumulatedDelta = 0;
-    let ticking = false;
+    let rafId: number | null = null;
+
+    const initRafId = window.requestAnimationFrame(() => {
+      setIsScrolled(window.scrollY > 8);
+    });
 
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const currentScrollY = window.scrollY;
 
-          // Always visible at the top of the page
-          if (currentScrollY <= 80) {
-            setIsVisible(true);
-            accumulatedDelta = 0;
-            lastScrollY = currentScrollY;
-            ticking = false;
-            return;
-          }
+        setIsScrolled(currentScrollY > 8);
 
-          const diff = currentScrollY - lastScrollY;
-
-          // Close services dropdown on substantial scroll
-          if (Math.abs(diff) > 15) {
-            setIsServicesOpen(false);
-          }
-
-          // Reset accumulated delta when scroll direction changes
-          if ((diff > 0 && accumulatedDelta < 0) || (diff < 0 && accumulatedDelta > 0)) {
-            accumulatedDelta = 0;
-          }
-
-          accumulatedDelta += diff;
-
-          // Scrolling down -> hide navbar
-          if (accumulatedDelta > 20) {
-            setIsVisible(false);
-          }
-          // Scrolling back up -> reveal navbar
-          else if (accumulatedDelta < -15) {
-            setIsVisible(true);
-          }
-
+        // Always visible at the top of the page
+        if (currentScrollY <= 80) {
+          setIsVisible(true);
+          accumulatedDelta = 0;
           lastScrollY = currentScrollY;
-          ticking = false;
-        });
-        ticking = true;
-      }
+          return;
+        }
+
+        const diff = currentScrollY - lastScrollY;
+
+        // Close services popover on substantial scroll
+        if (Math.abs(diff) > 15) {
+          hoverPreviewRef.current = false;
+          setServicesOpenPath(null);
+        }
+
+        // Reset accumulated delta when scroll direction changes
+        if (
+          (diff > 0 && accumulatedDelta < 0) ||
+          (diff < 0 && accumulatedDelta > 0)
+        ) {
+          accumulatedDelta = 0;
+        }
+
+        accumulatedDelta += diff;
+
+        if (accumulatedDelta > 20) {
+          setIsVisible(false);
+        } else if (accumulatedDelta < -15) {
+          setIsVisible(true);
+        }
+
+        lastScrollY = currentScrollY;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(initRafId);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
-  // Close menus whenever route changes
+  // Outside pointerdown closes Services popover when open
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-    setIsServicesOpen(false);
-    setIsMobileServicesOpen(false);
-  }, [pathname]);
+    if (!isServicesOpen) return;
 
-  // Close on Escape key press
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        servicesWrapperRef.current &&
+        !servicesWrapperRef.current.contains(e.target as Node)
+      ) {
+        hoverPreviewRef.current = false;
+        setServicesOpenPath(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isServicesOpen]);
+
+  // Close on Escape key press and restore trigger focus if focus was inside Services
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsMobileMenuOpen(false);
-        setIsServicesOpen(false);
+        const activeEl = document.activeElement;
+        const focusInServices =
+          isServicesOpen &&
+          servicesWrapperRef.current &&
+          activeEl &&
+          servicesWrapperRef.current.contains(activeEl);
+
+        hoverPreviewRef.current = false;
+        setMobileMenuPath(null);
+        setServicesOpenPath(null);
+
+        if (focusInServices) {
+          servicesTriggerRef.current?.focus();
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [isServicesOpen]);
 
   // Lock body scroll when mobile menu is active
   useEffect(() => {
@@ -246,22 +336,23 @@ export default function Navbar() {
   return (
     <>
       <header
-        onMouseEnter={handleNavMouseEnter}
-        onMouseLeave={handleNavMouseLeave}
-        className={`w-full fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-          isServicesOpen ? "bg-dv-bg" : "bg-dv-bg/60 backdrop-blur-3xl"
+        className={`w-full fixed top-0 left-0 right-0 z-50 bg-dv-bg/90 backdrop-blur-md border-b transition-[transform,border-color,background-color] duration-300 ease-in-out ${
+          isScrolled && !isMobileMenuOpen
+            ? "border-dv-border"
+            : "border-transparent"
         } ${
-          isVisible || isMobileMenuOpen || isServicesOpen ? "translate-y-0" : "-translate-y-full"
+          isVisible || isMobileMenuOpen || isServicesOpen
+            ? "translate-y-0"
+            : "-translate-y-full"
         }`}
       >
-        <div className="w-full max-w-8xl mx-auto h-18 lg:h-18 px-6 sm:px-8 lg:px-16 flex justify-between items-center">
+        <div className="w-full max-w-8xl mx-auto h-18 px-6 sm:px-8 lg:px-16 flex justify-between items-center">
           {/* Left container: Brand Logo & Desktop Navigation */}
-          <div className="flex items-center gap-10 xl:gap-12">
-            {/* Logo */}
+          <div className="flex items-center gap-8 xl:gap-10">
             <Link
               href="/"
               onClick={(e) => handleNavClick(e, "/")}
-              className="flex items-center gap-3 overflow-hidden group"
+              className="flex items-center gap-3 overflow-hidden group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <BrandLogo
                 size={24}
@@ -273,31 +364,126 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation links */}
-            <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
+            <nav
+              aria-label="Primary"
+              className="hidden lg:flex items-center gap-1 xl:gap-1.5"
+            >
               {navLinks.map((link) => {
                 if (link.label === "Services") {
+                  const triggerActive = isServicesOpen || isServicesActive;
                   return (
-                    <div key={link.label} className="relative inline-flex items-center">
+                    <div
+                      key={link.label}
+                      ref={servicesWrapperRef}
+                      onPointerEnter={handleServicesPointerEnter}
+                      onPointerLeave={handleServicesPointerLeave}
+                      onBlur={handleServicesBlur}
+                      className="relative inline-flex items-center"
+                    >
                       <button
+                        ref={servicesTriggerRef}
                         type="button"
-                        onClick={() => setIsServicesOpen((prev) => !prev)}
-                        onMouseEnter={handleServicesTriggerMouseEnter}
-                        className={`inline-flex items-center gap-1.5 py-1 text-base font-medium tracking-[0.24px] font-sans transition-colors duration-200 cursor-pointer ${
-                          isServicesOpen
-                            ? "text-dv-text"
-                            : "text-dv-lead hover:text-dv-text"
+                        onClick={handleServicesTriggerClick}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium tracking-normal font-sans transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
+                          triggerActive
+                            ? "bg-dv-control text-dv-text"
+                            : "text-dv-lead hover:text-dv-text hover:bg-dv-control"
                         }`}
                         aria-expanded={isServicesOpen}
-                        aria-haspopup="true"
+                        aria-controls="services-popover"
                       >
                         <span>Services</span>
                         <ChevronDownIcon
                           size={14}
                           className={`transition-transform duration-200 shrink-0 ${
-                            isServicesOpen ? "rotate-180 text-dv-text" : "text-dv-lead"
+                            isServicesOpen
+                              ? "rotate-180 text-dv-text"
+                              : isServicesActive
+                              ? "text-dv-text"
+                              : "text-dv-lead"
                           }`}
                         />
                       </button>
+
+                      {/* Compact Anchored Services Popover */}
+                      <div
+                        id="services-popover"
+                        data-open={isServicesOpen}
+                        inert={!isServicesOpen}
+                        className="dv-nav-popover absolute left-0 top-full pt-2.5 z-50"
+                      >
+                        <div className="w-72 bg-dv-band-card rounded-2xl shadow-lg p-1.5">
+                          <ul className="flex flex-col gap-0.5">
+                            {servicesList.map((service) => {
+                              const IconComponent = service.icon;
+                              const isCurrentService = pathname === service.href;
+                              return (
+                                <li key={service.title}>
+                                  <Link
+                                    href={service.href}
+                                    aria-current={
+                                      isCurrentService ? "page" : undefined
+                                    }
+                                    onClick={(e) => {
+                                      hoverPreviewRef.current = false;
+                                      setIsServicesOpen(false);
+                                      handleNavClick(
+                                        e,
+                                        service.href,
+                                        service.targetId
+                                      );
+                                    }}
+                                    className={`group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
+                                      isCurrentService
+                                        ? "bg-dv-card"
+                                        : "hover:bg-dv-card"
+                                    }`}
+                                  >
+                                    <div
+                                      className={`size-8 rounded-lg flex items-center justify-center text-dv-text shrink-0 transition-colors duration-200 ${
+                                        isCurrentService
+                                          ? "bg-dv-surface"
+                                          : "bg-dv-card group-hover:bg-dv-surface"
+                                      }`}
+                                    >
+                                      <IconComponent size={16} />
+                                    </div>
+                                    <span className="flex-1 text-sm font-medium font-sans text-dv-text">
+                                      {service.title}
+                                    </span>
+                                    <ArrowRight
+                                      size={14}
+                                      className={`text-dv-muted shrink-0 transition-all duration-200 ${
+                                        isCurrentService
+                                          ? "opacity-100 translate-x-0"
+                                          : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
+                                      }`}
+                                    />
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+
+                          <div className="mt-1.5 pt-1.5 border-t border-dv-border">
+                            <Link
+                              href="/#services"
+                              onClick={(e) => {
+                                hoverPreviewRef.current = false;
+                                setIsServicesOpen(false);
+                                handleNavClick(e, "/#services", "services");
+                              }}
+                              className="group w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium font-sans text-dv-lead hover:text-dv-text hover:bg-dv-card transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+                            >
+                              <span>View all services</span>
+                              <ArrowRight
+                                size={13}
+                                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                              />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   );
                 }
@@ -308,12 +494,12 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    onMouseEnter={handleOtherNavLinkMouseEnter}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={(e) => handleNavClick(e, link.href, link.targetId)}
-                    className={`py-1 text-base font-medium tracking-[0.24px] font-sans transition-colors duration-200 ${
+                    className={`px-3.5 py-1.5 rounded-full text-sm font-medium tracking-normal font-sans transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
                       isActive
-                        ? "text-dv-text"
-                        : "text-dv-lead hover:text-dv-text"
+                        ? "bg-dv-control text-dv-text"
+                        : "text-dv-lead hover:text-dv-text hover:bg-dv-control"
                     }`}
                   >
                     {link.label}
@@ -329,7 +515,7 @@ export default function Navbar() {
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "/#contact", "contact")}
-              className="h-10 px-4.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-2.5 overflow-hidden hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer"
+              className="h-10 px-4.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-2.5 overflow-hidden hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span className="text-sm font-medium font-sans">
                 Let&apos;s talk
@@ -338,16 +524,15 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Controls (Language Switcher + CTA + Hamburger) */}
-          <div className="flex lg:hidden items-center gap-2 sm:gap-2.5">
-            <LanguageSwitcher />
+          {/* Mobile Controls (CTA + Hamburger, Language stays cleanly inside drawer) */}
+          <div className="flex lg:hidden items-center gap-2.5">
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "/#contact", "contact")}
-              className="px-3.5 py-2 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-1.5 hover:bg-dv-btn-primary-hover transition-colors duration-200 cursor-pointer"
+              className="h-9 px-3.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-1.5 hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span className="text-xs sm:text-sm font-medium font-sans">
-                Talk
+                Let&apos;s talk
               </span>
               <ArrowIcon color="dark" size="md" />
             </Link>
@@ -355,9 +540,14 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="w-10 h-10 rounded-full bg-dv-control flex items-center justify-center text-dv-text transition-colors duration-200 cursor-pointer hover:bg-dv-control-hover shrink-0"
-              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="w-10 h-10 rounded-full bg-dv-control flex items-center justify-center text-dv-text transition-colors duration-200 cursor-pointer hover:bg-dv-control-hover shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+              aria-label={
+                isMobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
               aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {isMobileMenuOpen ? (
                 <CloseIcon size={20} color="var(--color-dv-text)" />
@@ -367,102 +557,36 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-
-        {/* Full-Width Services Dropdown Panel (Simple & Elegant Reference Layout) */}
-        <div
-          className={`hidden lg:block w-full bg-dv-bg border-b border-dv-border transition-all duration-300 ease-in-out overflow-hidden ${
-            isServicesOpen
-              ? "max-h-125 opacity-100 translate-y-0 visible pointer-events-auto"
-              : "max-h-0 opacity-0 -translate-y-2 invisible pointer-events-none"
-          }`}
-          onMouseEnter={handleNavMouseEnter}
-          onMouseLeave={handleNavMouseLeave}
-        >
-          <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-6 flex items-start">
-            {/* Left Column: Heading + Overview Button */}
-            <div className="w-80 shrink-0 flex flex-col items-start gap-6 pr-8">
-              <h3 className="text-1xl sm:text-2xl font-medium font-sans text-dv-text tracking-tight leading-snug">
-                Explore our
-                <br />
-                engineering services
-              </h3>
-              <Link
-                href="/#services"
-                onClick={(e) => {
-                  setIsServicesOpen(false);
-                  handleNavClick(e, "/#services", "services");
-                }}
-                className="px-4.5 py-2 rounded-full bg-dv-surface hover:bg-dv-control-hover text-dv-text text-sm font-medium font-sans transition-colors duration-200 cursor-pointer inline-flex items-center gap-1.5"
-              >
-                <span>See overview</span>
-              </Link>
-            </div>
-
-            {/* Vertical Divider */}
-            <div className="w-px bg-dv-border self-stretch min-h-55" aria-hidden="true" />
-
-            {/* Middle Column: Services List */}
-            <div className="flex flex-col pl-4 min-w-70">
-              <span className="text-xs sm:text-sm font-medium font-sans text-dv-muted tracking-wide mb-2 px-3">
-                Services
-              </span>
-              <div className="flex flex-col">
-                {servicesList.map((service) => {
-                  const IconComponent = service.icon;
-                  return (
-                    <Link
-                      key={service.title}
-                      href={service.href}
-                      onClick={(e) => {
-                        setIsServicesOpen(false);
-                        handleNavClick(e, service.href, service.targetId);
-                      }}
-                      className="flex items-center gap-3.5 px-3 py-1 rounded-lg text-dv-text hover:bg-dv-accent-subtle hover:text-dv-accent font-sans text-lg font-normal transition-colors duration-200 group cursor-pointer"
-                    >
-                      <div className="text-dv-text group-hover:text-dv-accent transition-colors duration-200 shrink-0">
-                        <IconComponent size={20} />
-                      </div>
-                      <span className="text-dv-text group-hover:text-dv-accent transition-colors duration-200">
-                        {service.title}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
       </header>
 
-      {/* Backdrop blur overlay: covers the viewport below the header and blurs everything behind */}
+      {/* Mobile Navigation Drawer */}
       <div
-        className={`hidden lg:block fixed inset-0 top-18 z-40 bg-zinc-950/20 backdrop-blur-md transition-all duration-300 ease-in-out ${
-          isServicesOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-        onClick={() => setIsServicesOpen(false)}
-        aria-hidden="true"
-      />
-
-      {/* Mobile Navigation Drawer - outside <header> so fixed positioning is viewport-relative */}
-      <div
-        className={`lg:hidden fixed inset-x-0 top-20 bottom-0 bg-dv-bg z-40 flex flex-col overflow-y-auto transition-all duration-300 ease-in-out ${
-          isMobileMenuOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-2 pointer-events-none"
-        }`}
+        id="mobile-nav-drawer"
+        data-open={isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
+        className="dv-nav-drawer lg:hidden fixed inset-x-0 top-18 bottom-0 bg-dv-bg/98 backdrop-blur-md border-t border-dv-border z-40 flex flex-col overflow-y-auto"
       >
-        <nav className="w-full flex flex-col px-6 sm:px-8 pt-4 pb-8">
+        <nav
+          aria-label="Mobile"
+          className="w-full flex flex-col gap-1 px-6 sm:px-8 pt-4 pb-8"
+        >
           {navLinks.map((link) => {
             if (link.label === "Services") {
               return (
-                <div key={link.label} className="w-full flex flex-col border-b border-dv-border/60 pb-1 mb-1">
+                <div
+                  key={link.label}
+                  className="w-full flex flex-col border-b border-dv-border pb-2 mb-1"
+                >
                   <button
                     type="button"
                     onClick={() => setIsMobileServicesOpen((prev) => !prev)}
-                    className="w-full py-3 flex items-center justify-between text-base font-medium font-sans text-dv-text transition-colors duration-200 cursor-pointer"
+                    className={`w-full min-h-11 px-3 py-2.5 rounded-xl flex items-center justify-between text-base font-medium font-sans transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
+                      isServicesActive || isMobileServicesOpen
+                        ? "bg-dv-card text-dv-text"
+                        : "text-dv-text hover:bg-dv-card"
+                    }`}
                     aria-expanded={isMobileServicesOpen}
+                    aria-controls="mobile-services-accordion"
                   >
                     <span>Services</span>
                     <ChevronDownIcon
@@ -473,40 +597,70 @@ export default function Navbar() {
                     />
                   </button>
 
-                  {isMobileServicesOpen && (
-                    <div className="flex flex-col gap-2 pl-3 pb-3 border-l border-dv-border ml-2 my-1">
-                      {servicesList.map((service) => {
-                        const IconComponent = service.icon;
-                        return (
-                          <Link
-                            key={service.title}
-                            href={service.href}
-                            onClick={(e) => {
-                              setIsMobileMenuOpen(false);
-                              handleNavClick(e, service.href, service.targetId);
-                            }}
-                            className="py-2 px-2.5 rounded-lg text-sm font-medium font-sans text-dv-text hover:bg-dv-accent-subtle hover:text-dv-accent transition-colors duration-200 flex items-center gap-2.5 group cursor-pointer"
-                          >
-                            <div className="size-7 rounded-md bg-dv-surface flex items-center justify-center text-dv-text group-hover:text-dv-accent shrink-0 transition-colors duration-200">
-                              <IconComponent size={14} />
-                            </div>
-                            <span className="group-hover:text-dv-accent transition-colors duration-200">{service.title}</span>
-                          </Link>
-                        );
-                      })}
-                      <Link
-                        href="/#services"
-                        onClick={(e) => {
-                          setIsMobileMenuOpen(false);
-                          handleNavClick(e, "/#services", "services");
-                        }}
-                        className="py-2 text-xs font-medium font-sans text-dv-text hover:underline inline-flex items-center gap-1 pt-1"
-                      >
-                        <span>See overview</span>
-                        <ArrowUpRight size={13} />
-                      </Link>
+                  <div
+                    id="mobile-services-accordion"
+                    data-open={isMobileServicesOpen}
+                    inert={!isMobileServicesOpen}
+                    className="dv-nav-accordion"
+                  >
+                    <div className="dv-nav-accordion-inner">
+                      <div className="flex flex-col gap-1 pl-3 pt-2 pb-2 border-l border-dv-border ml-3 my-1">
+                        {servicesList.map((service) => {
+                          const IconComponent = service.icon;
+                          const isCurrentService = pathname === service.href;
+                          return (
+                            <Link
+                              key={service.title}
+                              href={service.href}
+                              aria-current={
+                                isCurrentService ? "page" : undefined
+                              }
+                              onClick={(e) => {
+                                setIsMobileMenuOpen(false);
+                                handleNavClick(
+                                  e,
+                                  service.href,
+                                  service.targetId
+                                );
+                              }}
+                              className={`px-2.5 py-2 rounded-xl transition-colors duration-200 flex items-center gap-3 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
+                                isCurrentService
+                                  ? "bg-dv-card"
+                                  : "hover:bg-dv-card"
+                              }`}
+                            >
+                              <div
+                                className={`size-8 rounded-lg flex items-center justify-center text-dv-text shrink-0 transition-colors duration-200 ${
+                                  isCurrentService
+                                    ? "bg-dv-surface"
+                                    : "bg-dv-card group-hover:bg-dv-surface"
+                                }`}
+                              >
+                                <IconComponent size={16} />
+                              </div>
+                              <span className="text-sm font-medium font-sans text-dv-text">
+                                {service.title}
+                              </span>
+                            </Link>
+                          );
+                        })}
+                        <Link
+                          href="/#services"
+                          onClick={(e) => {
+                            setIsMobileMenuOpen(false);
+                            handleNavClick(e, "/#services", "services");
+                          }}
+                          className="group min-h-10 px-2.5 py-2 rounded-lg text-xs font-medium font-sans text-dv-lead hover:text-dv-text hover:bg-dv-card inline-flex items-center gap-1.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+                        >
+                          <span>View all services</span>
+                          <ArrowRight
+                            size={13}
+                            className="transition-transform duration-200 group-hover:translate-x-0.5"
+                          />
+                        </Link>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             }
@@ -517,26 +671,30 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
+                aria-current={isActive ? "page" : undefined}
                 onClick={(e) => handleNavClick(e, link.href, link.targetId)}
-                className={`py-3 text-base font-medium font-sans tracking-normal transition-colors duration-200 ${
-                  isActive ? "text-dv-text font-semibold" : "text-dv-muted hover:text-dv-text"
+                className={`min-h-11 px-3 py-2.5 rounded-xl text-base font-medium font-sans tracking-normal transition-colors duration-200 flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
+                  isActive
+                    ? "bg-dv-card text-dv-text"
+                    : "text-dv-lead hover:text-dv-text hover:bg-dv-card"
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
+
           <div className="w-full pt-4 mt-2 border-t border-dv-border flex items-center justify-between">
             <span className="text-xs font-medium font-sans text-dv-muted tracking-wide">
               Language
             </span>
-            <LanguageSwitcher showLabelOnMobile />
+            <LanguageSwitcher direction="up" showLabelOnMobile />
           </div>
         </nav>
       </div>
 
       {/* Layout spacer so page content starts cleanly below the fixed header */}
-      <div className="w-full h-20 lg:h-24 shrink-0" aria-hidden="true" />
+      <div className="w-full h-18 shrink-0" aria-hidden="true" />
     </>
   );
 }

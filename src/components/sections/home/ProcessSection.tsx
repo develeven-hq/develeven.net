@@ -51,7 +51,7 @@ function StepCard({ step }: StepCardProps) {
       <div className="flex flex-col gap-5">
         {/* Header Row */}
         <div className="w-full flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md bg-dv-border flex items-center justify-center text-dv-text shrink-0">
+          <div className="size-10 rounded-lg bg-dv-surface flex items-center justify-center text-dv-text shrink-0">
             {step.icon}
           </div>
           <span className="text-dv-text text-base sm:text-lg font-bold font-sans">
@@ -96,7 +96,7 @@ export default function ProcessSection() {
 
             {/* Horizontal Timeline Connector: 01 -> 02 */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 lg:w-12 flex items-center justify-center z-20 pointer-events-none">
-              <svg viewBox="0 0 48 20" className="w-full overflow-visible text-dv-border" fill="none">
+              <svg viewBox="0 0 48 20" className="w-full overflow-visible text-dv-surface-border" fill="none">
                 <circle cx="2" cy="10" r="3" fill="currentColor" />
                 <line
                   x1="2"
@@ -119,7 +119,7 @@ export default function ProcessSection() {
           <div className="w-full hidden md:flex justify-center items-center py-3 relative z-20 pointer-events-none">
             <svg
               viewBox="0 0 1000 64"
-              className="w-full max-w-5xl h-12 lg:h-14 overflow-visible text-dv-border"
+              className="w-full max-w-5xl h-12 lg:h-14 overflow-visible text-dv-surface-border"
               fill="none"
             >
               <defs>
@@ -147,7 +147,7 @@ export default function ProcessSection() {
 
             {/* Horizontal Timeline Connector: 03 -> 04 */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 lg:w-12 flex items-center justify-center z-20 pointer-events-none">
-              <svg viewBox="0 0 48 20" className="w-full overflow-visible text-dv-border" fill="none">
+              <svg viewBox="0 0 48 20" className="w-full overflow-visible text-dv-surface-border" fill="none">
                 <circle cx="2" cy="10" r="3" fill="currentColor" />
                 <line
                   x1="2"
@@ -172,7 +172,7 @@ export default function ProcessSection() {
 
             {/* Mobile Connector: 01 -> 02 */}
             <div className="w-full flex justify-center items-center py-2 pointer-events-none">
-              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-border" fill="none">
+              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-surface-border" fill="none">
                 <circle cx="10" cy="2" r="3" fill="currentColor" />
                 <line
                   x1="10"
@@ -191,7 +191,7 @@ export default function ProcessSection() {
 
             {/* Mobile Connector: 02 -> 03 */}
             <div className="w-full flex justify-center items-center py-2 pointer-events-none">
-              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-border" fill="none">
+              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-surface-border" fill="none">
                 <circle cx="10" cy="2" r="3" fill="currentColor" />
                 <line
                   x1="10"
@@ -210,7 +210,7 @@ export default function ProcessSection() {
 
             {/* Mobile Connector: 03 -> 04 */}
             <div className="w-full flex justify-center items-center py-2 pointer-events-none">
-              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-border" fill="none">
+              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-surface-border" fill="none">
                 <circle cx="10" cy="2" r="3" fill="currentColor" />
                 <line
                   x1="10"

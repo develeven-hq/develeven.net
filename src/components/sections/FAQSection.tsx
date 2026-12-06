@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import Button from "@/components/ui/Button";
-import { PlusIcon, MinusIcon } from "@/components/ui/Icons";
+import { PlusIcon } from "@/components/ui/Icons";
 
 export interface FAQItem {
   question: string;
@@ -41,117 +41,131 @@ export interface FAQSectionProps {
   id?: string;
   heading?: string;
   faqs?: FAQItem[];
-  inquiryTitle?: string;
-  inquiryDescription?: string;
+  description?: string;
   buttonText?: string;
   buttonHref?: string;
-  bgVariant?: "bg" | "card";
+  bgVariant?: "bg" | "card" | "band";
 }
 
 export default function FAQSection({
   id = "faq",
   heading = "Common questions about working with us",
   faqs = homeFaqs,
-  inquiryTitle = "Have a question not answered here?",
-  inquiryDescription = "We’re an engineer-led studio with zero sales pressure. Whether you have an existing codebase or an early concept, we’re happy to discuss your specific requirements.",
+  description = "We are an engineer-led studio with zero sales pressure. If your question is not covered here, reach out directly.",
   buttonText = "Ask a question",
   buttonHref = "/#contact",
   bgVariant = "bg",
 }: FAQSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
+  const [openIndices, setOpenIndices] = useState<Set<number>>(
+    () => new Set([0])
+  );
 
-  const isCardVariant = bgVariant === "card";
-  const sectionBg = "bg-dv-bg";
-  const cardBg = "bg-dv-card";
-  const dividerBorder = "border-dv-border";
-  const toggleBg = "bg-dv-surface group-hover:bg-dv-surface-hover";
+  const toggleIndex = (index: number) => {
+    setOpenIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  };
+
+  const headingId = `${id}-heading`;
+  const isBandVariant = bgVariant === "band";
+  const sectionBg = isBandVariant ? "bg-dv-band" : "bg-dv-bg";
+  const dividerBorder = isBandVariant
+    ? "border-dv-surface-border"
+    : "border-dv-border";
 
   return (
-    <section id={id} className={`w-full ${sectionBg}`}>
-      <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-24 flex flex-col items-center gap-16 lg:gap-20 overflow-hidden">
-        {/* Centered Heading */}
-        <h2 className="max-w-3xl text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-center">
-          {heading}
-        </h2>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`w-full ${sectionBg}`}
+    >
+      <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-28">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Sticky Heading, Studio Note & Quiet Link */}
+          <div className="lg:col-span-5 flex flex-col items-start gap-5 sm:gap-6 lg:sticky lg:top-28">
+            <h2
+              id={headingId}
+              className="max-w-md text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left"
+            >
+              {heading}
+            </h2>
+            <p className="max-w-md text-dv-muted text-base sm:text-lg font-normal font-sans leading-relaxed">
+              {description}
+            </p>
+            <div className="pt-1">
+              <Button href={buttonHref} variant="primary">
+                {buttonText}
+              </Button>
+            </div>
+          </div>
 
-        {/* 2-Column Split: Left Inquiry Card + Right Accordion Stack */}
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: Slogan & CTA Card matching Services Card 2 */}
-          <article
-            className={`w-full order-2 lg:order-1 lg:col-span-5 ${cardBg} rounded-2xl p-8 sm:p-10 lg:p-12 min-h-96 sm:min-h-112 flex flex-col items-center justify-center text-center gap-6 sm:gap-8 lg:sticky lg:top-28`}
-          >
-            <h3 className="max-w-md text-dv-text text-2xl sm:text-3xl lg:text-4xl font-normal font-sans tracking-tight leading-snug">
-              {inquiryTitle}
-            </h3>
-            <Button href={buttonHref} variant="primary">
-              {buttonText}
-            </Button>
-          </article>
+          {/* Right Column: Hairline-Divided Smooth Accordion */}
+          <div className="lg:col-span-7 w-full">
+            <div className={`w-full border-t ${dividerBorder}`}>
+              {faqs.map((faq, index) => {
+                const isOpen = openIndices.has(index);
+                const buttonId = `${baseId}-q-${index}`;
+                const panelId = `${baseId}-a-${index}`;
 
-          {/* Right Column: Elevated Accordion Cards Stack */}
-          <div className="w-full order-1 lg:order-2 lg:col-span-7 flex flex-col gap-3.5 sm:gap-4">
-            {faqs.map((faq, index) => {
-              const isOpen = openIndex === index;
-              return (
-                <div
-                  key={faq.question}
-                  className={`w-full ${cardBg} rounded-2xl p-6 sm:p-7 flex flex-col transition-colors duration-200 overflow-hidden`}
-                >
-                  <button
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="w-full flex justify-between items-center gap-4 sm:gap-6 text-left cursor-pointer group"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="flex-1 text-dv-text text-base sm:text-lg font-medium font-sans leading-snug transition-colors duration-200">
-                      {faq.question}
-                    </span>
-
-                    {/* Toggle Icon Box */}
-                    <div
-                      className={`w-8 h-8 rounded-md ${toggleBg} relative flex items-center justify-center text-dv-text shrink-0 transition-colors duration-200`}
-                    >
-                      <span
-                        className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                          isOpen
-                            ? "rotate-90 opacity-0 scale-75"
-                            : "rotate-0 opacity-100 scale-100"
-                        }`}
-                      >
-                        <PlusIcon size={16} />
-                      </span>
-                      <span
-                        className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                          isOpen
-                            ? "rotate-0 opacity-100 scale-100"
-                            : "-rotate-90 opacity-0 scale-75"
-                        }`}
-                      >
-                        <MinusIcon size={16} />
-                      </span>
-                    </div>
-                  </button>
-
-                  {/* Smooth Expandable Content */}
+                return (
                   <div
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }`}
+                    key={faq.question}
+                    className={`border-b ${dividerBorder}`}
                   >
-                    <div className="overflow-hidden">
-                      <div
-                        className={`pt-4 mt-4 border-t ${dividerBorder}`}
+                    <h3>
+                      <button
+                        id={buttonId}
+                        type="button"
+                        onClick={() => toggleIndex(index)}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        className="group w-full py-6 sm:py-7 flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dv-text rounded-sm"
                       >
-                        <p className="w-full text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed tracking-normal">
-                          {faq.answer}
-                        </p>
+                        <span className="text-dv-text text-base sm:text-lg lg:text-xl font-medium font-sans leading-snug tracking-normal">
+                          {faq.question}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="size-6 flex items-center justify-center shrink-0 text-dv-muted group-hover:text-dv-text transition-colors duration-200"
+                        >
+                          <span
+                            className="dv-faq-icon inline-flex items-center justify-center"
+                            data-open={isOpen ? "true" : "false"}
+                          >
+                            <PlusIcon size={18} color="currentColor" />
+                          </span>
+                        </span>
+                      </button>
+                    </h3>
+
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      inert={!isOpen}
+                      data-open={isOpen ? "true" : "false"}
+                      className="dv-faq-panel"
+                    >
+                      <div className="dv-faq-panel-inner">
+                        <div className="pb-6 sm:pb-7 pr-8 sm:pr-12">
+                          <p className="max-w-2xl text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed tracking-normal">
+                            {faq.answer}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

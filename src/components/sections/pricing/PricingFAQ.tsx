@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import FAQSection, { type FAQItem } from "@/components/sections/FAQSection";
 
@@ -7,7 +5,7 @@ export const pricingFaqs: FAQItem[] = [
   {
     question: "Are these your final prices?",
     answer:
-      "No. Every amount on this page is an indicative USD example, pending confirmation. Your tailored proposal sets the actual currency, price, taxes, scope and commercial terms.",
+      "No. These are starting prices for a typical scope, shown in USD and BDT. Your tailored proposal confirms the final price, currency, taxes and scope before any work begins.",
   },
   {
     question: "What is not included in the examples?",
@@ -37,9 +35,9 @@ export default function PricingFAQ() {
       id="pricing-faq"
       heading="Questions about pricing and proposals"
       faqs={pricingFaqs}
-      inquiryTitle="Have a question not answered here?"
       buttonText="Ask a question"
       buttonHref="/#contact"
+      bgVariant="band"
     />
   );
 }
