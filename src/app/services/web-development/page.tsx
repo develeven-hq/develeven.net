@@ -126,10 +126,7 @@ export default function WebDevelopmentPage() {
       />
       <FAQSection
         id="faq"
-        heading="Common questions about our web development"
         faqs={webFaqs}
-        buttonText="Discuss your project"
-        buttonHref="/#contact"
       />
       <ContactSection
         headline={

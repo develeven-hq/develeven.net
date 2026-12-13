@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import {
-  ArrowRight,
   CheckIcon,
+  ChevronRightIcon,
   CustomSoftwareIcon,
   GameDevIcon,
   TerminalIcon,
@@ -251,9 +251,9 @@ export default function HeroSection() {
                           className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium font-sans text-dv-text hover:text-dv-accent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md"
                         >
                           <span>{item.linkLabel}</span>
-                          <ArrowRight
-                            size={16}
-                            className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                          <ChevronRightIcon
+                            size={15}
+                            className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
                           />
                         </Link>
                       </div>

@@ -14,6 +14,7 @@ export interface PricingCardProps {
   features: string[];
   buttonText?: string;
   buttonHref?: string;
+  showButtonArrow?: boolean;
   featured?: boolean;
 }
 
@@ -28,6 +29,7 @@ export default function PricingCard({
   features,
   buttonText = "Get started",
   buttonHref = "/#contact",
+  showButtonArrow = false,
   featured = false,
 }: PricingCardProps) {
   return (
@@ -39,7 +41,7 @@ export default function PricingCard({
             {name}
           </h3>
           {badge && (
-            <span className="px-2.5 py-0.5 rounded-md text-xs font-medium font-sans bg-dv-surface text-dv-text select-none whitespace-nowrap">
+            <span className="px-2.5 py-1 rounded-full text-xs font-medium font-sans bg-dv-accent-subtle text-dv-accent select-none whitespace-nowrap">
               {badge}
             </span>
           )}
@@ -81,10 +83,12 @@ export default function PricingCard({
           }`}
         >
           <span>{buttonText}</span>
-          <ArrowRight
-            size={16}
-            className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-          />
+          {showButtonArrow && (
+            <ArrowRight
+              size={16}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+            />
+          )}
         </Link>
       </div>
 

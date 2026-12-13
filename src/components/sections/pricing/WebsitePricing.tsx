@@ -120,14 +120,17 @@ export default function WebsitePricing() {
           {/* Unified Mercury-Inspired Pricing Sheet */}
           <div className="w-full rounded-2xl border border-dv-border bg-dv-bg overflow-hidden">
             {/* Top Utility Bar */}
-            <div className="w-full bg-dv-card border-b border-dv-border px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="w-full bg-dv-card border-b border-dv-border px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h2 className="text-sm font-medium font-sans leading-none tracking-wide text-dv-text">
-                  Project plans
+                  Project Plans
                 </h2>
-                <p className="text-sm font-normal font-sans leading-snug text-dv-muted">
+                <a
+                  href="#pricing-faq"
+                  className="text-sm font-normal font-sans leading-snug text-dv-accent hover:text-dv-accent-hover underline underline-offset-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-sm"
+                >
                   One-time fees. Taxes excluded.
-                </p>
+                </a>
               </div>
               <CurrencySwitcher
                 value={currency}
@@ -157,6 +160,7 @@ export default function WebsitePricing() {
                   features={tier.features}
                   buttonText={tier.buttonText}
                   buttonHref={tier.buttonHref}
+                  showButtonArrow={tier.id === "custom"}
                 />
               ))}
             </div>

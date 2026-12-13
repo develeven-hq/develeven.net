@@ -126,10 +126,7 @@ export default function CustomSoftwarePage() {
       />
       <FAQSection
         id="faq"
-        heading="Common questions about custom software"
         faqs={softwareFaqs}
-        buttonText="Discuss your project"
-        buttonHref="/#contact"
       />
       <ContactSection
         headline={

@@ -126,10 +126,7 @@ export default function GameDevelopmentPage() {
       />
       <FAQSection
         id="faq"
-        heading="Common questions about game development"
         faqs={gameFaqs}
-        buttonText="Discuss your game"
-        buttonHref="/#contact"
       />
       <ContactSection
         headline={

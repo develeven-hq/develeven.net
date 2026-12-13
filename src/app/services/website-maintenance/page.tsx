@@ -126,10 +126,7 @@ export default function WebsiteMaintenancePage() {
       />
       <FAQSection
         id="faq"
-        heading="Common questions about website maintenance"
         faqs={maintenanceFaqs}
-        buttonText="Discuss maintenance"
-        buttonHref="/#contact"
       />
       <ContactSection
         headline={

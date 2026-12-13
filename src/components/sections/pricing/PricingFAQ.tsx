@@ -33,10 +33,7 @@ export default function PricingFAQ() {
   return (
     <FAQSection
       id="pricing-faq"
-      heading="Questions about pricing and proposals"
       faqs={pricingFaqs}
-      buttonText="Ask a question"
-      buttonHref="/#contact"
       bgVariant="band"
     />
   );

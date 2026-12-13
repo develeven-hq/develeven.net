@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "@/components/ui/Icons";
 
 export interface FAQItem {
   question: string;
@@ -42,18 +40,14 @@ export interface FAQSectionProps {
   heading?: string;
   faqs?: FAQItem[];
   description?: string;
-  buttonText?: string;
-  buttonHref?: string;
   bgVariant?: "bg" | "card" | "band";
 }
 
 export default function FAQSection({
   id = "faq",
-  heading = "Common questions about working with us",
+  heading = "FAQ",
   faqs = homeFaqs,
   description = "We are an engineer-led studio with zero sales pressure. If your question is not covered here, reach out directly.",
-  buttonText = "Ask a question",
-  buttonHref = "/#contact",
   bgVariant = "bg",
 }: FAQSectionProps) {
   const baseId = useId();
@@ -66,9 +60,10 @@ export default function FAQSection({
   const headingId = `${id}-heading`;
   const isBandVariant = bgVariant === "band";
   const sectionBg = isBandVariant ? "bg-dv-band" : "bg-dv-bg";
-  const rowDivider = isBandVariant
-    ? "border-b border-dv-surface-border"
-    : "border-b border-dv-border";
+  const hairlineColor = isBandVariant
+    ? "border-dv-surface-border"
+    : "border-dv-border";
+  const rowDivider = `border-b ${hairlineColor}`;
 
   return (
     <section
@@ -77,34 +72,22 @@ export default function FAQSection({
       className={`w-full ${sectionBg}`}
     >
       <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-28">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Sticky Heading, Studio Note & Quiet Link */}
-          <div className="lg:col-span-5 flex flex-col items-start gap-5 sm:gap-6 lg:sticky lg:top-28">
+        <div className="w-full max-w-3xl mx-auto flex flex-col items-center gap-12 lg:gap-14">
+          {/* Centered Header: Title & Short Description */}
+          <div className="flex flex-col items-center gap-3 text-center">
             <h2
               id={headingId}
-              className="max-w-md text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left"
+              className="text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-center"
             >
               {heading}
             </h2>
-            <p className="max-w-md text-dv-muted text-base sm:text-lg font-normal font-sans leading-relaxed">
+            <p className="max-w-xl mx-auto text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed text-center">
               {description}
             </p>
-            <div className="pt-1">
-              <Link
-                href={buttonHref}
-                className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium font-sans text-dv-text hover:text-dv-muted transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md"
-              >
-                <span>{buttonText}</span>
-                <ArrowRight
-                  size={16}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                />
-              </Link>
-            </div>
           </div>
 
-          {/* Right Column: Borderless Hairline Accordion */}
-          <div className="lg:col-span-7 w-full flex flex-col">
+          {/* Centered Hairline Accordion */}
+          <div className={`w-full flex flex-col border-t ${hairlineColor}`}>
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
               const buttonId = `${baseId}-q-${index}`;
@@ -119,9 +102,7 @@ export default function FAQSection({
                       onClick={() => toggleIndex(index)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className={`group w-full ${
-                        index === 0 ? "pt-0 lg:pt-1 pb-5 sm:pb-6" : "py-5 sm:py-6"
-                      } flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md`}
+                      className="group w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md"
                     >
                       <span className="text-dv-text text-base sm:text-lg font-medium font-sans leading-snug tracking-normal">
                         {faq.question}
