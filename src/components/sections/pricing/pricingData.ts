@@ -1,4 +1,5 @@
 export type TierId = "starter" | "business" | "store";
+export type PricingTierId = TierId | "custom";
 
 export interface WebsiteTierItem {
   id: TierId;
@@ -12,6 +13,21 @@ export interface WebsiteTierItem {
   featured?: boolean;
   features: string[];
   buttonText: string;
+}
+
+export interface PricingTierItem {
+  id: PricingTierId;
+  name: string;
+  amountUsd?: string;
+  amountBdt?: string;
+  description: string;
+  timeline: string;
+  featuresLabel: string;
+  badge?: string;
+  featured?: boolean;
+  features: string[];
+  buttonText: string;
+  buttonHref?: string;
 }
 
 export const websiteTiers: WebsiteTierItem[] = [
@@ -35,7 +51,7 @@ export const websiteTiers: WebsiteTierItem[] = [
   {
     id: "business",
     name: "Business",
-    badge: "Recommended",
+    badge: "Popular",
     featured: true,
     amountUsd: "249",
     amountBdt: "29,000",
@@ -70,24 +86,25 @@ export const websiteTiers: WebsiteTierItem[] = [
   },
 ];
 
-export const customBuildData = {
-  title: "Need an ongoing engineering partner?",
+export const customTier: PricingTierItem = {
+  id: "custom",
+  name: "Custom",
   description:
-    "For custom web apps, SaaS platforms, game development, or teams that want dedicated engineers month to month.",
-  amountUsd: "1,249",
-  amountBdt: "149,000",
-  featuresLabel: "",
+    "For bespoke software, games, and apps built around your product goals.",
+  timeline: "Scoped to your timeline",
+  featuresLabel: "What we build:",
   features: [
-    "Custom web apps & SaaS platforms",
+    "Custom software & SaaS platforms",
     "Game development & playable prototypes",
-    "API & third-party integrations",
-    "Cloud infrastructure & database design",
-    "Codebase audits & performance fixes",
-    "Dedicated ongoing engineering retainers",
+    "Web & mobile app development",
+    "APIs, databases & cloud architecture",
+    "Dedicated engineering & ongoing support",
   ],
-  buttonText: "Book a call",
+  buttonText: "Talk to us",
   buttonHref: "/#contact",
-} as const;
+};
+
+export const pricingTiers: PricingTierItem[] = [...websiteTiers, customTier];
 
 export type ComparisonCellValue = boolean | string;
 

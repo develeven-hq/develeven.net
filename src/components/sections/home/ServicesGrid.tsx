@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button";
 import {
   ArrowRight,
   CheckIcon,
+  ChevronRightIcon,
   CustomSoftwareIcon,
   GameDevIcon,
   WebDevIcon,
@@ -51,9 +52,9 @@ export default function ServicesGrid() {
                   className="group inline-flex items-center gap-1.5 text-sm font-medium font-sans text-dv-lead hover:text-dv-text transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md shrink-0"
                 >
                   <span>Explore</span>
-                  <ArrowRight
+                  <ChevronRightIcon
                     size={15}
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                    className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
                   />
                 </Link>
               </div>
@@ -93,9 +94,9 @@ export default function ServicesGrid() {
                   className="group inline-flex items-center gap-1.5 text-sm font-medium font-sans text-dv-lead hover:text-dv-text transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md shrink-0"
                 >
                   <span>Explore</span>
-                  <ArrowRight
+                  <ChevronRightIcon
                     size={15}
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                    className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
                   />
                 </Link>
               </div>
@@ -135,9 +136,9 @@ export default function ServicesGrid() {
                   className="group inline-flex items-center gap-1.5 text-sm font-medium font-sans text-dv-lead hover:text-dv-text transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md shrink-0"
                 >
                   <span>Explore</span>
-                  <ArrowRight
+                  <ChevronRightIcon
                     size={15}
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                    className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
                   />
                 </Link>
               </div>
