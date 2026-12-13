@@ -1,57 +1,61 @@
 import React from "react";
 import Image from "next/image";
-
-export type ProjectTone = "indigo" | "emerald" | "amber" | "violet" | "cyan";
+import Link from "next/link";
+import { ChevronRightIcon } from "@/components/ui/Icons";
 
 export interface ProjectCardProps {
-  title: string;
   description: string;
+  categories: string[];
   imageSrc: string;
   imageAlt: string;
   href?: string;
-  category?: string;
-  tone?: ProjectTone;
+  linkLabel?: string;
 }
 
 export default function ProjectCard({
-  title,
   description,
+  categories,
   imageSrc,
   imageAlt,
   href = "/#contact",
-  category,
+  linkLabel = "View project",
 }: ProjectCardProps) {
   return (
-    <article className="dv-project-card group w-full h-full bg-dv-card border border-dv-border rounded-2xl overflow-hidden flex flex-col justify-between">
-      {/* Top: Full-Bleed Project Image */}
-      <div className="relative w-full aspect-16/10 bg-dv-surface border-b border-dv-border overflow-hidden shrink-0">
+    <article className="dv-project-card group w-full flex flex-col">
+      {/* Top: Standalone Media Thumbnail */}
+      <div className="relative w-full aspect-16/10 bg-dv-surface border border-dv-border rounded-2xl overflow-hidden shrink-0">
         <Image
           src={imageSrc}
           alt={imageAlt}
           fill
           unoptimized
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="dv-project-media object-cover object-center"
+          className="object-cover object-center"
         />
       </div>
 
-      {/* Bottom: Category, Title & Description */}
-      <div className="p-6 sm:p-7 lg:p-8 flex flex-col flex-1 justify-start gap-2.5">
-        {category && (
-          <span className="text-xs font-medium font-sans text-dv-muted">
-            {category}
-          </span>
-        )}
-
-        <h3 className="text-dv-text text-lg sm:text-xl font-medium font-sans tracking-tight leading-snug">
-          <a href={href} className="dv-card-link focus-visible:outline-none">
-            {title}
-          </a>
+      {/* Bottom: Short One-Line Description, Plain Categories & Action Link */}
+      <div className="mt-6 flex flex-col items-start">
+        <h3 className="text-dv-text text-xl sm:text-2xl font-normal font-sans tracking-tight leading-snug">
+          {description}
         </h3>
 
-        <p className="text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed">
-          {description}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-normal font-sans text-dv-muted">
+          {categories.map((category) => (
+            <span key={category}>{category}</span>
+          ))}
+        </div>
+
+        <Link
+          href={href}
+          className="dv-card-link mt-2 inline-flex items-center gap-1 text-sm font-normal font-sans text-dv-text focus-visible:outline-none"
+        >
+          <span>{linkLabel}</span>
+          <ChevronRightIcon
+            size={15}
+            className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
+          />
+        </Link>
       </div>
     </article>
   );

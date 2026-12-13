@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import CopyableEmail from "@/components/ui/CopyableEmail";
 import {
   LinkedInIcon,
   XSocialIcon,
@@ -84,6 +85,7 @@ export default function Footer() {
             <p className="text-dv-featured-ink text-sm sm:text-base font-normal font-sans leading-relaxed">
               Independent engineering studio crafting websites, custom software, and games built to last.
             </p>
+            <CopyableEmail tone="inverse" />
           </div>
 
           {/* Right Sitemap Columns */}
