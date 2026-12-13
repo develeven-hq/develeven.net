@@ -9,50 +9,77 @@
   color-scheme: light;
 
   /*
-   * DevEleven Contrast Ladder - Warm Paper & Midnight Indigo
-   * One warm paper ground, warm stone cards, deep midnight indigo signature.
+   * DevEleven Contrast Ladder - Crisp Tech Spectrum (Option B)
+   * Pure white ground, cool-neutral chrome, obsidian primary CTAs,
+   * and harmonized multi-accent families (Indigo, Emerald, Amber, Violet, Cyan).
    */
-  --dv-bg: #f7f5f0;                       /* warm paper ground: page + sections */
-  --dv-card: #efebe3;                     /* warm stone cards */
-  --dv-surface: #e1dbd0;                  /* insets & secondary CTAs inside cards */
-  --dv-surface-hover: #d3cbbd;            /* inset hover / pressed */
-  --dv-control: #ebe7df;                  /* neutral pills on the ground */
-  --dv-control-hover: #dfd9cd;
-  --dv-input-border: #d6d0c4;             /* the only permitted border */
-  --dv-border: #e2ddd2;                   /* internal dividers */
-  --dv-surface-border: #d3cbbd;           /* strong dividers & connectors */
+  --dv-bg: #ffffff;                       /* pure crisp white ground */
+  --dv-card: #f7f8fa;                     /* cool neutral card surface */
+  --dv-surface: #eef0f4;                  /* insets & secondary CTAs inside cards */
+  --dv-surface-hover: #e2e5ec;            /* inset hover / pressed */
+  --dv-control: #f1f3f6;                  /* neutral pills on the ground */
+  --dv-control-hover: #e5e8ee;
+  --dv-input-border: #cfd4de;             /* input border */
+  --dv-border: #e6e8ee;                   /* hairline card & section dividers */
+  --dv-surface-border: #d5d9e2;           /* strong dividers & connectors */
 
-  --dv-text: #1b1a17;                     /* warm ink */
-  --dv-muted: #6b665c;
-  --dv-lead: #4a463e;
-  --dv-inverse-muted: #b9c6eb;            /* muted label text over dark indigo media */
+  --dv-text: #111318;                     /* obsidian primary ink */
+  --dv-muted: #5c6373;                    /* accessible muted ink (>= 4.5:1 on white/card) */
+  --dv-lead: #3f4552;
+  --dv-inverse-muted: #a1a8b8;            /* muted label text over obsidian dark surfaces */
 
-  --dv-accent: #23377a;                   /* Prussian indigo brand mark */
-  --dv-accent-hover: #1b2a5c;
-  --dv-accent-subtle: #e6eaf4;
-  --dv-accent-ink: #b9c6eb;
-  --dv-accent-line: #33478a;
+  --dv-accent: #2563eb;                   /* crisp cobalt brand mark */
+  --dv-accent-hover: #1d4ed8;
+  --dv-accent-subtle: #eff4ff;
+  --dv-accent-ink: #bfdbfe;
+  --dv-accent-line: #2d3342;
 
-  --dv-band: #ece6db;                     /* single tinted section band per page */
-  --dv-band-card: #fbfaf7;                /* raised cards on a band & floating menus */
+  --dv-band: #f5f6f9;                     /* single tinted section band per page */
+  --dv-band-card: #ffffff;                /* raised cards on a band & floating menus */
 
-  --dv-featured-bg: #1b2a5c;              /* deep midnight indigo featured surface */
-  --dv-featured-surface: #253775;         /* icon chip & tonal badge on featured surface */
-  --dv-featured-text: #fbfaf7;            /* primary text & CTA fill on featured surface */
-  --dv-featured-ink: #b9c6eb;             /* muted text on featured surface */
-  --dv-featured-line: #33478a;            /* divider on featured surface */
-  --dv-featured-btn-hover: #e7ecfa;       /* CTA hover on featured surface */
+  --dv-featured-bg: #111318;              /* obsidian featured surface */
+  --dv-featured-surface: #1d212b;         /* icon chip & tonal badge on featured surface */
+  --dv-featured-text: #ffffff;            /* primary text & CTA fill on featured surface */
+  --dv-featured-ink: #a3abb9;             /* muted text on featured surface */
+  --dv-featured-line: #2a2f3d;            /* divider on featured surface */
+  --dv-featured-btn-hover: #eceff4;       /* CTA hover on featured surface */
 
-  --dv-cta-bg: #1b2a5c;                   /* closing CTA banner */
-  --dv-cta-text: #fbfaf7;
-  --dv-cta-btn-bg: #fbfaf7;
-  --dv-cta-btn-text: #1b2a5c;
-  --dv-cta-btn-hover: #e7ecfa;
+  --dv-cta-bg: #111318;                   /* closing CTA banner */
+  --dv-cta-text: #ffffff;
+  --dv-cta-btn-bg: #ffffff;
+  --dv-cta-btn-text: #111318;
+  --dv-cta-btn-hover: #eceff4;
 
-  /* Primary Button: midnight indigo surface with warm ivory text */
-  --dv-btn-primary-bg: #1b2a5c;
-  --dv-btn-primary-hover: #142047;
-  --dv-btn-primary-text: #fbfaf7;
+  /* Primary Button: obsidian charcoal surface with white text */
+  --dv-btn-primary-bg: #111318;
+  --dv-btn-primary-hover: #262b36;
+  --dv-btn-primary-text: #ffffff;
+
+  /* Extensible Multi-Accent Tech Palette (matched luminance & contrast) */
+  --dv-indigo-soft: #eef2ff;
+  --dv-indigo-border: #c7d2fe;
+  --dv-indigo-accent: #4338ca;
+  --dv-indigo-ink: #312e81;
+
+  --dv-emerald-soft: #ecfdf5;
+  --dv-emerald-border: #a7f3d0;
+  --dv-emerald-accent: #059669;
+  --dv-emerald-ink: #065f46;
+
+  --dv-amber-soft: #fffbeb;
+  --dv-amber-border: #fde68a;
+  --dv-amber-accent: #d97706;
+  --dv-amber-ink: #92400e;
+
+  --dv-violet-soft: #f5f3ff;
+  --dv-violet-border: #ddd6fe;
+  --dv-violet-accent: #7c3aed;
+  --dv-violet-ink: #5b21b6;
+
+  --dv-cyan-soft: #ecfeff;
+  --dv-cyan-border: #a5f3fc;
+  --dv-cyan-accent: #0891b2;
+  --dv-cyan-ink: #155e75;
 }
 
 @theme {
@@ -100,6 +127,32 @@
   --color-dv-btn-primary-bg: var(--dv-btn-primary-bg);
   --color-dv-btn-primary-hover: var(--dv-btn-primary-hover);
   --color-dv-btn-primary-text: var(--dv-btn-primary-text);
+
+  /* Extensible Multi-Accent Tokens */
+  --color-dv-indigo-soft: var(--dv-indigo-soft);
+  --color-dv-indigo-border: var(--dv-indigo-border);
+  --color-dv-indigo-accent: var(--dv-indigo-accent);
+  --color-dv-indigo-ink: var(--dv-indigo-ink);
+
+  --color-dv-emerald-soft: var(--dv-emerald-soft);
+  --color-dv-emerald-border: var(--dv-emerald-border);
+  --color-dv-emerald-accent: var(--dv-emerald-accent);
+  --color-dv-emerald-ink: var(--dv-emerald-ink);
+
+  --color-dv-amber-soft: var(--dv-amber-soft);
+  --color-dv-amber-border: var(--dv-amber-border);
+  --color-dv-amber-accent: var(--dv-amber-accent);
+  --color-dv-amber-ink: var(--dv-amber-ink);
+
+  --color-dv-violet-soft: var(--dv-violet-soft);
+  --color-dv-violet-border: var(--dv-violet-border);
+  --color-dv-violet-accent: var(--dv-violet-accent);
+  --color-dv-violet-ink: var(--dv-violet-ink);
+
+  --color-dv-cyan-soft: var(--dv-cyan-soft);
+  --color-dv-cyan-border: var(--dv-cyan-border);
+  --color-dv-cyan-accent: var(--dv-cyan-accent);
+  --color-dv-cyan-ink: var(--dv-cyan-ink);
 }
 
 * {
@@ -163,18 +216,18 @@ body {
   min-height: 0;
 }
 
-.dv-faq-icon {
-  transition: transform 300ms ease-out;
-  transform: rotate(0deg);
+.dv-faq-icon-bar {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: rotate(90deg);
 }
 
-.dv-faq-icon[data-open="true"] {
-  transform: rotate(45deg);
+.dv-faq-icon-bar[data-open="true"] {
+  transform: rotate(0deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dv-faq-panel,
-  .dv-faq-icon {
+  .dv-faq-icon-bar {
     transition: none;
   }
 }
@@ -274,5 +327,143 @@ body {
   .dv-nav-accordion {
     transition: none;
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero Showcase Tablist & Accessible Active Indicator
+--------------------------------------------------------------------------- */
+.dv-tablist-scroll {
+  scrollbar-width: none;
+}
+
+.dv-tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.dv-hero-tab {
+  position: relative;
+}
+
+.dv-hero-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--tab-accent, currentColor);
+}
+
+@media (forced-colors: active) {
+  .dv-hero-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Contact CTA Floating Geometric Shapes
+--------------------------------------------------------------------------- */
+@keyframes dv-float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes dv-float-reverse {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(10px) rotate(-3deg);
+  }
+}
+
+.dv-float-slow {
+  animation: dv-float 7s ease-in-out infinite alternate;
+}
+
+.dv-float-reverse {
+  animation: dv-float-reverse 8.5s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-float-slow,
+  .dv-float-reverse {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Pricing Comparison Table (container-query responsive hairline matrix)
+--------------------------------------------------------------------------- */
+.dv-pricing-table-wrap {
+  container-type: inline-size;
+}
+
+.dv-pricing-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+@container (width < 640px) {
+  .dv-pricing-table thead {
+    display: none;
+  }
+
+  .dv-pricing-table,
+  .dv-pricing-table tbody {
+    display: block;
+  }
+
+  .dv-pricing-table tr.dv-comparison-group-row {
+    display: block;
+    padding-top: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .dv-pricing-table tr.dv-comparison-group-row th {
+    display: block;
+    padding: 0;
+  }
+
+  .dv-pricing-table tr.dv-comparison-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem 0.625rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-dv-border);
+  }
+
+  .dv-pricing-table tr.dv-comparison-row th {
+    grid-column: 1 / -1;
+    display: block;
+    padding: 0 0 0.25rem;
+    border-bottom: none;
+  }
+
+  .dv-pricing-table tr.dv-comparison-row td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.5rem 0.625rem;
+    border-bottom: none;
+    border-radius: 0.5rem;
+    background-color: var(--color-dv-card);
+  }
+
+  .dv-pricing-table tr.dv-comparison-row td[data-featured="true"] {
+    background-color: var(--color-dv-bg);
+    border: 1px solid var(--color-dv-text);
+  }
+
+  .dv-pricing-table tr.dv-comparison-row td::before {
+    content: attr(data-tier);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-dv-muted);
   }
 }

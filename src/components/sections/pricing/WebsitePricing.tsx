@@ -5,107 +5,18 @@ import PricingCard from "@/components/sections/pricing/PricingCard";
 import CurrencySwitcher, {
   type CurrencyId,
 } from "@/components/sections/pricing/CurrencySwitcher";
-import PlanIncludes from "@/components/sections/pricing/PlanIncludes";
-import PartnerCallout from "@/components/sections/pricing/PartnerCallout";
+import CustomCallout from "@/components/sections/pricing/CustomCallout";
+import PricingComparison from "@/components/sections/pricing/PricingComparison";
 import {
-  WebDevIcon,
-  LayersIcon,
-  CommerceIcon,
-  BracesIcon,
-} from "@/components/ui/Icons";
+  customBuildData,
+  websiteTiers,
+} from "@/components/sections/pricing/pricingData";
 
 const CURRENCY_STORAGE_KEY = "dv-currency";
 
 function isValidCurrency(value: string | null): value is CurrencyId {
   return value === "usd" || value === "bdt";
 }
-
-interface PricingTierItem {
-  name: string;
-  icon: React.ReactNode;
-  amountUsd: string;
-  amountBdt: string;
-  description: string;
-  timeline: string;
-  featuresLabel: string;
-  badge?: string;
-  featured?: boolean;
-  features: string[];
-  buttonText: string;
-}
-
-const pricingTiers: PricingTierItem[] = [
-  {
-    name: "Starter",
-    icon: <WebDevIcon size={20} />,
-    amountUsd: "99",
-    amountBdt: "12,000",
-    description: "For personal brands and small teams launching fast.",
-    timeline: "Delivered in 1–2 weeks",
-    featuresLabel: "Plan includes:",
-    features: [
-      "Up to 5 custom pages",
-      "Mobile & tablet responsive",
-      "Contact form with email alerts",
-      "Basic SEO & fast page speed",
-      "30 days of post-launch support",
-    ],
-    buttonText: "Get started",
-  },
-  {
-    name: "Business",
-    badge: "Recommended",
-    featured: true,
-    icon: <LayersIcon size={20} />,
-    amountUsd: "249",
-    amountBdt: "29,000",
-    description: "For growing teams managing their own site and content.",
-    timeline: "Delivered in 2–4 weeks",
-    featuresLabel: "Everything in Starter, plus:",
-    features: [
-      "Up to 12 custom pages",
-      "Easy CMS to edit text & images",
-      "Blog or case study section",
-      "Custom components & UI polish",
-      "3 months of post-launch support",
-    ],
-    buttonText: "Get started",
-  },
-  {
-    name: "Store",
-    icon: <CommerceIcon size={20} />,
-    amountUsd: "789",
-    amountBdt: "95,000",
-    description: "For brands ready to sell online with full checkout.",
-    timeline: "Delivered in 4–6 weeks",
-    featuresLabel: "Everything in Business, plus:",
-    features: [
-      "Storefront for up to 50 products",
-      "Cart, checkout & payment setup",
-      "Order & inventory management",
-      "Product search & category filters",
-      "6 months of store support",
-    ],
-    buttonText: "Get started",
-  },
-  {
-    name: "Custom",
-    icon: <BracesIcon size={20} />,
-    amountUsd: "1,249",
-    amountBdt: "149,000",
-    description: "For web apps, SaaS products, games and integrations.",
-    timeline: "Scoped per project",
-    featuresLabel: "Built around your project:",
-    features: [
-      "Custom web apps & SaaS platforms",
-      "Game development & prototypes",
-      "API & third-party integrations",
-      "Cloud infrastructure & database",
-      "Codebase audits & speed fixes",
-    ],
-    buttonText: "Book a call",
-  },
-];
 
 export default function WebsitePricing() {
   const [currency, setCurrency] = useState<CurrencyId>("usd");
@@ -148,36 +59,78 @@ export default function WebsitePricing() {
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   };
 
-  return (
-    <section id="websites" className="w-full bg-dv-bg">
-      <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 pt-2 pb-16 sm:pt-4 sm:pb-20 lg:pt-4 lg:pb-24">
-        <div className="w-full flex justify-center mb-8 lg:mb-10">
-          <CurrencySwitcher value={currency} onChange={handleCurrencyChange} />
-        </div>
+  const currencySymbol = currency === "bdt" ? "৳" : "$";
+  const customAmount =
+    currency === "bdt" ? customBuildData.amountBdt : customBuildData.amountUsd;
 
-        <div className="w-full flex flex-col gap-4">
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
-            {pricingTiers.map((tier) => (
-              <PricingCard
-                key={tier.name}
-                name={tier.name}
-                badge={tier.badge}
-                featured={tier.featured}
-                icon={tier.icon}
-                currencySymbol={currency === "bdt" ? "৳" : "$"}
-                amount={currency === "bdt" ? tier.amountBdt : tier.amountUsd}
-                description={tier.description}
-                timeline={tier.timeline}
-                featuresLabel={tier.featuresLabel}
-                features={tier.features}
-                buttonText={tier.buttonText}
-              />
-            ))}
+  return (
+    <>
+      <section
+        id="websites"
+        aria-labelledby="pricing-hero-heading"
+        className="w-full bg-dv-bg scroll-mt-20"
+      >
+        <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-20 flex flex-col gap-10 lg:gap-12">
+          {/* Split Editorial Header + Inline Currency Switcher */}
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <h1
+                id="pricing-hero-heading"
+                className="text-4xl sm:text-6xl lg:text-7xl font-normal font-sans leading-[1.03] tracking-tight text-dv-text text-left"
+              >
+                Fixed scope,
+                <br />
+                clear pricing.
+              </h1>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col items-start gap-5 lg:pb-1">
+              <p className="text-base sm:text-lg font-normal font-sans leading-relaxed text-dv-lead max-w-lg">
+                Pick a starting point below. We confirm the exact scope,
+                deliverables, and final price in a written proposal before work
+                begins.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <CurrencySwitcher
+                  value={currency}
+                  onChange={handleCurrencyChange}
+                />
+                <p className="text-xs sm:text-sm font-medium font-sans text-dv-muted">
+                  One-time project fees. Taxes excluded.
+                </p>
+              </div>
+            </div>
           </div>
-          <PlanIncludes />
-          <PartnerCallout />
+
+          {/* 3 + 1 Pricing Architecture */}
+          <div className="w-full flex flex-col gap-5">
+            <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+              {websiteTiers.map((tier) => (
+                <PricingCard
+                  key={tier.id}
+                  name={tier.name}
+                  badge={tier.badge}
+                  featured={tier.featured}
+                  currencySymbol={currencySymbol}
+                  amount={currency === "bdt" ? tier.amountBdt : tier.amountUsd}
+                  description={tier.description}
+                  timeline={tier.timeline}
+                  featuresLabel={tier.featuresLabel}
+                  features={tier.features}
+                  buttonText={tier.buttonText}
+                />
+              ))}
+            </div>
+
+            <CustomCallout
+              currencySymbol={currencySymbol}
+              amount={customAmount}
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <PricingComparison currency={currency} />
+    </>
   );
 }

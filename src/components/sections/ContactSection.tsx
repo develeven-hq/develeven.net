@@ -3,10 +3,9 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  BrandLogo,
   CheckIcon,
   CopyIcon,
-  MailIcon,
-  MapPinIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
 
@@ -20,10 +19,7 @@ const CONTACT_INFO = {
   emailInquiryHref:
     "mailto:contact@develeven.net?subject=Project%20inquiry%20-%20DevEleven",
   // Dummy WhatsApp Business placeholder - replace with the real number and wa.me link
-  whatsappDisplay: "+880 1700-000000",
   whatsappHref: "https://wa.me/8801700000000",
-  location: "RP, BD",
-  locationNote: "Working with teams worldwide",
 };
 
 export interface ContactSectionProps {
@@ -57,6 +53,7 @@ export default function ContactSection({
   buttonText = "Email us",
 }: ContactSectionProps) {
   const emailId = useId();
+  const gradId = useId().replace(/:/g, "");
   const copyBtnRef = useRef<HTMLButtonElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -161,144 +158,291 @@ export default function ContactSection({
   return (
     <section
       id="contact"
-      className="w-full bg-dv-bg px-1.5 sm:px-2 py-6 sm:py-8 lg:py-10"
+      className="relative w-full bg-dv-bg overflow-hidden scroll-mt-18"
     >
-      <div className="w-full bg-dv-cta-bg text-dv-cta-text rounded-2xl sm:rounded-3xl">
-        <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-28">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start lg:items-center">
-            {/* Left Column: Statement, Narrative & Direct Email Action */}
-            <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-start gap-6 sm:gap-8">
-              <h2 className="max-w-2xl text-dv-cta-text text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal font-sans tracking-tight leading-tight lg:leading-[1.04] text-left">
-                {headline}
-              </h2>
-              <p className="max-w-lg text-dv-featured-ink text-base sm:text-lg font-normal font-sans leading-relaxed">
-                {description}
-              </p>
-              <a
-                href={CONTACT_INFO.emailInquiryHref}
-                className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-dv-cta-btn-bg text-dv-cta-btn-text hover:bg-dv-cta-btn-hover transition-colors duration-200 group inline-flex items-center justify-center gap-2.5 font-sans text-sm sm:text-base font-medium cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-cta-text"
+      <div className="relative w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-24 sm:py-28 lg:py-36 flex flex-col items-center justify-center text-center">
+        {/* Outer-Margin Floating Abstract Geometric Shapes */}
+        <div
+          aria-hidden="true"
+          className="hidden xl:block pointer-events-none select-none"
+        >
+          {/* Top-Left: Diagonal Rounded Capsule */}
+          <div className="absolute top-20 left-10 xl:left-16 dv-float-slow">
+            <svg
+              width="84"
+              height="84"
+              viewBox="0 0 84 84"
+              fill="none"
+              className="drop-shadow-sm"
+            >
+              <defs>
+                <linearGradient
+                  id={`${gradId}-cobalt`}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="var(--dv-accent)" />
+                  <stop offset="100%" stopColor="var(--dv-indigo-accent)" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="14"
+                y="28"
+                width="56"
+                height="28"
+                rx="14"
+                transform="rotate(-45 42 42)"
+                fill={`url(#${gradId}-cobalt)`}
+              />
+            </svg>
+          </div>
+
+          {/* Mid-Left: Hollow Geometric Torus Ring */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 left-6 xl:left-12 dv-float-reverse"
+            style={{ animationDelay: "0.8s" }}
+          >
+            <svg
+              width="72"
+              height="72"
+              viewBox="0 0 72 72"
+              fill="none"
+              className="drop-shadow-sm"
+            >
+              <defs>
+                <linearGradient
+                  id={`${gradId}-amber`}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="var(--dv-amber-accent)" />
+                  <stop offset="100%" stopColor="#fb923c" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="36"
+                cy="36"
+                r="24"
+                stroke={`url(#${gradId}-amber)`}
+                strokeWidth="12"
+              />
+            </svg>
+          </div>
+
+          {/* Bottom-Left: Rounded Quarter-Arch */}
+          <div
+            className="absolute bottom-16 left-20 xl:left-28 dv-float-slow"
+            style={{ animationDelay: "1.6s" }}
+          >
+            <svg
+              width="80"
+              height="80"
+              viewBox="0 0 80 80"
+              fill="none"
+              className="drop-shadow-sm"
+            >
+              <defs>
+                <linearGradient
+                  id={`${gradId}-emerald`}
+                  x1="0%"
+                  y1="100%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="var(--dv-emerald-accent)" />
+                  <stop offset="100%" stopColor="var(--dv-cyan-accent)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M20 60 A40 40 0 0 1 60 20"
+                stroke={`url(#${gradId}-emerald)`}
+                strokeWidth="20"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          {/* Top-Right: Rotated Rounded Squircle */}
+          <div
+            className="absolute top-22 right-14 xl:right-24 dv-float-reverse"
+            style={{ animationDelay: "0.4s" }}
+          >
+            <svg
+              width="80"
+              height="80"
+              viewBox="0 0 80 80"
+              fill="none"
+              className="drop-shadow-sm"
+            >
+              <defs>
+                <linearGradient
+                  id={`${gradId}-violet`}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="var(--dv-violet-accent)" />
+                  <stop offset="100%" stopColor="var(--dv-accent)" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="16"
+                y="16"
+                width="48"
+                height="48"
+                rx="16"
+                transform="rotate(18 40 40)"
+                fill={`url(#${gradId}-violet)`}
+              />
+            </svg>
+          </div>
+
+          {/* Mid-Right: Minimal Obsidian Semi-Circle & Sphere */}
+          <div
+            className="absolute top-1/2 -translate-y-1/2 right-6 xl:right-12 dv-float-slow"
+            style={{ animationDelay: "1.2s" }}
+          >
+            <svg
+              width="76"
+              height="76"
+              viewBox="0 0 76 76"
+              fill="none"
+              className="drop-shadow-sm"
+            >
+              <path
+                d="M14 52 A24 24 0 0 1 62 52 Z"
+                fill="var(--dv-text)"
+              />
+              <circle
+                cx="52"
+                cy="22"
+                r="8"
+                fill="var(--dv-surface-border)"
+              />
+            </svg>
+          </div>
+
+          {/* Bottom-Right: Overlapping Pill & Sphere */}
+          <div
+            className="absolute bottom-16 right-16 xl:right-28 dv-float-reverse"
+            style={{ animationDelay: "2s" }}
+          >
+            <svg
+              width="88"
+              height="72"
+              viewBox="0 0 88 72"
+              fill="none"
+              className="drop-shadow-sm"
+            >
+              <defs>
+                <linearGradient
+                  id={`${gradId}-cyan`}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="var(--dv-cyan-accent)" />
+                  <stop offset="100%" stopColor="var(--dv-accent)" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="10"
+                y="24"
+                width="46"
+                height="24"
+                rx="12"
+                fill={`url(#${gradId}-cyan)`}
+              />
+              <circle
+                cx="62"
+                cy="36"
+                r="16"
+                fill="var(--dv-accent)"
+                fillOpacity="0.88"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Centered Vertical Stack */}
+        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center text-center gap-6">
+          <div className="size-16 rounded-2xl bg-dv-bg border border-dv-border shadow-sm flex items-center justify-center">
+            <BrandLogo size={28} />
+          </div>
+
+          <h2 className="text-dv-text text-4xl sm:text-5xl lg:text-6xl font-normal font-sans tracking-tight leading-[1.06] text-center">
+            {headline}
+          </h2>
+
+          <p className="max-w-lg text-dv-muted text-base sm:text-lg font-normal font-sans leading-relaxed">
+            {description}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href={CONTACT_INFO.emailInquiryHref}
+              className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-dv-btn-primary-bg text-dv-btn-primary-text hover:bg-dv-btn-primary-hover transition-colors duration-200 group inline-flex items-center justify-center gap-2.5 font-sans text-sm sm:text-base font-medium cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+            >
+              <span>{buttonText}</span>
+              <ArrowUpRight
+                size={18}
+                className="text-dv-btn-primary-text transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            </a>
+
+            <a
+              href={CONTACT_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-text transition-colors duration-200 inline-flex items-center justify-center gap-2.5 font-sans text-sm sm:text-base font-medium cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+            >
+              <WhatsAppIcon size={18} />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div className="pt-2 inline-flex items-center gap-2 text-sm font-sans text-dv-muted">
+            <a
+              id={emailId}
+              href={CONTACT_INFO.emailInquiryHref}
+              className="font-medium text-dv-lead hover:text-dv-text hover:underline underline-offset-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-sm"
+            >
+              {CONTACT_INFO.email}
+            </a>
+
+            <div className="relative inline-flex items-center">
+              <button
+                ref={copyBtnRef}
+                type="button"
+                {...({
+                  command: "--copy",
+                  commandfor: emailId,
+                } as Record<string, string>)}
+                data-copied={copyState === "copied" ? "" : undefined}
+                data-failed={copyState === "failed" ? "" : undefined}
+                aria-label="Copy email address"
+                className="size-8 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-lead hover:text-dv-text transition-colors duration-200 inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
               >
-                <span>{buttonText}</span>
-                <ArrowUpRight
-                  size={18}
-                  className="text-dv-cta-btn-text transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                />
-              </a>
-            </div>
-
-            {/* Right Column: Direct Contact Channels */}
-            <div className="lg:col-span-6 xl:col-span-5 w-full">
-              <address className="not-italic w-full flex flex-col">
-                {/* Email */}
-                <div className="py-6 first:pt-0 border-b border-dv-featured-line flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4 min-w-0">
-                    <div className="size-10 rounded-lg bg-dv-featured-surface text-dv-cta-text flex items-center justify-center shrink-0 mt-0.5">
-                      <MailIcon size={20} />
-                    </div>
-                    <div className="flex flex-col gap-1 min-w-0">
-                      <span className="text-dv-featured-ink text-sm font-normal font-sans">
-                        Email
-                      </span>
-                      <a
-                        id={emailId}
-                        href={CONTACT_INFO.emailHref}
-                        className="text-dv-cta-text text-lg sm:text-xl font-medium font-sans leading-snug tracking-normal hover:underline underline-offset-4 break-all transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-cta-text rounded-sm"
-                      >
-                        {CONTACT_INFO.email}
-                      </a>
-                      <span className="text-dv-featured-ink text-xs sm:text-sm font-normal font-sans">
-                        For project inquiries and briefs
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="relative flex items-center shrink-0 self-center">
-                    <button
-                      ref={copyBtnRef}
-                      type="button"
-                      {...({
-                        command: "--copy",
-                        commandfor: emailId,
-                      } as Record<string, string>)}
-                      data-copied={copyState === "copied" ? "" : undefined}
-                      data-failed={copyState === "failed" ? "" : undefined}
-                      aria-label="Copy email address"
-                      className="min-w-10 min-h-10 rounded-full bg-dv-featured-surface hover:bg-dv-featured-line text-dv-cta-text transition-colors duration-200 inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-cta-text"
-                    >
-                      {copyState === "copied" ? (
-                        <CheckIcon size={16} />
-                      ) : (
-                        <CopyIcon size={16} />
-                      )}
-                    </button>
-                    <span
-                      role="status"
-                      className={`pointer-events-none absolute -top-9 right-0 px-2.5 py-1 rounded-full bg-dv-cta-btn-bg text-dv-cta-btn-text text-xs font-medium font-sans whitespace-nowrap transition-opacity duration-200 ${
-                        statusMessage ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      {statusMessage}
-                    </span>
-                  </div>
-                </div>
-
-                {/* WhatsApp Business */}
-                <div className="py-6 border-b border-dv-featured-line">
-                  <a
-                    href={CONTACT_INFO.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dv-cta-text rounded-lg"
-                  >
-                    <div className="flex items-start gap-4 min-w-0">
-                      <div className="size-10 rounded-lg bg-dv-featured-surface group-hover:bg-dv-featured-line text-dv-cta-text flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200">
-                        <WhatsAppIcon size={19} />
-                      </div>
-                      <div className="flex flex-col gap-1 min-w-0">
-                        <span className="text-dv-featured-ink text-sm font-normal font-sans">
-                          WhatsApp Business
-                        </span>
-                        <span className="text-dv-cta-text text-lg sm:text-xl font-medium font-sans leading-snug tracking-normal group-hover:underline underline-offset-4">
-                          {CONTACT_INFO.whatsappDisplay}
-                        </span>
-                        <span className="text-dv-featured-ink text-xs sm:text-sm font-normal font-sans">
-                          Direct chat for quick questions
-                        </span>
-                      </div>
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="min-w-10 min-h-10 rounded-full bg-dv-featured-surface group-hover:bg-dv-featured-line text-dv-cta-text transition-colors duration-200 inline-flex items-center justify-center shrink-0 self-center"
-                    >
-                      <ArrowUpRight
-                        size={17}
-                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                      />
-                    </span>
-                  </a>
-                </div>
-
-                {/* Location */}
-                <div className="py-6 last:pb-0 flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4 min-w-0">
-                    <div className="size-10 rounded-lg bg-dv-featured-surface text-dv-cta-text flex items-center justify-center shrink-0 mt-0.5">
-                      <MapPinIcon size={20} />
-                    </div>
-                    <div className="flex flex-col gap-1 min-w-0">
-                      <span className="text-dv-featured-ink text-sm font-normal font-sans">
-                        Location
-                      </span>
-                      <span className="text-dv-cta-text text-lg sm:text-xl font-medium font-sans leading-snug tracking-normal">
-                        {CONTACT_INFO.location}
-                      </span>
-                      <span className="text-dv-featured-ink text-xs sm:text-sm font-normal font-sans">
-                        {CONTACT_INFO.locationNote}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </address>
+                {copyState === "copied" ? (
+                  <CheckIcon size={14} />
+                ) : (
+                  <CopyIcon size={14} />
+                )}
+              </button>
+              <span
+                role="status"
+                className={`pointer-events-none absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-dv-btn-primary-bg text-dv-btn-primary-text text-xs font-medium font-sans whitespace-nowrap transition-opacity duration-200 ${
+                  statusMessage ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                {statusMessage}
+              </span>
             </div>
           </div>
         </div>
