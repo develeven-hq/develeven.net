@@ -6,7 +6,7 @@ import {
   ResilienceIcon,
 } from "@/components/ui/Icons";
 
-const steps = [
+const STEPS = [
   {
     number: "01",
     title: "Understand",
@@ -41,195 +41,59 @@ const steps = [
   },
 ];
 
-interface StepCardProps {
-  step: (typeof steps)[0];
-}
-
-function StepCard({ step }: StepCardProps) {
-  return (
-    <div className="w-full h-full p-6 sm:p-8 lg:p-10 bg-dv-card rounded-2xl flex flex-col justify-between gap-6 transition-colors duration-200">
-      <div className="flex flex-col gap-5">
-        {/* Header Row */}
-        <div className="w-full flex items-center gap-3">
-          <div className="size-10 rounded-lg bg-dv-surface flex items-center justify-center text-dv-text shrink-0">
-            {step.icon}
-          </div>
-          <span className="text-dv-text text-base sm:text-lg font-bold font-sans">
-            {step.number}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-dv-text text-xl sm:text-2xl font-medium font-sans leading-snug tracking-tight">
-          {step.title}
-        </h3>
-
-        {/* Narrative Description */}
-        <p className="text-dv-lead text-sm sm:text-base font-normal font-sans leading-relaxed tracking-normal">
-          {step.description}
-        </p>
-      </div>
-
-      {/* Deliverable */}
-      <span className="w-full text-dv-muted text-xs sm:text-sm font-medium font-sans tracking-normal leading-relaxed">
-        {step.deliverable}
-      </span>
-    </div>
-  );
-}
-
 export default function ProcessSection() {
   return (
     <section id="process" className="w-full bg-dv-bg">
-      <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-24 flex flex-col items-center gap-16 lg:gap-20">
-        {/* Centered Heading */}
-        <h2 className="max-w-3xl text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-center">
+      <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-24 flex flex-col gap-12 lg:gap-14">
+        <h2 className="max-w-2xl text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left">
           Our development process from idea to launch
         </h2>
 
-        {/* 4 Cards in 2 Columns with SVG Timeline Connectors */}
-        <div className="w-full flex flex-col items-center">
-          {/* Desktop Row 1: Cards 01 & 02 */}
-          <div className="w-full hidden md:grid md:grid-cols-2 gap-8 lg:gap-12 relative items-stretch">
-            {/* Card 01 */}
-            <StepCard step={steps[0]} />
+        {/* 4-Stage Pipeline Rail */}
+        <div className="relative w-full">
+          {/* Desktop Horizontal Track Line */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-5 left-0 right-0 h-px bg-dv-border pointer-events-none"
+          />
 
-            {/* Horizontal Timeline Connector: 01 -> 02 */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 lg:w-12 flex items-center justify-center z-20 pointer-events-none">
-              <svg viewBox="0 0 48 20" className="w-full overflow-visible text-dv-surface-border" fill="none">
-                <circle cx="2" cy="10" r="3" fill="currentColor" />
-                <line
-                  x1="2"
-                  y1="10"
-                  x2="38"
-                  y2="10"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeDasharray="4 3"
-                />
-                <polygon points="36,6 46,10 36,14" fill="currentColor" />
-              </svg>
-            </div>
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+            {STEPS.map((step) => (
+              <div key={step.number} className="flex flex-col">
+                {/* Top Stage Node Row */}
+                <div className="flex items-center mb-4">
+                  <div className="bg-dv-bg pr-3 inline-flex items-center gap-2.5">
+                    <div className="size-10 rounded-xl bg-dv-surface text-dv-text flex items-center justify-center shrink-0">
+                      {step.icon}
+                    </div>
+                    <span className="text-sm font-semibold font-sans text-dv-text">
+                      {step.number}
+                    </span>
+                  </div>
+                </div>
 
-            {/* Card 02 */}
-            <StepCard step={steps[1]} />
-          </div>
+                {/* Compact Stage Card */}
+                <article className="flex-1 p-5 sm:p-6 rounded-2xl bg-dv-card border border-dv-border flex flex-col justify-between gap-5">
+                  <div className="flex flex-col gap-2.5">
+                    <h3 className="text-dv-text text-lg sm:text-xl font-medium font-sans leading-snug tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="text-dv-lead text-sm sm:text-base font-normal font-sans leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
 
-          {/* Desktop Connector: 02 -> 03 (S-Curve across row gap) */}
-          <div className="w-full hidden md:flex justify-center items-center py-3 relative z-20 pointer-events-none">
-            <svg
-              viewBox="0 0 1000 64"
-              className="w-full max-w-5xl h-12 lg:h-14 overflow-visible text-dv-surface-border"
-              fill="none"
-            >
-              <defs>
-                <linearGradient id="proc-curve-grad" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="currentColor" />
-                  <stop offset="50%" stopColor="currentColor" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="currentColor" />
-                </linearGradient>
-              </defs>
-              <circle cx="750" cy="2" r="3" fill="currentColor" />
-              <path
-                d="M 750 2 C 750 32, 700 32, 650 32 L 350 32 C 300 32, 250 32, 250 62"
-                stroke="url(#proc-curve-grad)"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <polygon points="244,52 250,64 256,52" fill="currentColor" />
-            </svg>
-          </div>
-
-          {/* Desktop Row 2: Cards 03 & 04 */}
-          <div className="w-full hidden md:grid md:grid-cols-2 gap-8 lg:gap-12 relative items-stretch">
-            {/* Card 03 */}
-            <StepCard step={steps[2]} />
-
-            {/* Horizontal Timeline Connector: 03 -> 04 */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 lg:w-12 flex items-center justify-center z-20 pointer-events-none">
-              <svg viewBox="0 0 48 20" className="w-full overflow-visible text-dv-surface-border" fill="none">
-                <circle cx="2" cy="10" r="3" fill="currentColor" />
-                <line
-                  x1="2"
-                  y1="10"
-                  x2="38"
-                  y2="10"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeDasharray="4 3"
-                />
-                <polygon points="36,6 46,10 36,14" fill="currentColor" />
-              </svg>
-            </div>
-
-            {/* Card 04 */}
-            <StepCard step={steps[3]} />
-          </div>
-
-          {/* Mobile Stack (< md): 1 Column with Vertical Downward Connectors */}
-          <div className="w-full flex md:hidden flex-col items-center">
-            <StepCard step={steps[0]} />
-
-            {/* Mobile Connector: 01 -> 02 */}
-            <div className="w-full flex justify-center items-center py-2 pointer-events-none">
-              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-surface-border" fill="none">
-                <circle cx="10" cy="2" r="3" fill="currentColor" />
-                <line
-                  x1="10"
-                  y1="2"
-                  x2="10"
-                  y2="30"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeDasharray="4 3"
-                />
-                <polygon points="5,28 10,38 15,28" fill="currentColor" />
-              </svg>
-            </div>
-
-            <StepCard step={steps[1]} />
-
-            {/* Mobile Connector: 02 -> 03 */}
-            <div className="w-full flex justify-center items-center py-2 pointer-events-none">
-              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-surface-border" fill="none">
-                <circle cx="10" cy="2" r="3" fill="currentColor" />
-                <line
-                  x1="10"
-                  y1="2"
-                  x2="10"
-                  y2="30"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeDasharray="4 3"
-                />
-                <polygon points="5,28 10,38 15,28" fill="currentColor" />
-              </svg>
-            </div>
-
-            <StepCard step={steps[2]} />
-
-            {/* Mobile Connector: 03 -> 04 */}
-            <div className="w-full flex justify-center items-center py-2 pointer-events-none">
-              <svg viewBox="0 0 20 40" className="w-5 h-8 overflow-visible text-dv-surface-border" fill="none">
-                <circle cx="10" cy="2" r="3" fill="currentColor" />
-                <line
-                  x1="10"
-                  y1="2"
-                  x2="10"
-                  y2="30"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeDasharray="4 3"
-                />
-                <polygon points="5,28 10,38 15,28" fill="currentColor" />
-              </svg>
-            </div>
-
-            <StepCard step={steps[3]} />
+                  <div className="pt-4 border-t border-dv-border">
+                    <span className="text-xs sm:text-sm font-medium font-sans text-dv-text">
+                      {step.deliverable}
+                    </span>
+                  </div>
+                </article>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
 }
-

@@ -40,22 +40,22 @@ const navLinks: NavLinkItem[] = [
 
 const servicesList: ServiceDropdownItem[] = [
   {
-    title: "Website Development",
+    title: "Website development",
     href: "/services/web-development",
     icon: WebDevIcon,
   },
   {
-    title: "Custom Software",
+    title: "Custom software",
     href: "/services/custom-software",
     icon: CustomSoftwareIcon,
   },
   {
-    title: "Game Development",
+    title: "Game development",
     href: "/services/game-development",
     icon: GameDevIcon,
   },
   {
-    title: "Website Maintenance",
+    title: "Website maintenance",
     href: "/services/website-maintenance",
     icon: MaintenanceIcon,
   },
@@ -336,7 +336,7 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`w-full fixed top-0 left-0 right-0 z-50 bg-dv-bg/90 backdrop-blur-md border-b transition-[transform,border-color,background-color] duration-300 ease-in-out ${
+        className={`w-full fixed top-0 left-0 right-0 z-50 bg-dv-bg/90 backdrop-blur-md border-b transition-[translate,transform,border-color,background-color] duration-300 ease-in-out motion-reduce:transition-none ${
           isScrolled && !isMobileMenuOpen
             ? "border-dv-border"
             : "border-transparent"
@@ -346,9 +346,9 @@ export default function Navbar() {
             : "-translate-y-full"
         }`}
       >
-        <div className="w-full max-w-8xl mx-auto h-18 px-6 sm:px-8 lg:px-16 flex justify-between items-center">
-          {/* Left container: Brand Logo & Desktop Navigation */}
-          <div className="flex items-center gap-8 xl:gap-10">
+        <div className="w-full max-w-8xl mx-auto h-18 px-6 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center gap-4">
+          {/* Left Zone: Brand Logo */}
+          <div className="flex items-center justify-self-start">
             <Link
               href="/"
               onClick={(e) => handleNavClick(e, "/")}
@@ -362,12 +362,13 @@ export default function Navbar() {
                 DevEleven
               </span>
             </Link>
+          </div>
 
-            {/* Desktop Navigation links */}
-            <nav
-              aria-label="Primary"
-              className="hidden lg:flex items-center gap-1 xl:gap-1.5"
-            >
+          {/* Center Zone: Desktop Navigation links */}
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center justify-center gap-1 xl:gap-1.5"
+          >
               {navLinks.map((link) => {
                 if (link.label === "Services") {
                   const triggerActive = isServicesOpen || isServicesActive;
@@ -412,7 +413,7 @@ export default function Navbar() {
                         inert={!isServicesOpen}
                         className="dv-nav-popover absolute left-0 top-full pt-2.5 z-50"
                       >
-                        <div className="w-72 bg-dv-band-card rounded-2xl shadow-lg p-1.5">
+                        <div className="w-72 bg-dv-band-card border border-dv-border rounded-2xl shadow-lg p-1.5">
                           <ul className="flex flex-col gap-0.5">
                             {servicesList.map((service) => {
                               const IconComponent = service.icon;
@@ -507,15 +508,14 @@ export default function Navbar() {
                 );
               })}
             </nav>
-          </div>
 
-          {/* Desktop Actions (Language Switcher + CTA Button) */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Right Zone: Desktop Actions (Language Switcher + CTA Button) */}
+          <div className="hidden lg:flex items-center justify-end gap-3 shrink-0">
             <LanguageSwitcher />
             <Link
               href="/#contact"
               onClick={(e) => handleNavClick(e, "/#contact", "contact")}
-              className="h-10 px-4.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-2.5 overflow-hidden hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+              className="h-10 px-4.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-2.5 overflow-hidden hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span className="text-sm font-medium font-sans">
                 Let&apos;s talk
@@ -688,7 +688,7 @@ export default function Navbar() {
             <span className="text-xs font-medium font-sans text-dv-muted tracking-wide">
               Language
             </span>
-            <LanguageSwitcher direction="up" showLabelOnMobile />
+            <LanguageSwitcher direction="up" />
           </div>
         </nav>
       </div>

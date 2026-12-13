@@ -32,7 +32,7 @@ export default function ServiceProcess({
           {steps.map((step) => (
             <div
               key={step.number}
-              className="w-full h-full p-6 sm:p-7 lg:p-8 bg-dv-card rounded-2xl flex flex-col justify-between gap-6"
+              className="w-full h-full p-6 sm:p-7 lg:p-8 bg-dv-card border border-dv-border rounded-2xl flex flex-col justify-between gap-6"
             >
               <div className="flex flex-col gap-5">
                 {/* Header Row */}

@@ -15,11 +15,11 @@ export default function CheckItem({
 
   return (
     <div className="w-full flex items-start gap-2.5">
-      <div className={`mt-0.5 flex items-center justify-center shrink-0 ${iconColorClass}`}>
+      <div className={`mt-0.5 bg-dv-surface text-dv-text p-0.5 rounded-full flex items-center justify-center shrink-0 ${iconColorClass}`}>
         <CheckIcon size={15} />
       </div>
       <span
-        className={`flex-1 ${textColorClass} text-sm font-normal font-sans leading-snug tracking-normal wrap-break-word`}
+        className={`flex-1 ${textColorClass} text-base font-normal font-sans leading-snug tracking-normal wrap-break-word`}
       >
         {children}
       </span>

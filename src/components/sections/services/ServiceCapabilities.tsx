@@ -30,7 +30,7 @@ export default function ServiceCapabilities({
           {items.map((item) => (
             <article
               key={item.label}
-              className="w-full min-h-60 sm:min-h-68 p-6 sm:p-7 lg:p-8 bg-dv-card rounded-2xl flex flex-col justify-between"
+              className="w-full min-h-60 sm:min-h-68 p-6 sm:p-7 lg:p-8 bg-dv-card border border-dv-border rounded-2xl flex flex-col justify-between"
             >
               {/* Top: Icon Box */}
               <div className="size-10 rounded-lg bg-dv-surface flex items-center justify-center text-dv-text shrink-0">

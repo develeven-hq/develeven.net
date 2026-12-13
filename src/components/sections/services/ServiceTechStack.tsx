@@ -31,7 +31,7 @@ export default function ServiceTechStack({
           {techs.map((tech) => (
             <article
               key={tech.name}
-              className="w-full min-h-36 sm:min-h-40 p-5 sm:p-6 bg-dv-card rounded-2xl flex flex-col justify-between group"
+              className="w-full min-h-36 sm:min-h-40 p-5 sm:p-6 bg-dv-card border border-dv-border rounded-2xl flex flex-col justify-between group"
             >
               {/* Top: Tech Icon */}
               <div className="flex items-center justify-start">

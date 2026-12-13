@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import Button from "@/components/ui/Button";
-import { PlusIcon } from "@/components/ui/Icons";
+import Link from "next/link";
+import { ArrowRight } from "@/components/ui/Icons";
 
 export interface FAQItem {
   question: string;
@@ -57,28 +57,18 @@ export default function FAQSection({
   bgVariant = "bg",
 }: FAQSectionProps) {
   const baseId = useId();
-  const [openIndices, setOpenIndices] = useState<Set<number>>(
-    () => new Set([0])
-  );
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleIndex = (index: number) => {
-    setOpenIndices((prev) => {
-      const next = new Set(prev);
-      if (next.has(index)) {
-        next.delete(index);
-      } else {
-        next.add(index);
-      }
-      return next;
-    });
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   const headingId = `${id}-heading`;
   const isBandVariant = bgVariant === "band";
   const sectionBg = isBandVariant ? "bg-dv-band" : "bg-dv-bg";
-  const dividerBorder = isBandVariant
-    ? "border-dv-surface-border"
-    : "border-dv-border";
+  const rowDivider = isBandVariant
+    ? "border-b border-dv-surface-border"
+    : "border-b border-dv-border";
 
   return (
     <section
@@ -100,72 +90,77 @@ export default function FAQSection({
               {description}
             </p>
             <div className="pt-1">
-              <Button href={buttonHref} variant="primary">
-                {buttonText}
-              </Button>
+              <Link
+                href={buttonHref}
+                className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium font-sans text-dv-text hover:text-dv-muted transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md"
+              >
+                <span>{buttonText}</span>
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                />
+              </Link>
             </div>
           </div>
 
-          {/* Right Column: Hairline-Divided Smooth Accordion */}
-          <div className="lg:col-span-7 w-full">
-            <div className={`w-full border-t ${dividerBorder}`}>
-              {faqs.map((faq, index) => {
-                const isOpen = openIndices.has(index);
-                const buttonId = `${baseId}-q-${index}`;
-                const panelId = `${baseId}-a-${index}`;
+          {/* Right Column: Borderless Hairline Accordion */}
+          <div className="lg:col-span-7 w-full flex flex-col">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              const buttonId = `${baseId}-q-${index}`;
+              const panelId = `${baseId}-a-${index}`;
 
-                return (
-                  <div
-                    key={faq.question}
-                    className={`border-b ${dividerBorder}`}
-                  >
-                    <h3>
-                      <button
-                        id={buttonId}
-                        type="button"
-                        onClick={() => toggleIndex(index)}
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        className="group w-full py-6 sm:py-7 flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dv-text rounded-sm"
-                      >
-                        <span className="text-dv-text text-base sm:text-lg lg:text-xl font-medium font-sans leading-snug tracking-normal">
-                          {faq.question}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="size-6 flex items-center justify-center shrink-0 text-dv-muted group-hover:text-dv-text transition-colors duration-200"
-                        >
-                          <span
-                            className="dv-faq-icon inline-flex items-center justify-center"
-                            data-open={isOpen ? "true" : "false"}
-                          >
-                            <PlusIcon size={18} color="currentColor" />
-                          </span>
-                        </span>
-                      </button>
-                    </h3>
-
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      aria-hidden={!isOpen}
-                      inert={!isOpen}
-                      data-open={isOpen ? "true" : "false"}
-                      className="dv-faq-panel"
+              return (
+                <div key={faq.question} className={rowDivider}>
+                  <h3>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => toggleIndex(index)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className={`group w-full ${
+                        index === 0 ? "pt-0 lg:pt-1 pb-5 sm:pb-6" : "py-5 sm:py-6"
+                      } flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md`}
                     >
-                      <div className="dv-faq-panel-inner">
-                        <div className="pb-6 sm:pb-7 pr-8 sm:pr-12">
-                          <p className="max-w-2xl text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed tracking-normal">
-                            {faq.answer}
-                          </p>
-                        </div>
+                      <span className="text-dv-text text-base sm:text-lg font-medium font-sans leading-snug tracking-normal">
+                        {faq.question}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`relative size-5 flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                          isOpen
+                            ? "text-dv-text"
+                            : "text-dv-muted group-hover:text-dv-text"
+                        }`}
+                      >
+                        <span className="absolute w-4 h-0.5 bg-current rounded-full" />
+                        <span
+                          className="dv-faq-icon-bar absolute w-4 h-0.5 bg-current rounded-full"
+                          data-open={isOpen ? "true" : "false"}
+                        />
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    id={panelId}
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                    data-open={isOpen ? "true" : "false"}
+                    className="dv-faq-panel"
+                  >
+                    <div className="dv-faq-panel-inner">
+                      <div className="pb-6 sm:pb-7 pr-10 sm:pr-12">
+                        <p className="max-w-2xl text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed tracking-normal">
+                          {faq.answer}
+                        </p>
                       </div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
