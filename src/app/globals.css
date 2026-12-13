@@ -487,3 +487,58 @@ body {
     color: var(--color-dv-muted);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Unified Pricing Sheet (CSS Grid + Subgrid cross-column row alignment)
+--------------------------------------------------------------------------- */
+.dv-pricing-sheet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+
+.dv-pricing-column {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  row-gap: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .dv-pricing-column:not(:last-child) {
+    border-bottom: 1px solid var(--color-dv-border);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .dv-pricing-sheet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .dv-pricing-column:nth-child(odd) {
+    border-right: 1px solid var(--color-dv-border);
+  }
+
+  .dv-pricing-column:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--color-dv-border);
+  }
+}
+
+@media (min-width: 1280px) {
+  .dv-pricing-sheet-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;
+    row-gap: 1.75rem;
+  }
+
+  .dv-pricing-column {
+    grid-row: 1 / -1;
+    /* Same-cascade fallback before subgrid */
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+  }
+
+  .dv-pricing-column:not(:last-child) {
+    border-right: 1px solid var(--color-dv-border);
+  }
+}

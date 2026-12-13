@@ -5,7 +5,6 @@ import ServiceCapabilities, {
   CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
@@ -71,41 +70,6 @@ const gameTechs = [
   { name: "AWS", role: "Game backend", iconSrc: "/icons/tech/aws.svg" },
 ];
 
-const gameProcessSteps = [
-  {
-    number: "01",
-    title: "Concept & prototype",
-    description:
-      "We build a fast, playable slice to test core mechanics, controls, and game feel.",
-    deliverable: "Playable prototype",
-    icon: <InspectIcon size={20} />,
-  },
-  {
-    number: "02",
-    title: "Systems design",
-    description:
-      "We architect gameplay loops, input handling, and technical systems for the build.",
-    deliverable: "Technical design doc",
-    icon: <FoundationIcon size={20} />,
-  },
-  {
-    number: "03",
-    title: "Production sprints",
-    description:
-      "We build out levels, audio, UI polish, and mechanics in focused iterative sprints.",
-    deliverable: "Sprint builds + test passes",
-    icon: <GameDevIcon size={20} />,
-  },
-  {
-    number: "04",
-    title: "Polish & release",
-    description:
-      "Platform profiling, hardware optimization, bug fixes, and store submission.",
-    deliverable: "Release build + store assets",
-    icon: <ResilienceIcon size={20} />,
-  },
-];
-
 const gameFaqs: FAQItem[] = [
   {
     question: "Which game engines do you specialize in?",
@@ -159,10 +123,6 @@ export default function GameDevelopmentPage() {
       <ServiceTechStack
         heading="Technologies and standards powering our builds"
         techs={gameTechs}
-      />
-      <ServiceProcess
-        heading="Our development process from idea to release"
-        steps={gameProcessSteps}
       />
       <FAQSection
         id="faq"

@@ -5,7 +5,6 @@ import ServiceCapabilities, {
   CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
@@ -15,7 +14,6 @@ import {
   FoundationIcon,
   CommerceIcon,
   CustomSoftwareIcon,
-  ResilienceIcon,
 } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
@@ -72,41 +70,6 @@ const webTechs = [
   { name: "AWS", role: "Cloud & infra", iconSrc: "/icons/tech/aws.svg" },
 ];
 
-const webProcessSteps = [
-  {
-    number: "01",
-    title: "Understand",
-    description:
-      "We define the problem, the audience, and technical goals before touching any code.",
-    deliverable: "Project brief + roadmap",
-    icon: <InspectIcon size={20} />,
-  },
-  {
-    number: "02",
-    title: "Architect",
-    description:
-      "We map out the component system, data flow, and responsive prototypes.",
-    deliverable: "Prototypes + technical plan",
-    icon: <FoundationIcon size={20} />,
-  },
-  {
-    number: "03",
-    title: "Build & validate",
-    description:
-      "We build in iterative sprints with Next.js, preview URLs, and frequent check-ins.",
-    deliverable: "Working code + staging link",
-    icon: <WebDevIcon size={20} />,
-  },
-  {
-    number: "04",
-    title: "Launch & support",
-    description:
-      "We run final speed audits, handle zero-downtime deployment, and provide post-launch warranty.",
-    deliverable: "Production release + docs",
-    icon: <ResilienceIcon size={20} />,
-  },
-];
-
 const webFaqs: FAQItem[] = [
   {
     question: "What tech stack do you recommend for new websites?",
@@ -160,10 +123,6 @@ export default function WebDevelopmentPage() {
       <ServiceTechStack
         heading="Technologies and standards powering our builds"
         techs={webTechs}
-      />
-      <ServiceProcess
-        heading="Our development process from idea to release"
-        steps={webProcessSteps}
       />
       <FAQSection
         id="faq"

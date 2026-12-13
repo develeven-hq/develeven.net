@@ -5,7 +5,6 @@ import ServiceCapabilities, {
   CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
@@ -71,41 +70,6 @@ const maintenanceTechs = [
   { name: "AWS", role: "Cloud & infra", iconSrc: "/icons/tech/aws.svg" },
 ];
 
-const maintenanceProcessSteps = [
-  {
-    number: "01",
-    title: "Audit & onboard",
-    description:
-      "We inspect your site, dependencies, hosting setup, and create a baseline health report.",
-    deliverable: "Audit report + health baseline",
-    icon: <InspectIcon size={20} />,
-  },
-  {
-    number: "02",
-    title: "Stabilize & secure",
-    description:
-      "We fix immediate security risks, update outdated packages, and set up continuous monitoring.",
-    deliverable: "Monitoring setup + backups",
-    icon: <FoundationIcon size={20} />,
-  },
-  {
-    number: "03",
-    title: "Routine updates",
-    description:
-      "We run monthly package audits, test security patches in staging, and maintain optimal speeds.",
-    deliverable: "Monthly maintenance report",
-    icon: <MaintenanceIcon size={20} />,
-  },
-  {
-    number: "04",
-    title: "Priority support",
-    description:
-      "Use your allocated hours for fast bug fixes, feature additions, or emergency triage.",
-    deliverable: "Same-day ticket triage",
-    icon: <ResilienceIcon size={20} />,
-  },
-];
-
 const maintenanceFaqs: FAQItem[] = [
   {
     question: "Can you maintain a website you did not originally build?",
@@ -159,10 +123,6 @@ export default function WebsiteMaintenancePage() {
       <ServiceTechStack
         heading="Technologies and standards powering our builds"
         techs={maintenanceTechs}
-      />
-      <ServiceProcess
-        heading="Our ongoing maintenance workflow"
-        steps={maintenanceProcessSteps}
       />
       <FAQSection
         id="faq"

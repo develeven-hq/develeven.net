@@ -4,7 +4,6 @@ import HeroSection from "@/components/sections/home/HeroSection";
 import ServicesGrid from "@/components/sections/home/ServicesGrid";
 import WorkShowcase from "@/components/sections/home/WorkShowcase";
 import ApproachSection from "@/components/sections/home/ApproachSection";
-import ProcessSection from "@/components/sections/home/ProcessSection";
 import StudioSection from "@/components/sections/home/StudioSection";
 import FAQSection from "@/components/sections/home/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <ServicesGrid />
       <WorkShowcase />
       <ApproachSection />
-      <ProcessSection />
       <StudioSection />
       <FAQSection bgVariant="band" />
       <ContactSection

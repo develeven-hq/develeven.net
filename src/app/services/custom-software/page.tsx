@@ -5,7 +5,6 @@ import ServiceCapabilities, {
   CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
 import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import ServiceProcess from "@/components/sections/services/ServiceProcess";
 import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
@@ -71,41 +70,6 @@ const softwareTechs = [
   { name: "AWS", role: "Cloud & infra", iconSrc: "/icons/tech/aws.svg" },
 ];
 
-const softwareProcessSteps = [
-  {
-    number: "01",
-    title: "Understand",
-    description:
-      "We dig into your workflow, pain points, and user requirements before designing solutions.",
-    deliverable: "Workflow audit + roadmap",
-    icon: <InspectIcon size={20} />,
-  },
-  {
-    number: "02",
-    title: "Architect",
-    description:
-      "We define database schemas, API contracts, and user journey prototypes.",
-    deliverable: "System architecture + schema",
-    icon: <FoundationIcon size={20} />,
-  },
-  {
-    number: "03",
-    title: "Build & validate",
-    description:
-      "We ship focused iterations with working functionality, automated tests, and regular demos.",
-    deliverable: "Production code + test suite",
-    icon: <CustomSoftwareIcon size={20} />,
-  },
-  {
-    number: "04",
-    title: "Deploy & support",
-    description:
-      "We deploy to your cloud infrastructure, hand over documentation, and provide ongoing support.",
-    deliverable: "Live system + documentation",
-    icon: <ResilienceIcon size={20} />,
-  },
-];
-
 const softwareFaqs: FAQItem[] = [
   {
     question: "What kind of custom software do you build?",
@@ -159,10 +123,6 @@ export default function CustomSoftwarePage() {
       <ServiceTechStack
         heading="Technologies and standards powering our builds"
         techs={softwareTechs}
-      />
-      <ServiceProcess
-        heading="Our development process from idea to release"
-        steps={softwareProcessSteps}
       />
       <FAQSection
         id="faq"
