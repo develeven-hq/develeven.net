@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-mona-sans);
-  --font-mono: var(--font-mona-sans);
+  --font-sans: var(--font-google-sans), sans-serif;
+  --font-mono: var(--font-google-sans), sans-serif;
 }
 
 :root {
@@ -172,7 +172,8 @@ html {
 body {
   background-color: var(--color-dv-bg);
   color: var(--color-dv-text);
-  font-family: var(--font-mona-sans), sans-serif;
+  font-family: var(--font-google-sans), sans-serif;
+  font-size-adjust: from-font;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const monaSans = localFont({
-  src: "./fonts/MonaSans-Variable.woff2",
-  variable: "--font-mona-sans",
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  variable: "--font-google-sans",
   display: "swap",
-  weight: "200 900",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={monaSans.variable}>
+    <html lang="en" className={googleSans.variable}>
       <head>
         <meta name="color-scheme" content="light" />
       </head>
