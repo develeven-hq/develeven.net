@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRightIcon } from "@/components/ui/Icons";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export interface ProjectCardProps {
   description: string;
@@ -10,6 +11,7 @@ export interface ProjectCardProps {
   imageAlt: string;
   href?: string;
   linkLabel?: string;
+  revealDelay?: number;
 }
 
 export default function ProjectCard({
@@ -19,9 +21,16 @@ export default function ProjectCard({
   imageAlt,
   href = "/#contact",
   linkLabel = "View project",
+  revealDelay = 0,
 }: ProjectCardProps) {
   return (
-    <article className="dv-project-card group w-full flex flex-col">
+    <Reveal
+      as="article"
+      y={18}
+      delay={revealDelay}
+      duration={0.55}
+      className="dv-project-card group w-full flex flex-col"
+    >
       {/* Top: Standalone Media Thumbnail */}
       <div className="relative w-full aspect-16/10 bg-dv-surface border border-dv-border rounded-2xl overflow-hidden shrink-0">
         <Image
@@ -30,7 +39,7 @@ export default function ProjectCard({
           fill
           unoptimized
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover object-center"
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
         />
       </div>
 
@@ -57,6 +66,6 @@ export default function ProjectCard({
           />
         </Link>
       </div>
-    </article>
+    </Reveal>
   );
 }

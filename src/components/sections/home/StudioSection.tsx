@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   TerminalIcon,
   CollaborationIcon,
@@ -33,7 +34,10 @@ export default function StudioSection() {
     <section id="studio" className="w-full bg-dv-bg">
       <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-24 flex flex-col gap-12 lg:gap-14">
         {/* Editorial Split Header on Page Canvas */}
-        <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <Reveal
+          y={16}
+          className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
           <h2 className="max-w-2xl text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left">
             Engineers by trade. Partners by nature.
           </h2>
@@ -41,12 +45,17 @@ export default function StudioSection() {
           <p className="max-w-md text-sm sm:text-base font-normal font-sans text-dv-lead leading-relaxed">
             DevEleven is an independent engineering studio working directly with teams who care about what they put into the world.
           </p>
-        </div>
+        </Reveal>
 
         {/* 12-Column Asymmetric Studio Split */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Left Column: Natural Landscape Workspace Photo */}
-          <article className="lg:col-span-7 relative w-full aspect-16/10 lg:aspect-auto lg:min-h-104 bg-dv-card border border-dv-border rounded-2xl overflow-hidden">
+          <Reveal
+            as="article"
+            y={18}
+            duration={0.55}
+            className="lg:col-span-7 relative w-full aspect-16/10 lg:aspect-auto lg:min-h-104 bg-dv-card border border-dv-border rounded-2xl overflow-hidden"
+          >
             <Image
               src="/images/engineering-workspace.jpg"
               alt="DevEleven studio engineers collaborating"
@@ -54,10 +63,15 @@ export default function StudioSection() {
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover object-center"
             />
-          </article>
+          </Reveal>
 
           {/* Right Column: Dense Pillar Stack + CTA */}
-          <div className="lg:col-span-5 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <Reveal
+            y={18}
+            delay={0.09}
+            duration={0.55}
+            className="lg:col-span-5 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+          >
             <div className="flex flex-col divide-y divide-dv-border">
               {STUDIO_TENETS.map((tenet) => (
                 <div
@@ -84,7 +98,7 @@ export default function StudioSection() {
                 Meet our team
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

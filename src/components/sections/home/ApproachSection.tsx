@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   FoundationIcon,
   InspectIcon,
@@ -54,21 +55,27 @@ export default function ApproachSection() {
         {/* Top 12-Column Editorial Split */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Sticky Column */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-start gap-5">
-            <h2 className="text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left">
-              The standards we follow to build reliable software
-            </h2>
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <Reveal y={16} className="flex flex-col items-start gap-5">
+              <h2 className="text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left">
+                The standards we follow to build reliable software
+              </h2>
 
-            <p className="text-dv-lead text-base sm:text-lg font-normal font-sans leading-relaxed max-w-lg">
-              Software feels effortless when the engineering beneath it is disciplined, inspectable, and easy for your own team to evolve.
-            </p>
+              <p className="text-dv-lead text-base sm:text-lg font-normal font-sans leading-relaxed max-w-lg">
+                Software feels effortless when the engineering beneath it is disciplined, inspectable, and easy for your own team to evolve.
+              </p>
+            </Reveal>
           </div>
 
           {/* Right Hairline Standards List */}
           <div className="lg:col-span-7 w-full border-t border-dv-border">
-            {STANDARDS.map((item) => (
-              <article
+            {STANDARDS.map((item, index) => (
+              <Reveal
+                as="article"
                 key={item.title}
+                y={14}
+                delay={index * 0.06}
+                duration={0.46}
                 className="py-6 sm:py-7 border-b border-dv-border flex items-start gap-4 sm:gap-5"
               >
                 <div className="size-10 rounded-lg bg-dv-surface text-dv-text flex items-center justify-center shrink-0 mt-0.5">
@@ -84,13 +91,13 @@ export default function ApproachSection() {
                     {item.description}
                   </p>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Bottom Compact Tech Stack Rail */}
-        <div className="w-full pt-8 border-t border-dv-border">
+        <Reveal y={14} duration={0.5} className="w-full pt-8 border-t border-dv-border">
           <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {TECH_STACK.map((tech) => (
               <div
@@ -116,7 +123,7 @@ export default function ApproachSection() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -4,6 +4,9 @@ import React, { useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
+import { MOTION_EASE, Reveal } from "@/components/ui/MotionPrimitives";
+import RotatingHeroPhrase from "@/components/ui/RotatingHeroPhrase";
+import { AnimatePresence, motion } from "motion/react";
 import {
   CheckIcon,
   ChevronRightIcon,
@@ -86,6 +89,13 @@ const DISCIPLINES: DisciplineItem[] = [
   },
 ];
 
+const HERO_PHRASES = [
+  "precisely engineered.",
+  "built to scale.",
+  "designed to last.",
+  "shipped with craft.",
+] as const;
+
 const AI_PRINCIPLES = [
   {
     title: "Human-led architecture",
@@ -122,6 +132,9 @@ export default function HeroSection() {
     }
   };
 
+  const activeDiscipline =
+    DISCIPLINES.find((item) => item.id === activeId) ?? DISCIPLINES[0];
+
   const handleTabKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number
@@ -148,15 +161,25 @@ export default function HeroSection() {
       <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 flex flex-col gap-10 lg:gap-12">
         {/* Top Split Editorial Header */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
-          <div className="lg:col-span-7">
+          <Reveal
+            trigger="mount"
+            y={12}
+            duration={0.45}
+            className="lg:col-span-7"
+          >
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-normal font-sans leading-[1.03] tracking-tight text-dv-text text-left">
-              Ambitious ideas,
-              <br />
-              precisely engineered.
+              <span className="block">Ambitious ideas,</span>
+              <RotatingHeroPhrase phrases={HERO_PHRASES} />
             </h1>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-5 flex flex-col items-start gap-6 lg:pb-1">
+          <Reveal
+            trigger="mount"
+            y={14}
+            delay={0.08}
+            duration={0.48}
+            className="lg:col-span-5 flex flex-col items-start gap-6 lg:pb-1"
+          >
             <p className="text-base sm:text-lg text-dv-lead font-normal font-sans leading-relaxed max-w-lg">
               We design and build high-performance websites, custom software, and games for teams that value clean architecture and lasting craft.
             </p>
@@ -169,11 +192,17 @@ export default function HeroSection() {
                 View pricing
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Bottom Interactive Showcase Stage */}
-        <div className="w-full flex flex-col gap-4">
+        <Reveal
+          trigger="mount"
+          y={18}
+          delay={0.16}
+          duration={0.55}
+          className="w-full flex flex-col gap-4"
+        >
           {/* Accessible Tablist */}
           <div
             role="tablist"
@@ -196,12 +225,7 @@ export default function HeroSection() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectTab(item.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  style={
-                    {
-                      "--tab-accent": "var(--color-dv-text)",
-                    } as React.CSSProperties
-                  }
-                  className={`dv-hero-tab shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm sm:text-base font-medium font-sans transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-t-lg ${
+                  className={`relative shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm sm:text-base font-medium font-sans transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-t-lg ${
                     isSelected
                       ? "text-dv-text"
                       : "text-dv-muted hover:text-dv-text"
@@ -214,95 +238,102 @@ export default function HeroSection() {
                     {item.icon}
                   </span>
                   <span>{item.tabLabel}</span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId={`${baseId}-tab-indicator`}
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-dv-text forced-colors:bg-[Highlight]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Stacked Tab Panels Grid */}
-          <div className="grid w-full">
-            {DISCIPLINES.map((item) => {
-              const isSelected = activeId === item.id;
-              const tabId = `${baseId}-tab-${item.id}`;
-              return (
-                <div
-                  key={item.id}
-                  role="tabpanel"
-                  aria-labelledby={tabId}
-                  hidden={!isSelected}
-                  className="[grid-area:1/1] w-full"
-                >
-                  <div className="w-full rounded-2xl bg-dv-card border border-dv-border p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                    {/* Left: Discipline Narrative & Link */}
-                    <div className="lg:col-span-4 flex flex-col justify-between gap-6 h-full">
-                      <div className="flex flex-col items-start gap-4">
-                        <h2 className="text-xl sm:text-2xl font-medium font-sans text-dv-text tracking-tight leading-snug text-left">
-                          {item.title}
-                        </h2>
+          {/* Animated Active Tab Panel */}
+          <div className="w-full">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeDiscipline.id}
+                role="tabpanel"
+                aria-labelledby={`${baseId}-tab-${activeDiscipline.id}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: MOTION_EASE }}
+                className="w-full"
+              >
+                <div className="w-full rounded-2xl bg-dv-card border border-dv-border p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                  {/* Left: Discipline Narrative & Link */}
+                  <div className="lg:col-span-4 flex flex-col justify-between gap-6 h-full">
+                    <div className="flex flex-col items-start gap-4">
+                      <h2 className="text-xl sm:text-2xl font-medium font-sans text-dv-text tracking-tight leading-snug text-left">
+                        {activeDiscipline.title}
+                      </h2>
 
-                        <p className="text-sm sm:text-base font-normal font-sans text-dv-lead leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 border-t border-dv-border w-full">
-                        <Link
-                          href={item.href}
-                          className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium font-sans text-dv-text hover:text-dv-accent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md"
-                        >
-                          <span>{item.linkLabel}</span>
-                          <ChevronRightIcon
-                            size={15}
-                            className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
-                          />
-                        </Link>
-                      </div>
+                      <p className="text-sm sm:text-base font-normal font-sans text-dv-lead leading-relaxed">
+                        {activeDiscipline.description}
+                      </p>
                     </div>
 
-                    {/* Right: Neutral Visual Stage */}
-                    <div className="lg:col-span-8 w-full">
-                      {item.media ? (
-                        <div className="relative w-full aspect-16/10 rounded-xl overflow-hidden bg-dv-bg border border-dv-border">
-                          <Image
-                            src={item.media.src}
-                            alt={item.media.alt}
-                            fill
-                            unoptimized
-                            priority={item.media.priority}
-                            sizes="(max-width: 1024px) 100vw, 60vw"
-                            className="object-cover object-center"
-                          />
-                        </div>
-                      ) : (
-                        <div className="w-full aspect-16/10 rounded-xl bg-dv-featured-bg text-dv-featured-text border border-dv-featured-line p-5 sm:p-7 flex flex-col justify-center gap-3 sm:gap-3.5">
-                          {AI_PRINCIPLES.map((principle) => (
-                            <div
-                              key={principle.title}
-                              className="rounded-xl bg-dv-featured-surface border border-dv-featured-line px-4 sm:px-5 py-3 flex items-start gap-3.5"
-                            >
-                              <CheckIcon
-                                size={16}
-                                className="mt-0.5 text-dv-featured-ink shrink-0"
-                              />
-                              <div className="flex flex-col gap-0.5 min-w-0">
-                                <span className="text-sm sm:text-base font-medium font-sans text-dv-featured-text">
-                                  {principle.title}
-                                </span>
-                                <span className="text-xs sm:text-sm font-normal font-sans text-dv-featured-ink leading-relaxed">
-                                  {principle.description}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                    <div className="pt-4 border-t border-dv-border w-full">
+                      <Link
+                        href={activeDiscipline.href}
+                        className="group inline-flex items-center gap-2 text-sm sm:text-base font-medium font-sans text-dv-text hover:text-dv-accent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-md"
+                      >
+                        <span>{activeDiscipline.linkLabel}</span>
+                        <ChevronRightIcon
+                          size={15}
+                          className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
+                        />
+                      </Link>
                     </div>
                   </div>
+
+                  {/* Right: Neutral Visual Stage */}
+                  <div className="lg:col-span-8 w-full">
+                    {activeDiscipline.media ? (
+                      <div className="relative w-full aspect-16/10 rounded-xl overflow-hidden bg-dv-bg border border-dv-border">
+                        <Image
+                          src={activeDiscipline.media.src}
+                          alt={activeDiscipline.media.alt}
+                          fill
+                          unoptimized
+                          priority={activeDiscipline.media.priority}
+                          sizes="(max-width: 1024px) 100vw, 60vw"
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-full aspect-16/10 rounded-xl bg-dv-featured-bg text-dv-featured-text border border-dv-featured-line p-5 sm:p-7 flex flex-col justify-center gap-3 sm:gap-3.5">
+                        {AI_PRINCIPLES.map((principle) => (
+                          <div
+                            key={principle.title}
+                            className="rounded-xl bg-dv-featured-surface border border-dv-featured-line px-4 sm:px-5 py-3 flex items-start gap-3.5"
+                          >
+                            <CheckIcon
+                              size={16}
+                              className="mt-0.5 text-dv-featured-ink shrink-0"
+                            />
+                            <div className="flex flex-col gap-0.5 min-w-0">
+                              <span className="text-sm sm:text-base font-medium font-sans text-dv-featured-text">
+                                {principle.title}
+                              </span>
+                              <span className="text-xs sm:text-sm font-normal font-sans text-dv-featured-ink leading-relaxed">
+                                {principle.description}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              );
-            })}
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

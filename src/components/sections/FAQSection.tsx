@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export interface FAQItem {
   question: string;
@@ -74,7 +75,7 @@ export default function FAQSection({
       <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-28">
         <div className="w-full max-w-3xl mx-auto flex flex-col items-center gap-12 lg:gap-14">
           {/* Centered Header: Title & Short Description */}
-          <div className="flex flex-col items-center gap-3 text-center">
+          <Reveal y={14} className="flex flex-col items-center gap-3 text-center">
             <h2
               id={headingId}
               className="text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-center"
@@ -84,10 +85,14 @@ export default function FAQSection({
             <p className="max-w-xl mx-auto text-dv-muted text-sm sm:text-base font-normal font-sans leading-relaxed text-center">
               {description}
             </p>
-          </div>
+          </Reveal>
 
           {/* Centered Hairline Accordion */}
-          <div className={`w-full flex flex-col border-t ${hairlineColor}`}>
+          <Reveal
+            y={16}
+            delay={0.08}
+            className={`w-full flex flex-col border-t ${hairlineColor}`}
+          >
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
               const buttonId = `${baseId}-q-${index}`;
@@ -142,7 +147,7 @@ export default function FAQSection({
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

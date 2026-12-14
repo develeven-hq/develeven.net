@@ -4,6 +4,7 @@ import {
   BrandLogo,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 /**
  * Centralized studio contact details.
@@ -245,7 +246,11 @@ export default function ContactSection({
         </div>
 
         {/* Centered Vertical Stack */}
-        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center text-center gap-6">
+        <Reveal
+          y={20}
+          duration={0.55}
+          className="relative z-10 max-w-2xl mx-auto flex flex-col items-center text-center gap-6"
+        >
           <div className="size-16 rounded-2xl bg-dv-bg border border-dv-border shadow-sm flex items-center justify-center">
             <BrandLogo size={28} />
           </div>
@@ -280,7 +285,7 @@ export default function ContactSection({
               <span>Chat on WhatsApp</span>
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
