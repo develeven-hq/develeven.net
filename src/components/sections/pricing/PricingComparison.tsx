@@ -1,5 +1,6 @@
 import React from "react";
 import { CheckIcon } from "@/components/ui/Icons";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import type { CurrencyId } from "@/components/sections/pricing/CurrencySwitcher";
 import {
   comparisonGroups,
@@ -50,7 +51,7 @@ export default function PricingComparison({
       className="w-full bg-dv-bg"
     >
       <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 pt-4 pb-20 lg:pt-8 lg:pb-28 flex flex-col gap-10 lg:gap-12">
-        <div className="flex flex-col items-center gap-3 text-center">
+        <Reveal y={14} className="flex flex-col items-center gap-3 text-center">
           <h2
             id="compare-heading"
             className="text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-dv-text text-center"
@@ -60,14 +61,15 @@ export default function PricingComparison({
           <p className="max-w-xl mx-auto text-sm sm:text-base font-normal font-sans leading-relaxed text-dv-muted text-center">
             Clear deliverables across every fixed-scope website tier.
           </p>
-        </div>
+        </Reveal>
 
-        <div
-          role="region"
-          aria-labelledby="compare-heading"
-          tabIndex={0}
-          className="dv-pricing-table-wrap w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dv-text rounded-xl"
-        >
+        <Reveal y={16} delay={0.08} className="w-full">
+          <div
+            role="region"
+            aria-labelledby="compare-heading"
+            tabIndex={0}
+            className="dv-pricing-table-wrap w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dv-text rounded-xl"
+          >
           <table className="dv-pricing-table text-left">
             <caption className="sr-only">
               Compare Starter, Business, and Store website plans
@@ -159,7 +161,8 @@ export default function PricingComparison({
               })}
             </tbody>
           </table>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

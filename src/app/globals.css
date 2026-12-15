@@ -352,7 +352,7 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Hero Showcase Tablist & Accessible Active Indicator
+   Hero Showcase Tablist Scrollbar Suppression
 --------------------------------------------------------------------------- */
 .dv-tablist-scroll {
   scrollbar-width: none;
@@ -360,23 +360,6 @@ body {
 
 .dv-tablist-scroll::-webkit-scrollbar {
   display: none;
-}
-
-.dv-hero-tab {
-  position: relative;
-}
-
-.dv-hero-tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  border-block-end: 2px solid var(--tab-accent, currentColor);
-}
-
-@media (forced-colors: active) {
-  .dv-hero-tab[aria-selected="true"]::after {
-    border-block-end-color: Highlight;
-  }
 }
 
 /* ---------------------------------------------------------------------------

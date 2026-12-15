@@ -7,6 +7,7 @@ import CurrencySwitcher, {
 } from "@/components/sections/pricing/CurrencySwitcher";
 import PricingComparison from "@/components/sections/pricing/PricingComparison";
 import { pricingTiers } from "@/components/sections/pricing/pricingData";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 
 const CURRENCY_STORAGE_KEY = "dv-currency";
 const currencyListeners = new Set<() => void>();
@@ -96,7 +97,12 @@ export default function WebsitePricing() {
       >
         <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-20 flex flex-col gap-10 lg:gap-12">
           {/* Split Editorial Header */}
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+          <Reveal
+            trigger="mount"
+            y={14}
+            duration={0.48}
+            className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end"
+          >
             <div className="lg:col-span-7">
               <h1
                 id="pricing-hero-heading"
@@ -115,10 +121,16 @@ export default function WebsitePricing() {
                 begins.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Unified Mercury-Inspired Pricing Sheet */}
-          <div className="w-full rounded-2xl border border-dv-border bg-dv-bg overflow-hidden">
+          <Reveal
+            trigger="mount"
+            y={18}
+            delay={0.1}
+            duration={0.55}
+            className="w-full rounded-2xl border border-dv-border bg-dv-bg overflow-hidden"
+          >
             {/* Top Utility Bar */}
             <div className="w-full bg-dv-card border-b border-dv-border px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -164,7 +176,7 @@ export default function WebsitePricing() {
                 />
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

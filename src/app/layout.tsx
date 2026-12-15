@@ -3,6 +3,7 @@ import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/ui/MotionPrimitives";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -31,11 +32,13 @@ export default function RootLayout({
         <meta name="color-scheme" content="light" />
       </head>
       <body className="bg-dv-bg text-dv-text antialiased min-h-screen flex flex-col font-sans">
-        <Navbar />
-        <main className="flex-1 flex flex-col items-center w-full">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main className="flex-1 flex flex-col items-center w-full">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

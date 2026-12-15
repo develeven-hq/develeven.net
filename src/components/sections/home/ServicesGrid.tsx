@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   ArrowRight,
   CheckIcon,
@@ -22,7 +23,10 @@ export default function ServicesGrid() {
     <section id="services" className="w-full bg-dv-bg">
       <div className="w-full max-w-8xl mx-auto px-6 sm:px-8 lg:px-16 py-20 lg:py-24 flex flex-col gap-12 lg:gap-14">
         {/* Editorial Section Header */}
-        <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <Reveal
+          y={16}
+          className="w-full flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
           <h2 className="max-w-2xl text-dv-text text-3xl sm:text-4xl lg:text-5xl font-normal font-sans tracking-tight leading-tight text-left">
             Services built to ship and scale your product
           </h2>
@@ -30,12 +34,17 @@ export default function ServicesGrid() {
           <Button href="/pricing" variant="secondary">
             Compare packages
           </Button>
-        </div>
+        </Reveal>
 
         {/* Asymmetric 12-Column Bento Grid */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
           {/* Card 1 (7 cols): Website Development */}
-          <article className="lg:col-span-7 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden">
+          <Reveal
+            as="article"
+            y={18}
+            delay={0}
+            className="lg:col-span-7 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden"
+          >
             <div className="flex flex-col gap-4">
               <div className="w-full flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -74,10 +83,15 @@ export default function ServicesGrid() {
                 className="object-cover object-center"
               />
             </div>
-          </article>
+          </Reveal>
 
           {/* Card 2 (5 cols): Custom Software */}
-          <article className="lg:col-span-5 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden">
+          <Reveal
+            as="article"
+            y={18}
+            delay={0.08}
+            className="lg:col-span-5 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden"
+          >
             <div className="flex flex-col gap-4">
               <div className="w-full flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -116,10 +130,15 @@ export default function ServicesGrid() {
                 className="object-cover object-center"
               />
             </div>
-          </article>
+          </Reveal>
 
           {/* Card 3 (5 cols): Game Development */}
-          <article className="lg:col-span-5 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden">
+          <Reveal
+            as="article"
+            y={18}
+            delay={0}
+            className="lg:col-span-5 bg-dv-card border border-dv-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-hidden"
+          >
             <div className="flex flex-col gap-4">
               <div className="w-full flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -158,10 +177,15 @@ export default function ServicesGrid() {
                 className="object-cover object-center"
               />
             </div>
-          </article>
+          </Reveal>
 
           {/* Card 4 (7 cols): AI-Driven Engineering (Obsidian Featured Card) */}
-          <article className="lg:col-span-7 bg-dv-featured-bg text-dv-featured-text rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden">
+          <Reveal
+            as="article"
+            y={18}
+            delay={0.08}
+            className="lg:col-span-7 bg-dv-featured-bg text-dv-featured-text rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden"
+          >
             <div className="w-full h-full grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
               {/* Left Copy & CTA */}
               <div className="sm:col-span-6 flex flex-col items-start gap-4">
@@ -205,7 +229,7 @@ export default function ServicesGrid() {
                 </div>
               </div>
             </div>
-          </article>
+          </Reveal>
         </div>
       </div>
     </section>
