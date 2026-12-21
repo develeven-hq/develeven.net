@@ -187,6 +187,9 @@ export default function Navbar() {
     // If services overview link
     if (href === "/services") {
       if (pathname === "/services") {
+    // If contact link
+    if (href === "/contact") {
+      if (pathname === "/contact") {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -523,8 +526,8 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center justify-end gap-3 shrink-0">
             <LanguageSwitcher />
             <Link
-              href="/#contact"
-              onClick={(e) => handleNavClick(e, "/#contact", "contact")}
+              href="/contact"
+              onClick={(e) => handleNavClick(e, "/contact")}
               className="h-10 px-4.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-2.5 overflow-hidden hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span className="text-sm font-medium font-sans">
@@ -537,8 +540,8 @@ export default function Navbar() {
           {/* Mobile Controls (CTA + Hamburger, Language stays cleanly inside drawer) */}
           <div className="flex lg:hidden items-center gap-2.5">
             <Link
-              href="/#contact"
-              onClick={(e) => handleNavClick(e, "/#contact", "contact")}
+              href="/contact"
+              onClick={(e) => handleNavClick(e, "/contact")}
               className="h-9 px-3.5 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full flex items-center gap-1.5 hover:bg-dv-btn-primary-hover transition-colors duration-200 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span className="text-xs sm:text-sm font-medium font-sans">

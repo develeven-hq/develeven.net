@@ -2,18 +2,22 @@ import type { Metadata } from "next";
 import React from "react";
 import ServiceHero from "@/components/sections/services/ServiceHero";
 import ServiceCapabilities, {
-  CapabilityCardItem,
+  type CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
-import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
+import ServiceTechStack, {
+  type ServiceStandardItem,
+  type TechItem,
+} from "@/components/sections/services/ServiceTechStack";
+import FAQSection, { type FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
   CustomSoftwareIcon,
-  InspectIcon,
-  LayersIcon,
   EngineeringIcon,
   FoundationIcon,
+  InspectIcon,
+  LayersIcon,
   ResilienceIcon,
+  TerminalIcon,
 } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
@@ -61,12 +65,41 @@ const capabilities: CapabilityCardItem[] = [
   },
 ];
 
-const softwareTechs = [
-  { name: "TypeScript", role: "Type safety", iconSrc: "/icons/tech/typescript.svg" },
+const softwareStandards: ServiceStandardItem[] = [
+  {
+    title: "Data models before UI polish",
+    description:
+      "We nail down schemas, permissions, and API contracts early so features stay predictable as usage grows.",
+    icon: <FoundationIcon size={20} />,
+  },
+  {
+    title: "Typed, inspectable codebases",
+    description:
+      "End-to-end TypeScript, meaningful automated tests, and readable pull requests make future changes safe and fast.",
+    icon: <InspectIcon size={20} />,
+  },
+  {
+    title: "Direct weekly delivery",
+    description:
+      "Work straight with the engineers shipping your product through shared repos, staging links, and clear milestones.",
+    icon: <TerminalIcon size={20} />,
+  },
+];
+
+const softwareTechs: TechItem[] = [
+  {
+    name: "TypeScript",
+    role: "Type safety",
+    iconSrc: "/icons/tech/typescript.svg",
+  },
   { name: "React", role: "Frontend", iconSrc: "/icons/tech/react.svg" },
   { name: "Node.js", role: "Runtime", iconSrc: "/icons/tech/nodejs.svg" },
   { name: "Python", role: "Backend & tools", iconSrc: "/icons/tech/python.svg" },
-  { name: "PostgreSQL", role: "Database", iconSrc: "/icons/tech/postgresql.svg" },
+  {
+    name: "PostgreSQL",
+    role: "Database",
+    iconSrc: "/icons/tech/postgresql.svg",
+  },
   { name: "AWS", role: "Cloud & infra", iconSrc: "/icons/tech/aws.svg" },
 ];
 
@@ -102,7 +135,6 @@ export default function CustomSoftwarePage() {
   return (
     <div className="w-full flex flex-col items-center bg-dv-bg">
       <ServiceHero
-        badge="Services / Custom Software"
         title={
           <>
             Custom software built
@@ -110,23 +142,41 @@ export default function CustomSoftwarePage() {
             for how you work.
           </>
         }
-        lead="Purpose-built internal tools, client portals, and SaaS platforms. We engineer reliable software that fits your operations."
+        lead="Purpose-built internal tools, client portals, and SaaS platforms engineered around your actual workflows and data."
         primaryCtaText="Start a project"
-        primaryCtaHref="/#contact"
+        primaryCtaHref="#contact"
         secondaryCtaText="View pricing"
         secondaryCtaHref="/pricing"
+        windowTitle="orbit.develeven.net / operations"
+        windowTag="Custom software"
+        highlights={[
+          "End-to-end TypeScript and tested APIs",
+          "Clean schema design and role-based permissions",
+          "Shared repos and weekly staging previews",
+        ]}
+        media={{
+          src: "/images/operations-dashboard.jpg",
+          alt: "Operations platform dashboard built by DevEleven",
+        }}
       />
       <ServiceCapabilities
         heading="What we build and deliver"
+        description="Practical engineering across SaaS products, internal tools, APIs, and legacy refactors."
         items={capabilities}
       />
       <ServiceTechStack
-        heading="Technologies and standards powering our builds"
+        heading="How we architect dependable software"
+        description="Clear system boundaries, tested integrations, and clean handover so your team can own the codebase confidently."
+        ctaText="View pricing"
+        ctaHref="/pricing"
+        standards={softwareStandards}
         techs={softwareTechs}
       />
       <FAQSection
         id="faq"
         faqs={softwareFaqs}
+        description="Clear answers on scope, IP ownership, existing codebases, and cloud hosting."
+        bgVariant="band"
       />
       <ContactSection
         headline={

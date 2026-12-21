@@ -11,21 +11,21 @@ const projects: ProjectCardProps[] = [
     categories: ["Software", "Dashboard"],
     imageSrc: "/images/operations-dashboard.jpg",
     imageAlt: "Operations platform dashboard preview",
-    href: "/#contact",
+    href: "/work/orbit-operations",
   },
   {
     description: "Atmospheric 3D exploration game world",
     categories: ["Game", "Interactive"],
     imageSrc: "/images/exploration-game.png",
     imageAlt: "Atmospheric 3D exploration game preview",
-    href: "/#contact",
+    href: "/work/afterlight-world",
   },
   {
     description: "Editorial storefront built for conversion",
     categories: ["Website", "E-commerce"],
     imageSrc: "/images/commerce-storefront.png",
     imageAlt: "Editorial commerce storefront preview",
-    href: "/#contact",
+    href: "/work/editorial-storefront",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function WorkShowcase() {
             Selected projects and build concepts
           </h2>
 
-          <Button href="/#contact" variant="secondary">
+          <Button href="/work" variant="secondary">
             All projects
           </Button>
         </Reveal>
