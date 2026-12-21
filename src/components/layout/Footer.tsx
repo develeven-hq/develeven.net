@@ -118,9 +118,25 @@ export default function Footer() {
 
         {/* Tier 2: Bottom Utility Bar */}
         <div className="w-full pt-8 border-t border-dv-featured-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
-          <p className="text-dv-featured-ink text-xs sm:text-sm font-normal font-sans">
-            © 2026 DevEleven. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="text-dv-featured-ink text-xs sm:text-sm font-normal font-sans">
+              © 2026 DevEleven. All rights reserved.
+            </p>
+            <div className="flex items-center gap-4 text-xs sm:text-sm font-normal font-sans">
+              <Link
+                href="/privacy"
+                className="text-dv-featured-ink hover:text-dv-featured-text hover:underline underline-offset-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-featured-text rounded-sm"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/terms"
+                className="text-dv-featured-ink hover:text-dv-featured-text hover:underline underline-offset-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-featured-text rounded-sm"
+              >
+                Terms
+              </Link>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <div className="flex items-center gap-2">
