@@ -34,7 +34,7 @@ const footerGroups = [
       { label: "Pricing", href: "/pricing" },
       { label: "Pricing FAQ", href: "/pricing#pricing-faq" },
       { label: "Common questions", href: "/#faq" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
