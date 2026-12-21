@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import React from "react";
 import ServiceHero from "@/components/sections/services/ServiceHero";
 import ServiceCapabilities, {
-  CapabilityCardItem,
+  type CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
-import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
+import ServiceTechStack, {
+  type ServiceStandardItem,
+  type TechItem,
+} from "@/components/sections/services/ServiceTechStack";
+import FAQSection, { type FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
-  MaintenanceIcon,
-  InspectIcon,
-  LayersIcon,
   CustomSoftwareIcon,
   FoundationIcon,
+  InspectIcon,
+  LayersIcon,
+  MaintenanceIcon,
   ResilienceIcon,
 } from "@/components/ui/Icons";
 
@@ -61,12 +64,59 @@ const capabilities: CapabilityCardItem[] = [
   },
 ];
 
-const maintenanceTechs = [
+const maintenancePillars = [
+  {
+    title: "Proactive uptime monitoring",
+    description:
+      "Continuous checks catch downtime, broken forms, and SSL expirations early.",
+  },
+  {
+    title: "Verified dependency updates",
+    description:
+      "Packages and security patches are tested in staging before touching production.",
+  },
+  {
+    title: "Direct engineer support",
+    description:
+      "Send bugs, copy tweaks, or new sections straight to the engineers maintaining your site.",
+  },
+];
+
+const maintenanceStandards: ServiceStandardItem[] = [
+  {
+    title: "Baseline audit on onboarding",
+    description:
+      "Before touching production, we review dependencies, hosting, backups, and security risks so everyone sees the same picture.",
+    icon: <InspectIcon size={20} />,
+  },
+  {
+    title: "Staging before production",
+    description:
+      "Every dependency bump, patch, and UI tweak runs in a preview environment with smoke checks before going live.",
+    icon: <ResilienceIcon size={20} />,
+  },
+  {
+    title: "Transparent monthly upkeep",
+    description:
+      "No vague retainer hours. You get a concise summary of what changed, what improved, and what to prioritize next.",
+    icon: <MaintenanceIcon size={20} />,
+  },
+];
+
+const maintenanceTechs: TechItem[] = [
   { name: "Next.js", role: "Web platform", iconSrc: "/icons/tech/nextjs.svg" },
   { name: "React", role: "Frontend", iconSrc: "/icons/tech/react.svg" },
-  { name: "TypeScript", role: "Type safety", iconSrc: "/icons/tech/typescript.svg" },
+  {
+    name: "TypeScript",
+    role: "Type safety",
+    iconSrc: "/icons/tech/typescript.svg",
+  },
   { name: "Node.js", role: "Runtime", iconSrc: "/icons/tech/nodejs.svg" },
-  { name: "PostgreSQL", role: "Database", iconSrc: "/icons/tech/postgresql.svg" },
+  {
+    name: "PostgreSQL",
+    role: "Database",
+    iconSrc: "/icons/tech/postgresql.svg",
+  },
   { name: "AWS", role: "Cloud & infra", iconSrc: "/icons/tech/aws.svg" },
 ];
 
@@ -102,31 +152,51 @@ export default function WebsiteMaintenancePage() {
   return (
     <div className="w-full flex flex-col items-center bg-dv-bg">
       <ServiceHero
-        badge="Services / Website Maintenance"
         title={
           <>
             Website maintenance
             <br />
-            without the headache.
+            without the overhead.
           </>
         }
-        lead="Proactive security, uptime monitoring, speed improvements, and continuous updates. Reliable engineering support so you can focus on growth."
-        primaryCtaText="Get a plan"
-        primaryCtaHref="/pricing#websites"
-        secondaryCtaText="Talk to us"
-        secondaryCtaHref="/#contact"
+        lead="Proactive security patching, uptime monitoring, speed tuning, and ongoing UI updates handled directly by senior engineers."
+        primaryCtaText="Start a project"
+        primaryCtaHref="#contact"
+        secondaryCtaText="View pricing"
+        secondaryCtaHref="/pricing"
+        windowTitle="status.develeven.net / maintenance"
+        windowTag="Website maintenance"
+        highlights={[
+          "24/7 uptime checks and rapid incident triage",
+          "Staging-tested package and security updates",
+          "Flexible month-to-month terms with no lock-in",
+        ]}
+        obsidianShowcase={{
+          icon: <MaintenanceIcon size={20} />,
+          title: "Steady upkeep that keeps production calm",
+          description:
+            "No ticket queues or handoffs. Work directly with engineers who monitor, patch, and evolve your site month to month.",
+          pillars: maintenancePillars,
+        }}
       />
       <ServiceCapabilities
         heading="What we maintain and protect"
+        description="Ongoing engineering care covering uptime, patches, backups, speed, and day-to-day updates."
         items={capabilities}
       />
       <ServiceTechStack
-        heading="Technologies and standards powering our builds"
+        heading="How we keep production dependable"
+        description="Measured maintenance habits that prevent surprises and keep your stack healthy over time."
+        ctaText="Compare plans"
+        ctaHref="/pricing"
+        standards={maintenanceStandards}
         techs={maintenanceTechs}
       />
       <FAQSection
         id="faq"
         faqs={maintenanceFaqs}
+        description="Straight answers on existing sites, response times, DNS management, and terms."
+        bgVariant="band"
       />
       <ContactSection
         headline={
