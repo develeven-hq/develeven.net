@@ -39,7 +39,7 @@ Built with Next.js 16 (App Router + Turbopack), React 19, TypeScript, Tailwind C
 
 ## Routes & Site Map
 
-All 18 routes are statically generated at build time (`npm run build`).
+All 22 routes are statically generated at build time (`npm run build`).
 
 | Route | Type | Description |
 | :--- | :--- | :--- |
@@ -55,9 +55,13 @@ All 18 routes are statically generated at build time (`npm run build`).
 | `/work/editorial-storefront` | SSG | Case study: Editorial storefront built for conversion |
 | `/work/meridian-web-platform` | SSG | Case study: High-speed product marketing platform |
 | `/pricing` | Static | Unified 4-column CSS Subgrid pricing sheet with USD/BDT switcher, comparison table, and pricing FAQ |
+| `/about` | Static | Studio about page with workspace facts, engineering principles, core focus areas, and FAQ |
 | `/contact` | Static | Dedicated project inquiry page with interactive brief builder (`mailto:` draft + copyable brief), direct channels, and next steps |
 | `/privacy` | Static | Privacy Policy with sticky table of contents and local storage disclosures |
 | `/terms` | Static | Terms of Service covering proposals, scope, IP ownership, and client responsibilities |
+| `/sitemap.xml` | Static | Generated XML sitemap covering all static pages and dynamic `/work/[slug]` routes |
+| `/robots.txt` | Static | Generated robots directive referencing `https://develeven.net/sitemap.xml` |
+| `/opengraph-image` | Static | Generated `1200x630` OpenGraph preview image for social sharing |
 | `/_not-found` | Static | Custom editorial 404 page with quick destination links |
 
 ---
@@ -83,6 +87,7 @@ All 18 routes are statically generated at build time (`npm run build`).
 │   └── images/                  # Product showcase previews and studio photography
 ├── src/
 │   ├── app/
+│   │   ├── about/page.tsx
 │   │   ├── contact/page.tsx
 │   │   ├── pricing/page.tsx
 │   │   ├── privacy/page.tsx
@@ -96,13 +101,18 @@ All 18 routes are statically generated at build time (`npm run build`).
 │   │   ├── work/
 │   │   │   ├── page.tsx
 │   │   │   └── [slug]/page.tsx
+│   │   ├── error.tsx            # Custom runtime error boundary
 │   │   ├── globals.css          # Design tokens, surface ladder, FAQ/nav/pricing/work styles
-│   │   ├── layout.tsx           # Root layout, Google Sans font, MotionProvider, Navbar/Footer
+│   │   ├── layout.tsx           # Root layout, Google Sans font, MotionProvider, SEO metadata, Navbar/Footer
 │   │   ├── not-found.tsx        # Custom 404 page
-│   │   └── page.tsx             # Homepage
+│   │   ├── opengraph-image.tsx  # Generated OpenGraph social preview image
+│   │   ├── page.tsx             # Homepage
+│   │   ├── robots.ts            # Generated robots.txt
+│   │   └── sitemap.ts           # Generated sitemap.xml
 │   └── components/
 │       ├── layout/              # Navbar, Footer
 │       ├── sections/
+│       │   ├── about/           # AboutContent, aboutData
 │       │   ├── contact/         # ContactFormSection, contactData
 │       │   ├── home/            # HeroSection, ServicesGrid, WorkShowcase, ProjectCard, ApproachSection, StudioSection, FAQSection
 │       │   ├── legal/           # LegalDocumentLayout, legalData

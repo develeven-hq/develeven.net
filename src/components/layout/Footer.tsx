@@ -25,7 +25,7 @@ const footerGroups = [
     links: [
       { label: "Selected work", href: "/#work" },
       { label: "Approach", href: "/#approach" },
-      { label: "About studio", href: "/#studio" },
+      { label: "About studio", href: "/about" },
     ],
   },
   {
