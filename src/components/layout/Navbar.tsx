@@ -187,6 +187,12 @@ export default function Navbar() {
     // If services overview link
     if (href === "/services") {
       if (pathname === "/services") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
     // If contact link
     if (href === "/contact") {
       if (pathname === "/contact") {
