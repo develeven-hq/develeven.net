@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import React from "react";
 import ServiceHero from "@/components/sections/services/ServiceHero";
 import ServiceCapabilities, {
-  CapabilityCardItem,
+  type CapabilityCardItem,
 } from "@/components/sections/services/ServiceCapabilities";
-import ServiceTechStack from "@/components/sections/services/ServiceTechStack";
-import FAQSection, { FAQItem } from "@/components/sections/FAQSection";
+import ServiceTechStack, {
+  type ServiceStandardItem,
+  type TechItem,
+} from "@/components/sections/services/ServiceTechStack";
+import FAQSection, { type FAQItem } from "@/components/sections/FAQSection";
 import ContactSection from "@/components/sections/ContactSection";
 import {
+  EngineeringIcon,
+  FoundationIcon,
   GameDevIcon,
   InspectIcon,
   LayersIcon,
-  EngineeringIcon,
-  FoundationIcon,
   ResilienceIcon,
 } from "@/components/ui/Icons";
 
@@ -61,12 +64,37 @@ const capabilities: CapabilityCardItem[] = [
   },
 ];
 
-const gameTechs = [
+const gameStandards: ServiceStandardItem[] = [
+  {
+    title: "Playable builds early",
+    description:
+      "We validate core loops, controls, and feel in playable slices before investing heavily in content or tooling.",
+    icon: <GameDevIcon size={20} />,
+  },
+  {
+    title: "Modular gameplay systems",
+    description:
+      "Inventory, save states, dialogue, and progression systems are decoupled so designers can iterate without regressions.",
+    icon: <FoundationIcon size={20} />,
+  },
+  {
+    title: "Measured frame-rate stability",
+    description:
+      "Continuous profiling of draw calls, allocations, and load times keeps gameplay responsive across target devices.",
+    icon: <ResilienceIcon size={20} />,
+  },
+];
+
+const gameTechs: TechItem[] = [
   { name: "Unity", role: "Game engine", iconSrc: "/icons/tech/unity.svg" },
   { name: "C#", role: "Programming", iconSrc: "/icons/tech/csharp.svg" },
   { name: "Blender", role: "3D assets", iconSrc: "/icons/tech/blender.svg" },
   { name: "OpenGL", role: "Rendering", iconSrc: "/icons/tech/opengl.svg" },
-  { name: "Python", role: "Pipeline & tools", iconSrc: "/icons/tech/python.svg" },
+  {
+    name: "Python",
+    role: "Pipeline & tools",
+    iconSrc: "/icons/tech/python.svg",
+  },
   { name: "AWS", role: "Game backend", iconSrc: "/icons/tech/aws.svg" },
 ];
 
@@ -102,7 +130,6 @@ export default function GameDevelopmentPage() {
   return (
     <div className="w-full flex flex-col items-center bg-dv-bg">
       <ServiceHero
-        badge="Services / Game Development"
         title={
           <>
             Games engineered with
@@ -110,23 +137,41 @@ export default function GameDevelopmentPage() {
             feel and precision.
           </>
         }
-        lead="Responsive gameplay mechanics, immersive environments, and solid technical foundations. From early prototype to multiplatform release."
+        lead="Responsive gameplay systems, expressive 2D and 3D worlds, and dependable runtime architecture from playable prototype to release."
         primaryCtaText="Start a project"
-        primaryCtaHref="/#contact"
+        primaryCtaHref="#contact"
         secondaryCtaText="Explore our work"
         secondaryCtaHref="/#work"
+        windowTitle="afterlight / runtime-preview"
+        windowTag="Game development"
+        highlights={[
+          "Playable vertical slices early in production",
+          "Frame-rate and memory profiling on target devices",
+          "Modular systems built for expansion and updates",
+        ]}
+        media={{
+          src: "/images/exploration-game.png",
+          alt: "3D exploration game preview built by DevEleven",
+        }}
       />
       <ServiceCapabilities
         heading="What we build and deliver"
+        description="End-to-end engineering support from tight core prototypes to multiplatform releases."
         items={capabilities}
       />
       <ServiceTechStack
-        heading="Technologies and standards powering our builds"
+        heading="How we build stable game runtimes"
+        description="Disciplined gameplay engineering, clean asset pipelines, and predictable performance from first slice to ship."
+        ctaText="See selected work"
+        ctaHref="/#work"
+        standards={gameStandards}
         techs={gameTechs}
       />
       <FAQSection
         id="faq"
         faqs={gameFaqs}
+        description="Answers on engines, target platforms, co-development, and performance testing."
+        bgVariant="band"
       />
       <ContactSection
         headline={
