@@ -78,7 +78,8 @@ export default function Navbar() {
   const isMobileMenuOpen = mobileMenuPath === pathname;
   const isServicesOpen = servicesOpenPath === pathname;
   const isMobileServicesOpen = mobileServicesOpenPath === pathname;
-  const isServicesActive = pathname.startsWith("/services/");
+  const isServicesActive =
+    pathname === "/services" || pathname.startsWith("/services/");
 
   const setIsMobileMenuOpen = (
     next: boolean | ((prev: boolean) => boolean)
@@ -177,6 +178,15 @@ export default function Navbar() {
     // If pricing link
     if (href === "/pricing") {
       if (pathname === "/pricing") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    // If services overview link
+    if (href === "/services") {
+      if (pathname === "/services") {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -468,11 +478,11 @@ export default function Navbar() {
 
                           <div className="mt-1.5 pt-1.5 border-t border-dv-border">
                             <Link
-                              href="/#services"
+                              href="/services"
                               onClick={(e) => {
                                 hoverPreviewRef.current = false;
                                 setIsServicesOpen(false);
-                                handleNavClick(e, "/#services", "services");
+                                handleNavClick(e, "/services");
                               }}
                               className="group w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium font-sans text-dv-lead hover:text-dv-text hover:bg-dv-card transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
                             >
@@ -645,10 +655,10 @@ export default function Navbar() {
                           );
                         })}
                         <Link
-                          href="/#services"
+                          href="/services"
                           onClick={(e) => {
                             setIsMobileMenuOpen(false);
-                            handleNavClick(e, "/#services", "services");
+                            handleNavClick(e, "/services");
                           }}
                           className="group min-h-10 px-2.5 py-2 rounded-lg text-xs font-medium font-sans text-dv-lead hover:text-dv-text hover:bg-dv-card inline-flex items-center gap-1.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
                         >
