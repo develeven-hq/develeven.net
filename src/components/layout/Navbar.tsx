@@ -76,7 +76,8 @@ export default function Navbar() {
   const isMobileMenuOpen = mobileMenuPath === pathname;
   const isServicesOpen = servicesOpenPath === pathname;
   const isMobileServicesOpen = mobileServicesOpenPath === pathname;
-  const isServicesActive = pathname.startsWith("/services/");
+  const isServicesActive =
+    pathname === "/services" || pathname.startsWith("/services/");
 
   const setIsMobileMenuOpen = (
     next: boolean | ((prev: boolean) => boolean)
@@ -175,6 +176,24 @@ export default function Navbar() {
     // If pricing link
     if (href === "/pricing") {
       if (pathname === "/pricing") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    // If services overview link
+    if (href === "/services") {
+      if (pathname === "/services") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    // If contact link
+    if (href === "/contact") {
+      if (pathname === "/contact") {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -409,11 +428,11 @@ export default function Navbar() {
 
                           <div className="mt-1 pt-1 border-t border-dv-border">
                             <Link
-                              href="/#services"
+                              href="/services"
                               onClick={(e) => {
                                 hoverPreviewRef.current = false;
                                 setIsServicesOpen(false);
-                                handleNavClick(e, "/#services", "services");
+                                handleNavClick(e, "/services");
                               }}
                               className="w-full px-3 py-2 rounded-lg text-sm font-medium text-left font-sans text-dv-lead hover:bg-dv-control hover:text-dv-text transition-colors duration-200 flex items-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-dv-text"
                             >
@@ -451,8 +470,8 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center justify-end gap-2 shrink-0">
             <LanguageSwitcher size="sm" />
             <Link
-              href="/#contact"
-              onClick={(e) => handleNavClick(e, "/#contact", "contact")}
+              href="/contact"
+              onClick={(e) => handleNavClick(e, "/contact")}
               className="h-9 px-4 py-2 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full inline-flex items-center justify-center gap-1.5 overflow-hidden hover:bg-dv-btn-primary-hover text-sm font-medium leading-none font-sans transition-colors duration-200 group cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span>Let&apos;s talk</span>
@@ -463,8 +482,8 @@ export default function Navbar() {
           {/* Mobile Controls (CTA + Hamburger, Language stays cleanly inside drawer) */}
           <div className="flex lg:hidden items-center gap-2 shrink-0">
             <Link
-              href="/#contact"
-              onClick={(e) => handleNavClick(e, "/#contact", "contact")}
+              href="/contact"
+              onClick={(e) => handleNavClick(e, "/contact")}
               className="h-9 px-4 py-2 bg-dv-btn-primary-bg text-dv-btn-primary-text rounded-full inline-flex items-center justify-center gap-1.5 hover:bg-dv-btn-primary-hover text-sm font-medium leading-none font-sans transition-colors duration-200 group cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span>Let&apos;s talk</span>
@@ -579,10 +598,10 @@ export default function Navbar() {
                           );
                         })}
                         <Link
-                          href="/#services"
+                          href="/services"
                           onClick={(e) => {
                             setIsMobileMenuOpen(false);
-                            handleNavClick(e, "/#services", "services");
+                            handleNavClick(e, "/services");
                           }}
                           className="group min-h-10 px-2.5 py-2 rounded-lg text-xs font-medium font-sans text-dv-lead hover:text-dv-text hover:bg-dv-card inline-flex items-center gap-1.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
                         >
