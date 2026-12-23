@@ -1,6 +1,4 @@
 import React from "react";
-import ArrowIcon from "./ArrowIcon";
-import { ArrowDown } from "./Icons";
 
 type ButtonVariant = "primary" | "secondary" | "secondary-inset" | "dark";
 
@@ -11,7 +9,6 @@ interface ButtonProps {
   onClick?: () => void;
   href?: string;
   fullWidth?: boolean;
-  arrowDirection?: "right" | "up-right" | "down";
 }
 
 export default function Button({
@@ -21,7 +18,6 @@ export default function Button({
   onClick,
   href,
   fullWidth = false,
-  arrowDirection = "right",
 }: ButtonProps) {
   const variantStyles = {
     primary:
@@ -34,34 +30,11 @@ export default function Button({
       "bg-dv-control text-dv-text hover:bg-dv-control-hover transition-colors duration-200 group",
   };
 
-  const arrowColor = variant === "primary" ? "dark" : "light";
-
-  const strokeColor =
-    arrowColor === "dark"
-      ? "var(--color-dv-btn-primary-text)"
-      : "var(--color-dv-text)";
-
-  const baseClasses = `px-5 sm:px-6 py-2.5 sm:py-3 rounded-full overflow-hidden justify-start items-center gap-2.5 sm:gap-3 inline-flex font-sans text-sm sm:text-base font-medium cursor-pointer shrink-0 ${
-    fullWidth ? "w-full justify-between" : ""
+  const baseClasses = `h-10 px-5 rounded-full overflow-hidden justify-center items-center inline-flex font-sans text-sm font-medium leading-none whitespace-nowrap cursor-pointer shrink-0 ${
+    fullWidth ? "w-full" : ""
   } ${variantStyles[variant]} ${className}`;
 
-  const content = (
-    <>
-      <span className={fullWidth ? "flex-1 text-left" : ""}>{children}</span>
-      {arrowDirection === "down" ? (
-        <ArrowDown
-          size={18}
-          color={strokeColor}
-          className="transition-transform duration-200 group-hover:translate-y-0.5"
-        />
-      ) : (
-        <ArrowIcon
-          color={arrowColor}
-          direction={arrowDirection === "up-right" ? "up-right" : "right"}
-        />
-      )}
-    </>
-  );
+  const content = <span>{children}</span>;
 
   if (href) {
     return (

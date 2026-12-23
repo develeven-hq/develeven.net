@@ -101,39 +101,33 @@ export default function WebsitePricing() {
             trigger="mount"
             y={14}
             duration={0.48}
-            className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end"
+            className="w-full flex flex-col items-center gap-4 text-center"
           >
-            <div className="lg:col-span-7">
-              <h1
-                id="pricing-hero-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-normal font-sans leading-tight tracking-tight text-dv-text text-left"
-              >
-                Choose a plan that
-                <br />
-                fits your goal
-              </h1>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col items-start lg:pb-1">
-              <p className="text-base sm:text-lg font-normal font-sans leading-relaxed text-dv-lead max-w-lg">
-                Pick a starting point below. We confirm the exact scope,
-                deliverables, and final price in a written proposal before work
-                begins.
-              </p>
-            </div>
+            <h1
+              id="pricing-hero-heading"
+              className="text-4xl sm:text-5xl lg:text-6xl font-normal font-sans leading-[1.03] tracking-tight text-dv-text text-center"
+            >
+              Choose a plan that
+              <br />
+              fits your goal
+            </h1>
+            <p className="text-base sm:text-lg font-normal font-sans leading-relaxed text-dv-lead max-w-lg text-center">
+              Pick a starting point. We confirm scope and final price in a
+              written proposal before work begins.
+            </p>
           </Reveal>
 
-          {/* Unified Mercury-Inspired Pricing Sheet */}
+          {/* Separated Pricing Cards with Utility Bar */}
           <Reveal
             trigger="mount"
             y={18}
             delay={0.1}
             duration={0.55}
-            className="w-full rounded-2xl border border-dv-border bg-dv-bg overflow-hidden"
+            className="w-full flex flex-col gap-5"
           >
             {/* Top Utility Bar */}
-            <div className="w-full bg-dv-card border-b border-dv-border px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <div className="w-full flex flex-col items-center gap-4 text-center">
+              <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
                 <h2 className="text-sm font-medium font-sans leading-none tracking-wide text-dv-text">
                   Project Plans
                 </h2>
@@ -172,7 +166,6 @@ export default function WebsitePricing() {
                   features={tier.features}
                   buttonText={tier.buttonText}
                   buttonHref={tier.buttonHref}
-                  showButtonArrow={tier.id === "custom"}
                 />
               ))}
             </div>

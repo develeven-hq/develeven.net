@@ -225,7 +225,7 @@ export default function HeroSection() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectTab(item.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`relative shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm sm:text-base font-medium font-sans transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-t-lg ${
+                  className={`group relative shrink-0 inline-flex items-center gap-2 px-4 py-3 text-sm font-medium leading-none tracking-normal font-sans whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text rounded-t-lg ${
                     isSelected
                       ? "text-dv-text"
                       : "text-dv-muted hover:text-dv-text"
@@ -233,7 +233,11 @@ export default function HeroSection() {
                 >
                   <span
                     aria-hidden="true"
-                    className={isSelected ? "text-dv-text" : "text-dv-muted"}
+                    className={`inline-flex items-center shrink-0 transition-colors duration-200 ${
+                      isSelected
+                        ? "text-dv-text"
+                        : "text-dv-muted group-hover:text-dv-text"
+                    }`}
                   >
                     {item.icon}
                   </span>

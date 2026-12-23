@@ -4,7 +4,6 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
-  ArrowRight,
   CheckIcon,
   ChevronRightIcon,
   CustomSoftwareIcon,
@@ -199,13 +198,9 @@ export default function ServicesGrid() {
 
                 <Link
                   href="/pricing"
-                  className="mt-1 px-5 py-2.5 rounded-full bg-dv-cta-btn-bg text-dv-cta-btn-text hover:bg-dv-cta-btn-hover transition-colors duration-200 inline-flex items-center gap-2 text-sm sm:text-base font-medium font-sans group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-cta-text"
+                  className="mt-1 h-10 px-5 rounded-full bg-dv-cta-btn-bg text-dv-cta-btn-text hover:bg-dv-cta-btn-hover transition-colors duration-200 inline-flex items-center justify-center text-sm font-medium leading-none font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-cta-text"
                 >
                   <span>View pricing</span>
-                  <ArrowRight
-                    size={16}
-                    className="text-dv-cta-btn-text transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                  />
                 </Link>
               </div>
 

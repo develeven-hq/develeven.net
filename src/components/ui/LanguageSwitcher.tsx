@@ -43,12 +43,14 @@ interface LanguageSwitcherProps {
   className?: string;
   direction?: "down" | "up";
   tone?: "default" | "inverse";
+  size?: "sm" | "md";
 }
 
 export default function LanguageSwitcher({
   className = "",
   direction = "down",
   tone = "default",
+  size = "md",
 }: LanguageSwitcherProps) {
   const selectedLang = useSyncExternalStore(
     subscribeLanguage,
@@ -106,12 +108,16 @@ export default function LanguageSwitcher({
   const selectedCode =
     LANGUAGES.find((l) => l.label === selectedLang)?.code ?? "en";
 
+  const isSmall = size === "sm";
+
   return (
     <div ref={containerRef} className="relative inline-block text-left shrink-0">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`h-10 px-3 sm:px-3.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium font-sans transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        className={`${
+          isSmall ? "h-9 gap-1.5" : "h-10 gap-2"
+        } px-4 py-2 rounded-full inline-flex items-center justify-center text-sm font-medium leading-none font-sans transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
           isInverse
             ? "bg-dv-featured-surface hover:bg-dv-featured-line text-dv-featured-text focus-visible:outline-dv-featured-text"
             : "bg-dv-control hover:bg-dv-control-hover text-dv-text focus-visible:outline-dv-text"
@@ -121,7 +127,7 @@ export default function LanguageSwitcher({
         aria-label={`${selectedLang} - Select language`}
       >
         <GlobeIcon
-          size={16}
+          size={isSmall ? 15 : 16}
           className={`shrink-0 ${
             isInverse ? "text-dv-featured-text" : "text-dv-text"
           }`}
@@ -149,10 +155,10 @@ export default function LanguageSwitcher({
             const isSelected = selectedLang === lang.label;
             const itemClasses = isInverse
               ? isSelected
-                ? "bg-dv-featured-bg text-dv-featured-text font-medium"
+                ? "bg-dv-featured-bg text-dv-featured-text"
                 : "text-dv-featured-ink hover:bg-dv-featured-bg hover:text-dv-featured-text"
               : isSelected
-              ? "bg-dv-control text-dv-text font-medium"
+              ? "bg-dv-control text-dv-text"
               : "text-dv-lead hover:bg-dv-control hover:text-dv-text";
             const focusOutline = isInverse
               ? "focus-visible:outline-dv-featured-text"
@@ -164,7 +170,7 @@ export default function LanguageSwitcher({
                 type="button"
                 role="menuitem"
                 onClick={() => selectLanguage(lang.label)}
-                className={`px-3 py-2 rounded-lg text-sm text-left font-sans transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-2 focus-visible:-outline-offset-2 ${focusOutline} ${itemClasses}`}
+                className={`px-3 py-2 rounded-lg text-sm font-medium text-left font-sans transition-colors duration-200 cursor-pointer flex items-center justify-between focus-visible:outline-2 focus-visible:-outline-offset-2 ${focusOutline} ${itemClasses}`}
               >
                 <span>{lang.label}</span>
                 {isSelected && (
