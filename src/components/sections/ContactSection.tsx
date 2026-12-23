@@ -1,6 +1,5 @@
 import React, { useId } from "react";
 import {
-  ArrowUpRight,
   BrandLogo,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
@@ -266,22 +265,18 @@ export default function ContactSection({
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a
               href={CONTACT_INFO.emailInquiryHref}
-              className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-dv-btn-primary-bg text-dv-btn-primary-text hover:bg-dv-btn-primary-hover transition-colors duration-200 group inline-flex items-center justify-center gap-2.5 font-sans text-sm sm:text-base font-medium cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+              className="h-10 px-5 rounded-full bg-dv-btn-primary-bg text-dv-btn-primary-text hover:bg-dv-btn-primary-hover transition-colors duration-200 inline-flex items-center justify-center gap-2 font-sans text-sm font-medium leading-none cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
               <span>{buttonText}</span>
-              <ArrowUpRight
-                size={18}
-                className="text-dv-btn-primary-text transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-              />
             </a>
 
             <a
               href={CONTACT_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-text transition-colors duration-200 inline-flex items-center justify-center gap-2.5 font-sans text-sm sm:text-base font-medium cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
+              className="h-10 px-5 rounded-full bg-dv-control hover:bg-dv-control-hover text-dv-text transition-colors duration-200 inline-flex items-center justify-center gap-2 font-sans text-sm font-medium leading-none cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text"
             >
-              <WhatsAppIcon size={18} />
+              <WhatsAppIcon size={16} />
               <span>Chat on WhatsApp</span>
             </a>
           </div>

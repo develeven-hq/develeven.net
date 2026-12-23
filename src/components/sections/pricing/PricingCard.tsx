@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import CheckItem from "@/components/ui/CheckItem";
-import { ArrowRight } from "@/components/ui/Icons";
 
 export interface PricingCardProps {
   name: string;
@@ -14,7 +13,6 @@ export interface PricingCardProps {
   features: string[];
   buttonText?: string;
   buttonHref?: string;
-  showButtonArrow?: boolean;
   featured?: boolean;
 }
 
@@ -29,11 +27,16 @@ export default function PricingCard({
   features,
   buttonText = "Get started",
   buttonHref = "/#contact",
-  showButtonArrow = false,
   featured = false,
 }: PricingCardProps) {
   return (
-    <article className="dv-pricing-column bg-dv-bg p-6 sm:p-7 xl:p-6 2xl:p-7">
+    <article
+      className={`dv-pricing-column rounded-2xl bg-dv-bg p-6 sm:p-7 xl:p-6 2xl:p-7 border ${
+        featured
+          ? "border-dv-accent ring-1 ring-inset ring-dv-accent"
+          : "border-dv-border"
+      }`}
+    >
       {/* Track 1: Tier Header, Price & Description */}
       <div className="w-full flex flex-col items-start gap-1">
         <header className="w-full flex flex-wrap items-center justify-between gap-2">
@@ -49,9 +52,6 @@ export default function PricingCard({
 
         {amount && currencySymbol && (
           <div className="flex items-baseline gap-1.5">
-            <span className="text-sm sm:text-base font-normal font-sans text-dv-muted">
-              From
-            </span>
             <div
               className={`flex items-baseline ${
                 currencySymbol === "৳" ? "gap-0.5" : "gap-0"
@@ -76,19 +76,13 @@ export default function PricingCard({
       <div className="w-full self-start">
         <Link
           href={buttonHref}
-          className={`w-full h-11 rounded-full px-6 inline-flex items-center justify-center gap-2.5 text-base font-medium leading-none font-sans transition-colors duration-200 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
+          className={`w-full h-10 rounded-full px-5 inline-flex items-center justify-center text-sm font-medium leading-none font-sans transition-colors duration-200 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dv-text ${
             featured
               ? "bg-dv-btn-primary-bg text-dv-btn-primary-text hover:bg-dv-btn-primary-hover"
               : "bg-dv-control text-dv-text hover:bg-dv-control-hover"
           }`}
         >
           <span>{buttonText}</span>
-          {showButtonArrow && (
-            <ArrowRight
-              size={16}
-              className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-            />
-          )}
         </Link>
       </div>
 

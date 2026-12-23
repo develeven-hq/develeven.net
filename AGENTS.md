@@ -60,7 +60,7 @@ This file serves as the persistent source of truth for all AI agents working on 
 - **Compact obsidian footer** (Footer): grounded dark bookend (`bg-dv-featured-bg text-dv-featured-text`) with inverse white logo + 1-line tagline + inverse copyable email (`contact@develeven.net`) below the description, 3 sentence-case sitemap columns, and a bottom utility bar with social circles and inverse language switcher.
 - **Feature card** (Engagement, Service Capabilities): `size-10 rounded-lg bg-dv-surface text-dv-text` icon chip, then a muted `text-base` label and a `text-base sm:text-lg` primary statement. Dividers, metadata and CTAs stay at the bottom of the card.
 - **Project card** (Work): card-free three-column editorial grid (`dv-work-grid grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 items-stretch`) laid directly on the `#ffffff` page background with subtle `1px` centered `--dv-border` vertical dividers between columns on desktop (horizontal between stacked items on mobile). Anatomy: standalone `relative w-full aspect-16/10 bg-dv-surface border border-dv-border rounded-2xl overflow-hidden` image thumbnail on top, followed by `mt-6` copy with a short one-line `text-xl sm:text-2xl font-normal` project description (no one-word project title), `mt-4` plain-text category labels (`gap-x-4 text-sm text-dv-muted`, zero badges or separators), and a `mt-2` stretched `"View project"` + `ChevronRightIcon` link. Keep the copy off the screenshot.
-- **Named card** (Pricing tiers & comparison): Unified single-frame `rounded-2xl border border-dv-border bg-dv-bg overflow-hidden` pricing sheet housing a `bg-dv-card border-b border-dv-border` top utility bar (`Project plans`, fee note, and right-aligned `CurrencySwitcher`) and a 4-column responsive CSS `subgrid` tier matrix (`Starter`, `Business`, `Store`, `Custom`) that stacks 1 column below `768px`, 2x2 from `768px` to `1279px`, and 4 aligned columns with `1px` vertical hairlines at `>= 1280px`. Each tier column keeps a pure white `bg-dv-bg` surface and follows the `Title (+ optional quiet Recommended badge) -> Optional Price -> Description -> Full-width pill CTA -> Bare checkmark list -> Hairline-divided timeline footer` track order; `Business` is emphasized via the sole solid obsidian primary CTA (`bg-dv-btn-primary-bg`) while `Starter`, `Store`, and `Custom` (price-free with a contact CTA covering custom software, game development, and app development) use tonal `bg-dv-control` pills. Paired below with a compact `@container`-responsive hairline comparison `<table>` (`PricingComparison`).
+- **Named card** (Pricing tiers & comparison): Borderless utility row (`Project plans`, fee note, and right-aligned `CurrencySwitcher`) above 4 separated `rounded-2xl bg-dv-bg border` pricing cards in a responsive CSS `subgrid` matrix (`Starter`, `Business`, `Store`, `Custom`) that stacks 1 column below `768px`, 2x2 from `768px` to `1279px`, and 4 aligned columns with `1.25rem` gaps at `>= 1280px`. Standard cards use `border-dv-border`; the featured `Business` card stands out with `border-dv-accent ring-1 ring-inset ring-dv-accent` (matching the `Popular` tag `text-dv-accent`) and the sole solid obsidian primary CTA (`bg-dv-btn-primary-bg`), while `Starter`, `Store`, and `Custom` (price-free with a contact CTA covering custom software, game development, and app development) use tonal `bg-dv-control` pills. Each card follows the `Title (+ optional Popular badge) -> Optional Price -> Description -> Full-width pill CTA -> Bare checkmark list -> Hairline-divided timeline footer` track order. Paired below with a compact `@container`-responsive hairline comparison `<table>` (`PricingComparison`).
 - **Segmented control** (Currency switcher): `bg-dv-control` pill track (`role="radiogroup"`) with a sliding `bg-dv-btn-primary-bg` thumb (`text-dv-btn-primary-text` active label), `role="radio"` buttons with roving `tabIndex` and arrow-key support, no border, and no icons.
 
 ---
@@ -167,7 +167,7 @@ Defined in `src/app/globals.css`. Changing a hue happens only in `globals.css`, 
 - **Closing CTA Banner**: `--color-dv-cta-bg: #111318`, text `#ffffff`, button `#ffffff` / `#111318`, hover `#eceff4`
 
 ### Corner Radius Standards
-- **Buttons & Interactive CTAs**: Use `rounded-full` (pill style). All clickable buttons, action triggers, and primary/secondary CTA links across the site use `rounded-full`. Hero buttons have thick vertical padding with snug horizontal padding (`py-3.5 sm:py-4 px-6 sm:px-7 gap-2.5 sm:gap-3`), while navbar buttons use compact pill padding (`h-10 px-4.5` on desktop).
+- **Buttons & Interactive CTAs**: Use `rounded-full` (pill style). All clickable buttons, action triggers, and primary/secondary CTA links across the site use `rounded-full`. Section buttons are slim, arrowless pills (`h-10 px-5 text-sm font-medium`), while navbar navlinks and buttons share compact pill padding (`h-9 px-4 py-2`).
 - **Cards & Media Boxes**: Use `rounded-2xl` (16px / 1rem). All cards across the site must follow this increased roundness standard for a modern, softer container silhouette while maintaining structural clarity. Avoid sharp corners (`rounded-none`, `rounded-sm`) or full pill shapes on content cards.
 - **Badges, Tags & Tech Pills**: Use `rounded-md` (6px) or `rounded-lg` (8px).
 - **Circular Indicators**: Status dots use `rounded-full`.
@@ -176,15 +176,12 @@ Defined in `src/app/globals.css`. Changing a hue happens only in `globals.css`, 
 
 ## 6. Navbar & Navigation UX
 
-- **3-Zone Desktop Grid**: `xl:grid xl:grid-cols-[1fr_auto_1fr]` (with `lg:flex lg:justify-between` at `1024px`) balancing the brand mark left, navigation links centered, and language switcher + primary CTA right; the Services popover uses neutral icon chips (`bg-dv-card group-hover:bg-dv-surface text-dv-text`) and sentence-case labels.
-- **Scroll-Direction Reveal**:
-  - Automatically hides when scrolling down past 80px (`-translate-y-full`).
-  - Smoothly reveals when scrolling back up anywhere on the page using accumulated delta or when at the top of the page (`translate-y-0`).
-  - Remains visible whenever the mobile menu drawer is open.
-  - Backdrop blur: `bg-dv-bg/90 backdrop-blur-md` (borderless frosted glass).
+- **Borderless Two-Cluster Desktop Layout**: Compact `h-14` (`56px`) fixed header aligned to `max-w-8xl px-6 sm:px-8 lg:px-16`, zero bottom border. Brand lockup (`20px` mark + `text-base font-medium tracking-tight` wordmark) and left-aligned `<nav>` share a cluster (`gap-8 xl:gap-9`), while `LanguageSwitcher size="sm"` and the primary CTA sit right-aligned (`gap-2`). All desktop navlinks, the `Services` trigger, `LanguageSwitcher`, and the primary CTA share identical `h-9 px-4 py-2` rounded-full pill metrics (`text-sm font-medium leading-none`). The Services popover matches `LanguageSwitcher` (`w-60`, `rounded-2xl shadow-lg p-1.5`, `rounded-lg` items, `bg-dv-control` hover/active shades, bare inline `16px` icons, no trailing arrows) and sentence-case labels.
+- **Persistent Fixed Header**:
+  - Stays fixed and always visible at the top of the viewport on scroll (no auto-hide).
+  - Background: `bg-dv-bg/80 backdrop-blur-md` (subtle frosted blur on scroll), solid `bg-dv-bg` when the mobile menu drawer is open, with no bottom border.
 - **Mobile Menu Drawer**:
-  - Full-featured mobile drawer on `<lg` screens (`fixed inset-x-0 top-20 bottom-0`).
-  - Backdrop blur: `bg-dv-bg/98 backdrop-blur-md border-t border-dv-border`.
+  - Full-featured borderless mobile drawer on `<lg` screens (`fixed inset-x-0 top-14 bottom-0 bg-dv-bg`).
   - Automatic body scroll lock (`overflow: hidden`) when open.
   - Automatic close on route navigation (`usePathname`), Escape key, or link click.
   - Touch targets minimum 44px with accessible padding.

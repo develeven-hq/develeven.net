@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "./Icons";
 
 interface ArrowIconProps {
   color?: "dark" | "light" | "dim";
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   direction?: "right" | "up-right";
   className?: string;
 }
@@ -21,7 +21,7 @@ export default function ArrowIcon({
         ? "var(--color-dv-muted)"
         : "var(--color-dv-text)";
 
-  const dimension = size === "lg" ? 22 : 18;
+  const dimension = size === "lg" ? 22 : size === "sm" ? 16 : 18;
 
   if (direction === "up-right") {
     return (
